@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1a1012">
+<title>EvilReborn ZCD</title>
+<link rel="icon" href="fav.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0708;--card:#1a1012;--card2:#251517;--line:#3a1f22;--ink:#efe6e2;--mute:#a08c8c;--gold:#b3241f;--gold2:#8fe04a;--core:#8fe04a;--mark:#ff5a4a;--ok:#8fe04a}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(ellipse 120% 60% at 50% -10%,#3a0d0d 0,transparent 70%) fixed,var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:700}
+.bgimg{position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(12,7,8,.5),rgba(12,7,8,.82) 45%,rgba(12,7,8,.95)),url(bg.jpg) center top/cover;filter:saturate(1.1)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bgimg" aria-hidden="true"></div>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:rgba(12,7,8,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top) 0 0}
+.bar{max-width:980px;margin:auto;display:flex;align-items:center;gap:12px;padding:12px 16px}
+.logo{font-weight:800;font-size:22px;letter-spacing:.5px}.logo small{color:var(--gold2);font-size:14px;font-weight:600;margin-left:6px}
+.bar .sp{flex:1}
+.pill{display:flex;gap:6px;flex-wrap:wrap}
+.pass{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:3px 8px}
+.pass.on{color:var(--gold2);border-color:#7a2420;background:#2a1012}
+main{max-width:980px;margin:auto;padding:20px 16px}
+section[data-v]{display:none}section[data-v].on{display:block}
+.card{background:rgba(26,16,18,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid{display:grid;gap:14px}
+@media(min-width:760px){.g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:5px}
+input[type=number],input[type=text],select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:16px;min-height:44px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.btn{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card2);padding:10px 16px;font-weight:600;cursor:pointer}
+.btn.gold{background:linear-gradient(#c92e27,#8e1a16);border-color:#d23a32;color:#fff;box-shadow:0 0 16px rgba(179,36,31,.35)}
+.btn.ghost{background:none}
+.btn:hover{filter:brightness(1.1)}
+.note{font-size:13px;color:var(--mute)}
+h2{font-size:28px;margin-bottom:6px}h3{font-size:18px;margin-bottom:12px}
+</style>
+<header><div class="bar">
+  <div class="logo"><img src="logo.jpg" alt="" width="36" height="36" class="lg">EvilReborn<small>ZCD</small></div><div class="sp"></div>
+  <div class="pill" id="passes"></div><button class="btn auth" id="authBtn" type="button" hidden></button>
+</div></header>
+
+<main>
+
+<style>
+.hero{display:grid;gap:16px;margin-bottom:18px}
+@media(min-width:760px){.hero{grid-template-columns:1.3fr 1fr;align-items:stretch}}
+.hero .card h2{font-size:clamp(30px,6vw,44px)}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--card2);border-radius:12px;padding:14px}
+.stat b{display:block;font-size:clamp(26px,5vw,36px);line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--mute)}
+.stat.m b{color:var(--mark)}.stat.c b{color:var(--core)}
+.stat{position:relative}.stat>.bdg{position:absolute;top:10px;right:10px;width:30px;height:30px}
+.logo{display:flex;align-items:center;gap:8px}.logo .lg{border-radius:8px;box-shadow:0 0 0 1px #5a1a12,0 0 14px rgba(201,80,59,.35)}.logo small{margin-left:0}
+.wlogo{display:block;width:96px;height:96px;border-radius:16px;margin:0 auto 14px;box-shadow:0 0 0 1px #5a1a12,0 0 30px rgba(201,80,59,.4)}
+.news li{margin:4px 0;color:#c9c6bf}
+.news ul{padding-left:20px;margin:8px 0 0}
+</style>
+<section data-v="accueil" class="on">
+  <style>.banner{position:relative;display:flex;align-items:flex-end;gap:16px;min-height:clamp(180px,34vw,300px);padding:20px;margin-bottom:16px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(transparent 30%,rgba(12,7,8,.92)),url(bg.jpg) center 35%/cover}
+  .banner img{width:clamp(64px,12vw,96px);height:auto;border-radius:14px;box-shadow:0 0 0 1px #5a1a12,0 0 24px rgba(143,224,74,.35)}
+  .banner h1{font-size:clamp(30px,6vw,48px);text-shadow:0 2px 12px #000}.banner p{margin:4px 0 0;color:#d8cfc9;text-shadow:0 1px 6px #000}</style>
+  <div class="banner"><img src="logo.jpg" alt="" width="96" height="96"><div><h1>EvilReborn ZCD</h1><p>Builds, DPS et gains de raid pour Zombie Castle Defense.</p></div></div>
+  <div class="hero">
+    <div class="card">
+      <h2 id="hTitle">Prêt à farmer</h2>
+      <p class="note" id="hSub" style="margin:6px 0 16px"></p>
+      <div class="big">
+        <div class="stat m" data-b="mark"><b id="hMh">–</b><span>Marques de raid / heure</span></div>
+        <div class="stat c" data-b="core"><b id="hCh">–</b><span>Noyaux / heure</span></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <button class="btn gold" data-go="raid">Ouvrir le calculateur</button>
+        <button class="btn" data-go="build">Mon build</button>
+      </div>
+    </div>
+    <div class="card news">
+      <h3>Annonces</h3>
+      <div class="note" id="annMeta"></div>
+      <b style="display:block;margin-top:8px" id="annTitle"></b>
+      <ul id="annList"></ul>
+    </div>
+  </div>
+  <div class="card" id="hBuild" style="margin-bottom:14px"></div>
+  <div class="card">
+    <h3>Mes raids enregistrés</h3>
+    <div id="hRaids" class="grid"></div>
+    <p class="note" id="sampleNote" style="margin:10px 0 0">Les raids d'exemple ont des valeurs inventées : remplace-les par ce que tu vois en jeu.</p>
+  </div>
+</section>
+
+<style>
+.drop{display:block;border:1.5px dashed var(--line);border-radius:12px;padding:18px;text-align:center;cursor:pointer;margin:14px 0;color:var(--mute)}
+.drop b{display:block;color:var(--ink)}.drop.hov{border-color:var(--gold);background:#2a1012}
+@keyframes glow{from{box-shadow:0 0 0 2px var(--gold2),0 0 14px rgba(143,224,74,.6)}to{box-shadow:0 0 0 1px rgba(143,224,74,.5)}}
+.auto{animation:glow 6s ease-out;border-color:var(--gold2)!important}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop .st{display:block;margin-top:6px;font-size:14px}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px}
+.stats{margin-top:12px}
+.sr{display:grid;grid-template-columns:minmax(0,1fr) 150px;align-items:center;gap:10px;padding:5px 0}
+.sr label{margin:0;color:var(--ink);font-size:15px}
+.u{position:relative}.u input{text-align:right;padding-right:42px}
+.u i{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;color:var(--mute);pointer-events:none}
+.rar{display:flex;align-items:center;gap:10px;margin-top:10px}
+.dot{width:12px;height:12px;border-radius:3px;flex:none;display:inline-block}
+.accs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.acc{background:rgba(12,7,8,.6);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px}
+.acc.on{border-left-color:var(--rc,var(--gold2))}
+.ah{display:flex;align-items:center;gap:8px}.ah svg{width:22px;height:22px;fill:none;stroke:var(--mute);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.acc.on .ah svg{stroke:var(--gold2)}
+.al{display:grid;gap:6px}.ln{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 78px;gap:6px}.ln select,.ln input{padding:9px 7px;font-size:15px}.rk{font-weight:700;text-align:center}
+.ac{display:grid;grid-template-columns:minmax(0,1.5fr) 72px minmax(0,1fr);gap:6px}.ac input,.ac select,.acc>select{padding:9px 8px}
+.edw{display:grid;gap:14px;margin-top:14px}
+@media(min-width:900px){.edw{grid-template-columns:minmax(0,1fr) 340px;align-items:start}.eds{position:sticky;top:74px}}
+.blk h3{margin-bottom:12px}.bh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.bh h3{margin-bottom:8px}
+.live{font-size:14px;color:var(--mute)}.live b{color:var(--gold2);font-size:17px;margin-left:4px}
+.fi label{display:flex;flex-direction:column;gap:1px;color:var(--ink);font-size:15px;font-weight:600;margin-bottom:5px}
+.fi label small,.sl small,.more summary small{font-weight:400;color:var(--mute);font-size:12.5px}
+.sg .fi{display:flex;flex-direction:column;justify-content:space-between}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px 14px}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.more{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.more summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center;gap:8px}.more[open] summary{margin-bottom:12px}
+.drop{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 14px;text-align:left;margin:0;padding:14px 16px;border-color:#5a2a2a;background:rgba(179,36,31,.08)}
+.drop svg{width:34px;height:34px;fill:none;stroke:var(--gold2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.drop span b{font-size:16px;margin-bottom:2px}.drop .st{grid-column:1/-1;margin:0}.drop .st:empty{display:none}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px;margin:14px 0}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.rar{margin:0}.rar select{flex:1}
+.trio .fi label{flex-direction:row;align-items:baseline;gap:6px}
+.accs{grid-template-columns:1fr!important;gap:8px!important}
+details.acc{padding:0;display:block}details.acc summary{list-style:none;cursor:pointer;padding:12px;min-height:52px}details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin-left:4px;transition:transform .15s}details.acc[open] summary::after{transform:rotate(-135deg)}
+.as{margin-left:auto;font-size:13px;color:var(--mute);text-align:right}.acc.on .as{color:var(--ink)}
+.ab{display:grid;gap:8px;padding:0 12px 14px}.sl{font-size:13px;color:var(--mute);margin:4px 0 -2px}
+.kv2{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}.kv2 span{display:block;font-size:13px;color:var(--mute)}.kv2 b{font-size:17px;font-variant-numeric:tabular-nums}
+.tabs{display:flex;width:100%;margin:16px 0 12px}.tabs button{flex:1;padding:8px 4px;font-size:14px}
+@media(max-width:420px){nav button{font-size:10.5px}.fi label small{display:none}}
+.tp .gain{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 4em;font-size:14px}
+.tp .goalrow{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.tp .cmp{font-size:13px}.tp .cmp td,.tp .cmp th{padding:6px 3px}
+.core{display:grid;grid-template-columns:minmax(0,1.4fr) 84px minmax(0,1fr) 40px;gap:8px;margin-top:8px}
+.add{background:none;border:0;color:var(--gold2);font-weight:600;cursor:pointer;padding:10px 0;min-height:44px}
+.dps{display:flex;align-items:baseline;gap:12px;margin:22px 0 14px;flex-wrap:wrap}
+.dps b{font-size:clamp(36px,8vw,52px);line-height:1;font-weight:800}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kv span{display:block;font-size:13px;color:var(--mute)}.kv b{font-size:18px;font-variant-numeric:tabular-nums}
+.gain{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.5em;align-items:center;gap:10px;padding:5px 0;font-size:15px}
+.gain .bb{height:8px;background:var(--card2);border-radius:9px;overflow:hidden}.gain .bb i{display:block;height:100%;background:linear-gradient(90deg,#8e1a16,#c92e27);border-radius:9px}
+.gain em{font-style:normal;text-align:right;color:var(--ok);font-variant-numeric:tabular-nums}
+.cmp{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+.cmp td,.cmp th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.cmp th{color:var(--mute);font-weight:500;font-size:13px}.cmp td:first-child,.cmp th:first-child{text-align:left}
+.up{color:var(--ok)}.down{color:var(--mark)}
+.sub{margin-top:22px}
+.sub h3{display:flex;align-items:center;gap:8px}
+.goalrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+</style>
+<section data-v="build">
+  <h2>Mon build</h2>
+  <p class="note" style="margin:0">Ton arme actuelle. C'est elle qui s'affiche dans Accueil et sert à toutes les comparaisons. Mets-la à jour à chaque changement.</p>
+  <div id="ed-mine"></div>
+</section>
+
+<section data-v="publier">
+  <h2>Publier un build</h2>
+  <p class="pubauth" id="pubAuth" hidden></p>
+  <p class="note" style="margin:0">Publie ton build ou celui d'un autre joueur, quelqu'un de ton clan par exemple, à partir de sa capture. Ton build à toi ne change pas.</p>
+  <div id="ed-pub"></div>
+</section>
+
+<style>
+.filt{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.filt select{width:auto;min-width:150px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{background:none;border:0;padding:8px 12px;min-height:40px;cursor:pointer;color:var(--mute);font-weight:600}
+.seg button.on{background:var(--card2);color:var(--ink)}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;padding:14px 0 14px 12px;border-bottom:1px solid var(--line);border-left:3px solid var(--line)}
+.pl h4{margin:0;font-size:17px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pl h4 small{font-weight:500;color:var(--mute);font-size:13px;display:inline-flex;align-items:center;gap:5px}
+.pl .meta{font-size:13px;color:var(--mute)}
+.pl .v{text-align:right;font-variant-numeric:tabular-nums}.pl .v b{display:block;font-size:18px}.pl .v span{font-size:13px}
+.pl .acts{display:flex;gap:4px}
+.lnk{background:none;border:0;color:var(--gold2);font-weight:600;cursor:pointer;min-height:40px;padding:6px 8px}
+.lnk.m{color:var(--mute);font-weight:500}
+.pl{cursor:pointer;transition:background .15s}.pl:hover{background:rgba(255,255,255,.03)}
+.pl .nt{grid-column:1/-1;font-size:14px;color:#c9c6bf}
+@media(max-width:560px){.pl{grid-template-columns:minmax(0,1fr) auto}.pl .acts{grid-column:1/-1}}
+</style>
+<section data-v="joueurs">
+  <h2 style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">Builds des joueurs <small class="note" id="pCount" style="font-weight:500"></small></h2>
+  <div class="filt">
+    <select id="fW" aria-label="Arme"></select>
+    <label for="fR" style="margin:0">Rareté max</label><select id="fR"></select>
+  </div>
+  <div class="filt" style="justify-content:space-between">
+    <div class="seg" id="fU"></div>
+    <div class="seg" id="fS"></div>
+  </div>
+  <div class="card" style="padding:4px 16px"><div id="pList"><p class="note">Chargement des builds…</p></div></div>
+</section>
+
+<style>
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card2);padding:6px 14px;cursor:pointer;font-weight:600}
+.chip.on{background:#2a1012;border-color:#c92e27;color:var(--gold2)}
+.mult{display:flex;align-items:center;gap:10px;background:var(--card2);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:15px}
+.mult b{color:var(--gold2)}
+.prog{height:10px;background:var(--card2);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#8e1a16,var(--gold2));border-radius:99px;width:0}
+</style>
+<section data-v="raid">
+  <h2>Calculateur de raid</h2>
+  <p class="note" style="margin:0 0 16px">Choisis un raid ou crée le tien, puis règle le nombre de tours.</p>
+  <div class="chips" id="chips"></div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Le raid</h3>
+      <div class="grid">
+        <div><label for="rName">Nom</label><input id="rName" type="text" placeholder="ex. P T5"></div>
+        <div class="row">
+          <div><label for="rMark" style="display:flex;align-items:center;gap:6px" data-b="mark" data-s="20">Marques de raid par tour</label><input id="rMark" type="number" min="0" step="1" inputmode="numeric"></div>
+          <div><label for="rCore" style="display:flex;align-items:center;gap:6px" data-b="core" data-s="20">Noyaux par tour</label><input id="rCore" type="number" min="0" step="0.1" inputmode="decimal"></div>
+        </div>
+        <div><label for="rBase">Ces gains sont…</label>
+          <select id="rBase"><option value="screen">ceux de l'écran de fin (déjà doublés si j'ai 2x Raid)</option><option value="base">les gains de base, sans gamepass</option></select></div>
+        <div class="row">
+          <div><label for="rMin">Durée d'un tour (min)</label><input id="rMin" type="number" min="0" step="1" inputmode="numeric"></div>
+          <div><label for="rSec">et secondes</label><input id="rSec" type="number" min="0" max="59" step="1" inputmode="numeric"></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" id="saveRaid">Enregistrer ce raid</button>
+          <button class="btn ghost" id="newRaid">Nouveau</button>
+          <button class="btn ghost" id="delRaid">Supprimer</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>La session</h3>
+      <div class="row">
+        <div><label for="sRuns">Nombre de tours</label><input id="sRuns" type="number" min="1" step="1" inputmode="numeric"></div>
+        <div><label for="sBoost">Bonus en plus (×)</label><input id="sBoost" type="number" min="1" step="0.25" inputmode="decimal"></div>
+      </div>
+      <div class="mult">Multiplicateur appliqué : <b id="multTxt">×1</b></div>
+      <div class="res" style="margin-top:14px">
+        <div class="stat m" data-b="mark"><b id="oMark">0</b><span>Marques de raid</span></div>
+        <div class="stat c" data-b="core"><b id="oCore">0</b><span>Noyaux</span></div>
+        <div class="stat"><b id="oTime">0 min</b><span>Durée totale</span></div>
+      </div>
+      <div class="res" style="margin-top:12px">
+        <div class="stat"><b id="oMh" style="font-size:24px">0</b><span>Marques / heure</span></div>
+        <div class="stat"><b id="oCh" style="font-size:24px">0</b><span>Noyaux / heure</span></div>
+      </div>
+      <button class="btn gold" id="logBtn" style="margin-top:16px;width:100%">Ajouter à l'historique</button>
+    </div>
+  </div>
+</section>
+
+<section data-v="raid" id="objectif" style="margin-top:28px">
+  <h2>Objectif</h2>
+  <p class="note" style="margin:0 0 16px">Combien de tours de <b id="gRaid">ton raid</b> pour atteindre ton total ?</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Marques de raid</h3>
+      <div class="row">
+        <div><label for="gMhave">J'en ai</label><input id="gMhave" type="number" min="0" inputmode="numeric"></div>
+        <div><label for="gMwant">Il m'en faut</label><input id="gMwant" type="number" min="0" inputmode="numeric"></div>
+      </div>
+      <div class="prog"><i id="gMbar"></i></div>
+      <p id="gMtxt" style="margin:8px 0 0"></p>
+    </div>
+    <div class="card">
+      <h3>Noyaux</h3>
+      <div class="row">
+        <div><label for="gChave">J'en ai</label><input id="gChave" type="number" min="0" inputmode="numeric"></div>
+        <div><label for="gCwant">Il m'en faut</label><input id="gCwant" type="number" min="0" inputmode="numeric"></div>
+      </div>
+      <div class="prog"><i id="gCbar"></i></div>
+      <p id="gCtxt" style="margin:8px 0 0"></p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Pour tout avoir</h3>
+    <p id="gAll" style="margin:0;font-size:20px"></p>
+    <button class="btn" id="gUse" style="margin-top:12px">Mettre ce nombre de tours dans le calculateur</button>
+  </div>
+</section>
+
+<style>
+.hist{width:100%;border-collapse:collapse;font-size:15px}
+.hist th{text-align:left;color:var(--mute);font-weight:500;font-size:13px;padding:8px 6px;border-bottom:1px solid var(--line)}
+.hist td{padding:10px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.x{background:none;border:0;color:var(--mute);cursor:pointer;min-width:36px;min-height:36px;font-size:18px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<section data-v="historique">
+  <h2>Historique</h2>
+  <div class="res" style="margin:12px 0 16px">
+    <div class="stat m" data-b="mark"><b id="tMark">0</b><span>Marques au total</span></div>
+    <div class="stat c" data-b="core"><b id="tCore">0</b><span>Noyaux au total</span></div>
+    <div class="stat"><b id="tRuns">0</b><span>Tours joués</span></div>
+  </div>
+  <div class="card"><div id="histBox"></div></div>
+</section>
+
+<style>
+.set{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.set:last-child{border:0}
+</style>
+<section data-v="reglages">
+  <h2>Réglages</h2>
+  <div class="card" style="margin-top:12px">
+    <h3>Gamepasses</h3>
+    <div class="gp" id="gpSet"></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="set"><div>Revoir l'écran de bienvenue</div><button class="btn" id="reWelcome">Ouvrir</button></div>
+    <div class="set"><div>Effacer l'historique</div><button class="btn" id="clrHist">Effacer</button></div>
+    <div class="set"><div>Tout remettre à zéro<div class="note">Raids, historique et gamepasses</div></div><button class="btn" id="reset">Réinitialiser</button></div>
+  </div>
+  <p class="note" style="margin-top:14px">Lecture seule : rien n'est envoyé au jeu. Ton build et tes raids restent dans ce navigateur ; seuls les builds que tu publies sont partagés.</p>
+</section>
+</main>
+
+<style>
+.auth{min-height:38px;padding:6px 12px;font-size:14px;display:inline-flex;align-items:center;gap:8px;margin-left:8px}.auth img{width:22px;height:22px;border-radius:50%}
+.auth.dc{background:#5865f2;border-color:#5865f2;color:#fff}
+.pubauth{background:rgba(88,101,242,.12);border:1px solid rgba(88,101,242,.45);border-radius:12px;padding:12px 14px;margin:10px 0 0}
+.drop,.or{display:none!important}
+.tm{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.tm:last-child{border:0}.tm img,.tm .av{width:32px;height:32px;border-radius:50%;background:var(--card2);flex:none}.tm b{flex:1}
+.adm h3{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.arow:last-child{border-bottom:0}.arow .meta{font-size:13px;color:var(--mute)}
+.arow .acts{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.lnk.d{color:var(--mark)}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:rgba(255,90,74,.15);color:var(--mark);border:1px solid rgba(255,90,74,.4)}
+.badge.ok{background:rgba(143,224,74,.12);color:var(--gold2);border-color:rgba(143,224,74,.4)}
+textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;font-size:16px;min-height:120px;resize:vertical;color:inherit}
+.steps{margin:8px 0 0;padding-left:22px}.steps li{margin:6px 0}
+.lg{display:grid;gap:0}.lg div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.lg span{color:var(--mute);white-space:nowrap}
+</style>
+<section data-v="admin" class="adm">
+  <h2>Panel admin</h2>
+  <p class="note" id="admWho" style="margin:0 0 14px"></p>
+  <div class="res" style="margin-bottom:14px">
+    <div class="stat"><b id="admN">0</b><span>Builds publiés</span></div>
+    <div class="stat m"><b id="admR">0</b><span>Builds signalés</span></div>
+    <div class="stat c"><b id="admL">0</b><span>Actions d'admin</span></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Builds signalés <span class="badge" id="admRb">0</span></h3><div id="admRep"></div></div>
+    <div class="card"><h3>Annonces de l'accueil</h3>
+      <div class="grid" style="gap:10px">
+        <div class="row"><div><label for="anVer">Version</label><input id="anVer" type="text" maxlength="20"></div><div><label for="anDate">Date</label><input id="anDate" type="text" maxlength="40"></div></div>
+        <div><label for="anTitle">Titre</label><input id="anTitle" type="text" maxlength="80"></div>
+        <div><label for="anItems">Nouveautés <small class="note">une par ligne</small></label><textarea id="anItems" maxlength="1500"></textarea></div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn gold" id="anSave">Publier l'annonce</button><span class="note" id="anMsg" aria-live="polite"></span></div>
+      </div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Tous les builds <input id="admQ" type="search" placeholder="Chercher un pseudo, une arme…" style="max-width:280px" aria-label="Chercher un build"></h3><div id="admAll"></div></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Équipe</h3><div id="admTeam"><p class="note">Chargement…</p></div></div>
+    <div class="card"><h3>Journal des actions</h3><div class="lg" id="admLog"><p class="note">Aucune action pour l'instant.</p></div></div>
+  </div>
+</section>
+
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#120a0b;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav div{max-width:860px;margin:auto;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+nav button{background:none;border:0;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 1px 8px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;min-height:56px}
+nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--gold2);text-shadow:0 0 10px rgba(143,224,74,.5)}
+</style>
+<nav><div id="nav"></div></nav>
+
+<style>
+.ov{position:fixed;inset:0;z-index:10;background:rgba(6,8,11,.72);display:none;align-items:center;justify-content:center;padding:16px}
+.ov.on{display:flex}
+.modal{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;max-width:460px;width:100%;max-height:92vh;overflow:auto}
+.modal h2{font-size:28px}
+.gp{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin:12px 0}
+.gp button{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:96px}
+.gp svg{width:44px;height:44px;opacity:.4;filter:grayscale(.85)}
+.gp button.on svg{filter:none;opacity:1}
+.gp b{font-size:15px}.gp span{font-size:12px;color:var(--mute)}
+.gp button.on{border-color:var(--gold);background:#2a1012}.gp button.on svg{opacity:1}.gp button.on b{color:var(--gold2)}
+.chk{display:flex;align-items:center;gap:10px;margin:6px 0 18px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:#c92e27}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<style>
+.det{max-width:720px;padding:0;overflow:hidden}
+.dhd{position:relative;padding:22px 22px 18px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,rgba(179,36,31,.25),transparent 60%)}
+.dhd h2{font-size:clamp(24px,5vw,32px);padding-right:44px}
+.dhd .meta{color:var(--mute);font-size:14px;margin-top:4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dcl{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card2);font-size:22px;cursor:pointer}
+.dbd{padding:18px 22px 22px;max-height:70vh;overflow:auto}
+.dbd h3{font-size:16px;margin:20px 0 10px;color:var(--gold2)}
+.dst{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:2px 20px}
+.dst div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.dst span{color:var(--mute)}.dst b{font-variant-numeric:tabular-nums}
+.dac{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.dac .acc{gap:6px}.dac .ln2{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.rkb{display:inline-block;min-width:34px;text-align:center;font-weight:700;border:1px solid;border-radius:6px;padding:0 5px;font-size:13px}
+.dft{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+</style>
+<div class="ov" id="detail" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="modal det" id="detBox"></div></div>
+<div class="ov" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wT">
+  <div class="modal">
+    <img src="logo.jpg" alt="Logo EvilReborn ZCD" class="wlogo" width="96" height="96"><h2 id="wT">Bienvenue sur EvilReborn ZCD</h2>
+    <p class="note" style="font-size:15px;margin:8px 0 18px">Deux réglages et c'est parti. Tout se modifie ensuite dans Réglages.</p>
+    <b>Gamepasses</b>
+    <div class="gp" id="gpWel"></div>
+    <label class="chk"><input type="checkbox" id="wSample" checked> Charger des raids d'exemple</label>
+    <div class="foot"><span class="note">Lecture seule : rien n'est envoyé au jeu.</span><button class="btn gold" id="wGo">Continuer</button></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="gh.js"></script>
+<script>
+{
+const I={
+home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+raid:'<path d="M4 20l7-7M14 4l6 6-9 9-6-6z"/><path d="M15 9l-3 3"/>',
+goal:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+hist:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 3"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 14H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+clover:'<path d="M12 12c-3-5-8-3-6 0 -3 2 2 6 6 0zM12 12c5-3 3-8 0-6-2-3-6 2 0 6zM12 12c3 5 8 3 6 0 3-2-2-6-6 0zM12 12c-5 3-3 8 0 6 2 3 6-2 0-6zM12 12l4 9"/>',
+drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
+coin:'<circle cx="12" cy="12" r="9"/><path d="M12 7l4 5-4 5-4-5z"/>',
+star:'<circle cx="12" cy="12" r="8"/><path d="M12 4v4M12 16v4M4 12h4M16 12h4M12 9l3 3-3 3-3-3z"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v6M9 11h6"/>'
+};
+const ico=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const B={
+chance:['#3f8f4e','#1d4a27','<path d="M24 24c-6-10-16-6-12 0-6 4 4 12 12 0zM24 24c10-6 6-16 0-12-4-6-12 4 0 12zM24 24c6 10 16 6 12 0 6-4-4-12-12 0zM24 24c-10 6-6 16 0 12 4 6 12-4 0-12z" fill="#bff0b0"/><path d="M24 24l7 14" stroke="#bff0b0" stroke-width="2.5" stroke-linecap="round"/>'],
+drops:['#a34fd0','#4b1f66','<path d="M20 10h8v5l7 10v9a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4v-9l7-10z" fill="#f1d8ff"/><path d="M14 28h20v6a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" fill="#c37ae8"/><rect x="19" y="7" width="10" height="4" rx="1.5" fill="#f1d8ff"/>'],
+or:['#d8a531','#6b4a10','<circle cx="24" cy="24" r="12" fill="#ffe29a"/><circle cx="24" cy="24" r="8.5" fill="none" stroke="#c48a1c" stroke-width="2"/><path d="M24 17l5 7-5 7-5-7z" fill="#c48a1c"/>'],
+niveau:['#3e7fd6','#173866','<path d="M24 9l4.4 9 9.6 1.3-7 6.7 1.7 9.6L24 31l-8.7 4.6 1.7-9.6-7-6.7 9.6-1.3z" fill="#d6e8ff"/><path d="M24 17v10M20 21l4-4 4 4" stroke="#3e7fd6" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'],
+raid:['#c9503b','#5a1a12','<path d="M24 9l12 4.5v9c0 7.5-5.2 12.6-12 14.5-6.8-1.9-12-7-12-14.5v-9z" fill="#ffd2c6"/><path d="M18 30l12-12M18 18l12 12" stroke="#c9503b" stroke-width="3" stroke-linecap="round"/>'],
+mark:['#c9503b','#5a1a12','<path d="M24 10l11 6v16l-11 6-11-6V16z" fill="#ffd2c6"/><path d="M24 16l6 4v8l-6 4-6-4v-8z" fill="#c9503b"/>'],
+core:['#5fae2e','#1d3d0f','<circle cx="24" cy="24" r="11" fill="#d9ffc0"/><circle cx="24" cy="24" r="6" fill="#5fae2e"/><circle cx="24" cy="24" r="2.5" fill="#fff"/><path d="M24 8v4M24 36v4M8 24h4M36 24h4" stroke="#d9ffc0" stroke-width="2.5" stroke-linecap="round"/>']
+};
+const badge=(n,s=40)=>{const[a,b,g]=B[n];return `<svg class="bdg" width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="g${n}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient></defs><circle cx="24" cy="24" r="22" fill="url(#g${n})" stroke="${a}" stroke-opacity=".6" stroke-width="2"/><circle cx="24" cy="24" r="19" fill="none" stroke="#fff" stroke-opacity=".12"/>${g}</svg>`};
+document.querySelectorAll('[data-b]').forEach(e=>e.insertAdjacentHTML('afterbegin',badge(e.dataset.b,+e.dataset.s||34)));
+let ADMIN=false;
+const TABS=[['accueil','Accueil','home'],['build','Mon build','gun'],['publier','Publier','upl'],['joueurs','Joueurs','ppl'],['raid','Raid','raid'],['historique','Historique','hist'],['reglages','Réglages','gear']];
+I.gun='<path d="M3 9h14l2-2h2v4h-3l-1 2h-4l-1 3H8l1-3H3z"/><path d="M12 13v2"/>';
+I.shield2='<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>';
+I.upl='<path d="M12 15V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/>';
+I.ppl='<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14a5 5 0 0 1 5.5 5"/>';
+const PASSES=[['chance','2x Chance','Forge et drops','clover'],['drops','2x Drops','Mobs','drop'],['or','2x Or','Or gagné','coin'],['niveau','2x Niveau','Expérience','star'],['raid','2x Raid','Raids','shield']];
+const SAMPLE=[
+ {id:'s1',name:'P T5',mark:40,core:2,base:'screen',sec:270,sample:1},
+ {id:'s2',name:'P T3',mark:24,core:1,base:'screen',sec:200,sample:1}];
+const KEY='zcdraid.v1';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(n,d=0)=>(isFinite(n)?n:0).toLocaleString('fr-FR',{maximumFractionDigits:d});
+const dur=s=>{s=Math.round(s);if(!isFinite(s)||s<=0)return '0 min';const h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return h?`${h} h ${String(m).padStart(2,'0')}`:m?`${m} min${r?' '+String(r).padStart(2,'0')+' s':''}`:`${r} s`};
+const def=()=>({welcomed:false,passes:{raid:false},raids:[],cur:null,runs:20,boost:1,goal:{mh:0,mw:500,ch:0,cw:20},hist:[],tab:'accueil',mine:newBuild(),draft:newBuild(),myBuilds:[],pf:{w:'',r:'',u:'',s:'fort'}});
+let S;
+function load(d){S=Object.assign(def(),d&&typeof d==='object'?d:{});
+ if(!d||!Object.keys(d).length){try{const j=localStorage.getItem(KEY);if(j)S=Object.assign(def(),JSON.parse(j))}catch(e){}}
+ if(location.hash){const t=location.hash.slice(1);if(TABS.some(x=>x[0]===t)||t==='admin')S.tab=t}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const raid=()=>S.raids.find(r=>r.id===S.cur)||S.raids[0]||{id:null,name:'',mark:0,core:0,base:'screen',sec:0};
+function mult(r){const pass=S.passes.raid?2:1;const fromScreen=r.base==='screen';return (fromScreen?1:pass)*(+S.boost||1)}
+function calc(r,runs){const m=mult(r);const mk=(+r.mark||0)*m,co=(+r.core||0)*m,sec=+r.sec||0;
+ return{mk,co,sec,tm:mk*runs,tc:co*runs,ts:sec*runs,mh:sec?mk*3600/sec:0,ch:sec?co*3600/sec:0}}
+
+function renderPasses(){
+ const btns=PASSES.map(p=>`<button type="button" data-p="${p[0]}" class="${S.passes[p[0]]?'on':''}" aria-pressed="${!!S.passes[p[0]]}">${badge(p[0],44)}<b>${p[1]}</b><span>${p[2]}</span></button>`).join('');
+ $('gpWel').innerHTML=btns;$('gpSet').innerHTML=btns;
+ $('passes').innerHTML=S.passes.raid?'<span class="pass on">2x Raid</span>':'<span class="pass">Sans 2x Raid</span>';
+}
+function renderNav(){const T=ADMIN?[...TABS,['admin','Admin','shield2']]:TABS;$('nav').style.gridTemplateColumns=`repeat(${T.length},minmax(0,1fr))`;
+ $('nav').innerHTML=T.map(t=>`<button data-go="${t[0]}" class="${S.tab===t[0]?'on':''}" aria-current="${S.tab===t[0]?'page':'false'}">${ico(t[2])}${t[1]}</button>`).join('');
+ const cur=S.tab==='admin'&&!ADMIN?'accueil':S.tab;document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===cur));
+}
+function go(t){S.tab=t;try{history.replaceState(null,'','#'+t)}catch(e){}renderNav();save();scrollTo(0,0)}
+
+function fillRaid(){const r=raid();
+ $('rName').value=r.name;$('rMark').value=r.mark;$('rCore').value=r.core;$('rBase').value=r.base;
+ $('rMin').value=Math.floor((r.sec||0)/60);$('rSec').value=(r.sec||0)%60;
+ $('sRuns').value=S.runs;$('sBoost').value=S.boost;}
+function renderChips(){
+ $('chips').innerHTML=S.raids.map(r=>`<button class="chip ${r.id===raid().id?'on':''}" data-r="${esc(r.id)}">${esc(r.name||'Sans nom')}</button>`).join('')||'<span class="note">Aucun raid enregistré : remplis le formulaire puis « Enregistrer ce raid ».</span>';
+}
+function readRaid(){const r=raid();if(!r.id)return r;
+ r.name=$('rName').value.trim();r.mark=+$('rMark').value||0;r.core=+$('rCore').value||0;r.base=$('rBase').value;
+ r.sec=(+$('rMin').value||0)*60+(+$('rSec').value||0);return r}
+function renderCalc(){
+ const r=raid();S.runs=Math.max(1,Math.round(+$('sRuns').value||1));S.boost=Math.max(1,+$('sBoost').value||1);
+ const c=calc(r,S.runs);
+ const parts=[];if(r.base==='base'&&S.passes.raid)parts.push('2x Raid');if(r.base==='screen'&&S.passes.raid)parts.push('2x Raid déjà compté à l\'écran');if(S.boost>1)parts.push('bonus ×'+fmt(S.boost,2));
+ $('multTxt').textContent='×'+fmt(mult(r),2)+(parts.length?' · '+parts.join(' · '):'');
+ $('oMark').textContent=fmt(c.tm,1);$('oCore').textContent=fmt(c.tc,1);$('oTime').textContent=dur(c.ts);
+ $('oMh').textContent=fmt(c.mh,1);$('oCh').textContent=fmt(c.ch,1);
+ renderHome();renderGoal();
+}
+function renderHome(){const r=raid(),c=calc(r,1);
+ $('hTitle').textContent=r.name?`Raid ${r.name}`:'Prêt à farmer';
+ $('hSub').textContent=r.sec?`${fmt(c.mk,1)} Marques et ${fmt(c.co,1)} Noyaux par tour de ${dur(r.sec)}${S.passes.raid?', avec 2x Raid':''}.`:'Règle ton premier raid dans le calculateur.';
+ $('hMh').textContent=r.sec?fmt(c.mh,0):'–';$('hCh').textContent=r.sec?fmt(c.ch,1):'–';
+ $('hRaids').innerHTML=S.raids.length?S.raids.map(x=>{const k=calc(x,1);return `<button class="btn" data-r="${esc(x.id)}" data-open style="display:flex;justify-content:space-between;gap:10px;text-align:left;flex-wrap:wrap"><span>${esc(x.name||'Sans nom')}</span><span class="note">${fmt(k.mh,0)} Marques/h · ${fmt(k.ch,1)} Noyaux/h</span></button>`}).join(''):'<p class="note" style="margin:0">Aucun raid pour l\'instant.</p>';
+ $('sampleNote').style.display=S.raids.some(x=>x.sample)?'':'none';
+}
+function goalLine(have,want,per,sec,bar,txt,label){
+ const left=Math.max(0,want-have),pct=want>0?Math.min(100,have/want*100):0;$(bar).style.width=pct+'%';
+ if(want<=0){$(txt).textContent='Indique un total visé.';return 0}
+ if(!left){$(txt).innerHTML='<b style="color:var(--ok)">Objectif atteint.</b>';return 0}
+ if(!per){$(txt).textContent=`Il manque ${fmt(left)} ${label}, mais ce raid n'en donne pas.`;return Infinity}
+ const n=Math.ceil(left/per);$(txt).innerHTML=`Il manque <b>${fmt(left)}</b> ${label} : <b>${fmt(n)} tours</b>, environ <b>${dur(n*sec)}</b>.`;return n}
+let need=0;
+function renderGoal(){const g=S.goal,r=raid(),c=calc(r,1);
+ g.mh=+$('gMhave').value||0;g.mw=+$('gMwant').value||0;g.ch=+$('gChave').value||0;g.cw=+$('gCwant').value||0;
+ $('gRaid').textContent=r.name||'ton raid';
+ const a=goalLine(g.mh,g.mw,c.mk,r.sec,'gMbar','gMtxt','Marques de raid'),b=goalLine(g.ch,g.cw,c.co,r.sec,'gCbar','gCtxt','Noyaux');
+ need=Math.max(a,b);
+ $('gAll').innerHTML=need===Infinity?'Ce raid ne permet pas d\'atteindre les deux objectifs.':need?`<b style="color:var(--gold2)">${fmt(need)} tours</b> · ${dur(need*(r.sec||0))} de jeu`:'Rien à farmer : tout est atteint.';
+ $('gUse').style.display=need&&need!==Infinity?'':'none';save();
+}
+function renderHist(){
+ const h=S.hist;$('tMark').textContent=fmt(h.reduce((s,x)=>s+x.m,0),1);$('tCore').textContent=fmt(h.reduce((s,x)=>s+x.c,0),1);$('tRuns').textContent=fmt(h.reduce((s,x)=>s+x.n,0));
+ $('histBox').innerHTML=h.length?`<table class="hist stack"><thead><tr><th>Date</th><th>Raid</th><th>Tours</th><th>Marques</th><th>Noyaux</th><th>Durée</th><th></th></tr></thead><tbody>${h.map((x,i)=>`<tr><td>${esc(new Date(x.t).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))}</td><td>${esc(x.name)}</td><td>${fmt(x.n)}</td><td style="color:var(--mark)">${fmt(x.m,1)}</td><td style="color:var(--core)">${fmt(x.c,1)}</td><td>${dur(x.s)}</td><td><button class="x" data-del="${i}" aria-label="Supprimer cette session">×</button></td></tr>`).join('')}</tbody></table>`:'<p class="note" style="margin:0">Aucune session. Dans l\'onglet Raid, « Ajouter à l\'historique » enregistre ta session.</p>';
+}
+function all(){$('gMhave').value=S.goal.mh;$('gMwant').value=S.goal.mw;$('gChave').value=S.goal.ch;$('gCwant').value=S.goal.cw;
+ renderPasses();renderNav();renderChips();fillRaid();renderCalc();renderHist();
+ $('welcome').classList.toggle('on',!S.welcomed)}
+
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+ const p=e.target.closest('[data-p]');if(p){const k=p.dataset.p;S.passes[k]=!S.passes[k];renderPasses();renderCalc();save();return}
+ const r=e.target.closest('[data-r]');if(r){readRaid();S.cur=r.dataset.r;renderChips();fillRaid();renderCalc();save();if(r.hasAttribute('data-open'))go('raid');return}
+ const d=e.target.closest('[data-del]');if(d){S.hist.splice(+d.dataset.del,1);renderHist();save();return}
+});
+$('wGo').onclick=()=>{if($('wSample').checked&&!S.raids.length){S.raids=SAMPLE.map(x=>({...x}));S.cur='s1'}S.welcomed=true;all();save()};
+$('reWelcome').onclick=()=>{$('welcome').classList.add('on')};
+['rName','rMark','rCore','rBase','rMin','rSec'].forEach(i=>$(i).addEventListener('input',()=>{const r=readRaid();if(r.id)r.sample=0;renderChips();renderCalc();save()}));
+['sRuns','sBoost'].forEach(i=>$(i).addEventListener('input',()=>{renderCalc();save()}));
+['gMhave','gMwant','gChave','gCwant'].forEach(i=>$(i).addEventListener('input',renderGoal));
+$('saveRaid').onclick=()=>{const r=raid();if(r.id){readRaid();}else{const n={id:'r'+Date.now(),name:'',mark:0,core:0,base:'screen',sec:0};S.raids.push(n);S.cur=n.id;readRaid()}
+ const cur=raid();if(!cur.name)cur.name='Raid '+S.raids.length;renderChips();fillRaid();renderCalc();save();$('saveRaid').textContent='Enregistré';setTimeout(()=>$('saveRaid').textContent='Enregistrer ce raid',1200)};
+$('newRaid').onclick=()=>{readRaid();const n={id:'r'+Date.now(),name:'',mark:0,core:0,base:'screen',sec:0};S.raids.push(n);S.cur=n.id;renderChips();fillRaid();renderCalc();save();$('rName').focus()};
+$('delRaid').onclick=()=>{const r=raid();if(!r.id)return;S.raids=S.raids.filter(x=>x.id!==r.id);S.cur=S.raids[0]?.id||null;renderChips();fillRaid();renderCalc();save()};
+$('logBtn').onclick=()=>{const r=readRaid(),c=calc(r,S.runs);S.hist.unshift({t:Date.now(),name:r.name||'Raid',n:S.runs,m:c.tm,c:c.tc,s:c.ts});renderHist();save();$('logBtn').textContent='Ajouté à l\'historique';setTimeout(()=>$('logBtn').textContent='Ajouter à l\'historique',1200)};
+$('gUse').onclick=()=>{if(need&&need!==Infinity){S.runs=need;fillRaid();renderCalc();save();go('raid')}};
+$('clrHist').onclick=e=>{const b=e.currentTarget;if(b.dataset.c){S.hist=[];renderHist();save();b.textContent='Effacer';delete b.dataset.c}else{b.dataset.c=1;b.textContent='Confirmer ?'}};
+$('reset').onclick=e=>{const b=e.currentTarget;if(b.dataset.c){S=def();save();all();EDS.mine.fill();EDS.pub.fill();renderPlayers();b.textContent='Réinitialiser';delete b.dataset.c}else{b.dataset.c=1;b.textContent='Confirmer ?'}};
+addEventListener('hashchange',()=>{const t=location.hash.slice(1);if((TABS.some(x=>x[0]===t)||(ADMIN&&t==='admin'))&&t!==S.tab){S.tab=t;renderNav()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&S.welcomed)$('welcome').classList.remove('on')});
+
+/* ---------- Builds ---------- */
+const WEAP=['Pistol','Deagle','SCAR','AK47','M16','P90','LMG','Barrett','Pumpgun','SPAS-12'];
+const RAR=[['Legendary','#f0a030'],['Mythic','#e04a7a'],['Ancient','#b08a5a'],['Celestial','#7fd3ff'],['Immortal','#ff5a3c'],['Suprême','#ffd84a'],['Éternel','#c38bff'],['Divin','#fff3b0'],['Cosmic','#6a5cff'],['Transcendant','#4fe0c0'],['Ethereal','#e8e8f0'],['Primordial','#ff8a2a'],['Sacred','#ffe07a']];
+const rIdx=r=>Math.max(0,RAR.findIndex(x=>x[0]===r));
+const STATS=[['dmg','Dégâts',''],['rate','Cadence de tir','/min'],['mag','Taille du chargeur',''],['rel','Vitesse de rechargement','s'],['cc','Chance de critique','%'],['cd','Dégâts critiques','×'],['dbl','Double tir','%'],['gs','Tueur de géants','%'],['acc','Précision',''],['bnc','Rebond','%'],['prc','Perforation','%'],['drop','Chance de drop','%'],['gold','Gain d\'or','%']];
+const KEYSTAT=[['dmg','Dégâts'],['cd','Dégâts critiques'],['gs','Tueur de géants'],['dbl','Double tir'],['rate','Cadence de tir'],['mag','Taille du chargeur'],['rel','Vitesse de rechargement']];
+const USAGE=[['boss','Boss'],['farm','Farm'],['hyb','Hybride']];
+const ACC=[['vue','Vue','<circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/><circle cx="12" cy="12" r="1.5"/>'],['laser','Laser','<rect x="2" y="9" width="10" height="6" rx="1.5"/><path d="M12 12h10" stroke-dasharray="2 2"/>'],['sil','Silencieux','<rect x="3" y="8" width="16" height="8" rx="3"/><path d="M19 12h3M8 8v8M13 8v8"/>'],['grip','Poignée avant','<path d="M4 6h16v4H4z"/><path d="M10 10l-1 10h5l1-10"/>'],['mag','Magazine','<path d="M8 3h8l-1 8 3 9h-8l-3-9z"/><path d="M9 8h6"/>'],['rear','Adhérence arrière','<path d="M3 6h12v4H3z"/><path d="M8 10l2 10h5l-3-10"/><path d="M9 14h4M10 17h4"/>'],['stock','Stock','<path d="M2 8h9l9 3v6l-6-1-3-2H2z"/>']];
+const RANKS=[['F','#8a8a8a'],['E','#b5b5b5'],['D','#7fd36a'],['C','#4fa9ff'],['B','#b57bff'],['A','#ffb23f'],['S','#ff5a4a'],['SS','#ff3fa0'],['SSS','#8fe04a']];
+const newLines=()=>[0,1,2].map(()=>({k:'',v:'',r:''}));
+const newAcs=()=>Object.fromEntries(ACC.map(a=>[a[0],{rar:'',stat:'',tier:'',val:'',lines:newLines()}]));
+const newBuild=()=>({weapon:'Pistol',skin:'',rarity:'Legendary',dmg:'',rate:'',mag:'',rel:'',cc:'',cd:1.5,dbl:'',gs:'',acc:'',bnc:'',prc:'',drop:'',gold:'',acs:newAcs(),cores:[],pseudo:'',usage:'boss',note:''});
+const SU=['','K','M','B','T','Qa','Qi','Sx'];
+const big=n=>{n=+n;if(!isFinite(n)||n<=0)return '0';let i=0;while(n>=1000&&i<SU.length-1){n/=1000;i++}return n.toLocaleString('fr-FR',{maximumFractionDigits:n<10?2:n<100?2:2})+(i?' '+SU[i]:'')};
+const parseBig=s=>{s=String(s).trim().replace(/\s/g,'').replace(',','.');const m=s.match(/^([\d.]+)([a-z]*)$/i);if(!m)return NaN;const k=SU.findIndex(u=>u.toLowerCase()===m[2].toLowerCase());return k<0?NaN:+m[1]*1000**k};
+function dps(b,ov={}){const g=k=>{const v=k in ov?ov[k]:b[k];return +v||0};
+ const shots=g('rate')/60,proj=shots*(1+g('dbl')/100),magT=shots?g('mag')/shots:0,rel=g('rel'),up=magT+rel>0?magT/(magT+rel):(magT?1:0);
+ const cd=g('cd')||1,cavg=1+Math.min(100,g('cc'))/100*(cd-1),raw=proj*g('dmg')*cavg,normal=raw*(g('mag')?up:1);
+ return{shots,proj,magT,up,cavg,crit:g('dmg')*cd,raw,normal,boss:normal*(1+g('gs')/100)}}
+function gains(b){const base=dps(b).boss;if(!base)return [];
+ return KEYSTAT.map(([k,l])=>{const v=+b[k]||0,nv=k==='rel'?v/1.1:v*1.1;return[l,dps(b,{[k]:nv}).boss/base-1]}).sort((a,b)=>b[1]-a[1])}
+function solve(b,k,target){const f=x=>dps(b,{[k]:x}).boss;const cur=+b[k]||0;
+ if(k==='rel'){if(f(0)<target)return null;let lo=0,hi=Math.max(cur,1)*100;if(f(hi)>=target)return hi;for(let i=0;i<80;i++){const m=(lo+hi)/2;f(m)>=target?lo=m:hi=m}return lo}
+ let lo=0,hi=Math.max(cur,1);let n=0;while(f(hi)<target&&n++<200)hi*=2;if(f(hi)<target)return null;for(let i=0;i<80;i++){const m=(lo+hi)/2;f(m)>=target?hi=m:lo=m}return hi}
+const bName=b=>[b.skin,b.weapon].filter(Boolean).join(' ');
+const pubs=[];let pubState='load';
+
+const MAIN=['dmg','rate','mag','rel','cc','cd','dbl','gs'],OTHER=['acc','bnc','prc','drop','gold'];
+const HINT={dmg:'Dégâts par balle',rate:'Tirs par minute',mag:'Balles par chargeur',rel:'Durée du rechargement',cc:'Max 100 %',cd:'Ex. 10,78',dbl:'Balles en plus',gs:'Bonus contre les boss'};
+const statIn=(p,k)=>{const[,l,u]=STATS.find(s=>s[0]===k);return `<div class="fi"><label for="${p}-${k}">${l}${HINT[k]?`<small>${HINT[k]}</small>`:''}</label><div class="u"><input id="${p}-${k}" type="number" step="any" min="0" inputmode="decimal" placeholder="–">${u?`<i>${u}</i>`:''}</div></div>`};
+function edHTML(p,pub){return `<div class="edw"><div class="edf">
+ <div class="card blk"><h3>Ton arme</h3>
+  <label class="drop" id="${p}-drop"><input type="file" id="${p}-file" accept="image/png,image/jpeg,image/webp,image/gif" multiple>
+   <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg>
+   <span><b>Remplir avec une capture</b>Glisse, colle (Ctrl+V) ou clique. Tout se remplit tout seul.</span>
+   <span class="st" id="${p}-st"></span></label>
+  <div class="or"><span>ou remplis à la main</span></div>
+  <div class="trio"><div class="fi"><label for="${p}-weapon">Arme</label><select id="${p}-weapon">${WEAP.map(w=>`<option>${w}</option>`).join('')}</select></div>
+   <div class="fi"><label for="${p}-skin">Skin <small>facultatif</small></label><input id="${p}-skin" type="text" placeholder="ex. Galaxy"></div>
+   <div class="fi"><label for="${p}-rarity">Rareté</label><div class="rar"><span class="dot" id="${p}-rdot"></span><select id="${p}-rarity">${RAR.map(r=>`<option>${r[0]}</option>`).join('')}</select></div></div></div>
+ </div>
+ <div class="card blk"><div class="bh"><h3>Stats de l'arme</h3><span class="live">DPS boss <b id="${p}-boss2">0</b></span></div>
+  <p class="note" style="margin:-4px 0 12px">Ces 8 stats servent au calcul du DPS. Recopie-les depuis ta carte d'arme.</p>
+  <div class="sg">${MAIN.map(k=>statIn(p,k)).join('')}</div>
+  <details class="more"><summary>Autres stats <small>n'entrent pas dans le DPS</small></summary><div class="sg">${OTHER.map(k=>statIn(p,k)).join('')}</div></details>
+ </div>
+ <div class="card blk"><div class="bh"><h3>Accessoires</h3><span class="note" id="${p}-acount"></span></div>
+  <p class="note" style="margin:-4px 0 10px">Touche un accessoire pour le remplir : rareté, 3 stats avec leur rank, et son core.</p>
+  <div class="accs" id="${p}-accs"></div></div>
+ ${pub?`<div class="card blk"><h3>Qui et pourquoi</h3><div class="trio">
+   <div class="fi"><label for="${p}-pseudo">Pseudo</label><input id="${p}-pseudo" type="text" maxlength="30"></div>
+   <div class="fi"><label for="${p}-usage">Usage</label><select id="${p}-usage">${USAGE.map(u=>`<option value="${u[0]}">${u[1]}</option>`).join('')}</select></div>
+   <div class="fi"><label for="${p}-note">Note <small>facultatif</small></label><input id="${p}-note" type="text" maxlength="120"></div></div></div>`:''}
+ </div>
+ <aside class="eds"><div class="card">
+  <div class="note">DPS boss</div><div class="dps" style="margin:2px 0 10px"><b id="${p}-boss">0</b></div>
+  <div class="kv2"><div><span>DPS normal</span><b id="${p}-normal">0</b></div><div><span>Temps de tir</span><b id="${p}-up">–</b></div></div>
+  <button class="btn gold" id="${p}-go" style="width:100%;margin-top:14px">${pub?'Publier ce build':'Enregistrer mon build'}</button>
+  <p class="note" id="${p}-msg" style="margin:8px 0 0;min-height:1.2em" aria-live="polite"></p>
+  <div class="seg tabs" role="tablist">${[['g','Priorités'],['o','Objectif'],['c','Comparer']].map((t,i)=>`<button role="tab" data-pt="${t[0]}" class="${i?'':'on'}">${t[1]}</button>`).join('')}</div>
+  <div class="tp" data-pp="g"><p class="note" style="margin:0 0 6px">Ce que rapporte +10 % sur chaque stat :</p><div id="${p}-gains"></div></div>
+  <div class="tp" data-pp="o" hidden><p class="note" style="margin:0 0 8px">Quel DPS boss vises-tu ? Écris par ex. 5 B ou 1,2 T.</p>
+   <div class="goalrow"><input id="${p}-gt" type="text" placeholder="DPS visé" aria-label="DPS boss visé"><select id="${p}-gk" aria-label="Stat à monter">${KEYSTAT.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('')}</select></div>
+   <p id="${p}-gr" style="margin:10px 0 0"></p></div>
+  <div class="tp" data-pp="c" hidden><select id="${p}-cmp" aria-label="Comparer avec"></select><div id="${p}-cmpres"></div></div>
+  <details class="more" style="margin-top:14px"><summary>Détail du calcul</summary><div class="kv2" style="margin-top:8px">
+   <div><span>Un critique</span><b id="${p}-crit">0</b></div><div><span>Critique moyen</span><b id="${p}-cavg">×1</b></div>
+   <div><span>Projectiles / s</span><b id="${p}-proj">0</b></div><div><span>Tir par chargeur</span><b id="${p}-magT">—</b></div>
+   <div><span>Rechargement</span><b id="${p}-relp">0 %</b></div></div></details>
+ </div></aside></div>`}
+const accSum=a=>{const n=a.lines.filter(x=>x.k).length,parts=[];if(a.rar)parts.push(a.rar);if(n)parts.push(n+' stat'+(n>1?'s':''));if(a.stat)parts.push('core '+a.stat+(a.tier?' T'+a.tier:''));return parts.join(' · ')||'Vide'};
+function editor(p,key,pub){
+ const root=$('ed-'+p);root.innerHTML=edHTML(p,pub);const B=()=>S[key];
+ const fill=()=>{const b=B();['weapon','skin','rarity',...STATS.map(s=>s[0]),...(pub?['pseudo','usage','note']:[])].forEach(k=>{const e=$(p+'-'+k);if(e)e.value=b[k]??''});drawCores();accCount();calcE()};
+ const drawCores=()=>{const A=B().acs;$(p+'-accs').innerHTML=ACC.map(([k,l,ic])=>{const a=A[k],r=a.rar?RAR[rIdx(a.rar)][1]:'',on=a.rar||a.stat||a.lines.some(x=>x.k);return `<details class="acc${on?' on':''}" style="${r?'--rc:'+r:''}"><summary class="ah"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><b>${l}</b><span class="as">${esc(accSum(a))}</span></summary><div class="ab">
+  <label class="sl">Rareté</label><select data-ak="${k}" data-af="rar" aria-label="Rareté ${l}"><option value="">Aucun</option>${RAR.map(x=>`<option${a.rar===x[0]?' selected':''}>${x[0]}</option>`).join('')}</select>
+  <label class="sl">Stats <small>stat · valeur · rank</small></label><div class="al">${a.lines.map((ln,i)=>{const rc=ln.r?RANKS.find(x=>x[0]===ln.r)?.[1]:'';return `<div class="ln"><select data-ak="${k}" data-li="${i}" data-af="k" aria-label="Stat ${i+1} ${l}"><option value="">Stat ${i+1}</option>${STATS.map(([sk,sl])=>`<option value="${sk}"${ln.k===sk?' selected':''}>${sl}</option>`).join('')}</select><div class="u"><input type="number" step="any" inputmode="decimal" data-ak="${k}" data-li="${i}" data-af="v" value="${esc(ln.v)}" placeholder="–" aria-label="Valeur en % stat ${i+1} ${l}" style="padding-right:26px"><i style="right:8px">%</i></div><select class="rk" style="${rc?'color:'+rc+';border-color:'+rc:''}" data-ak="${k}" data-li="${i}" data-af="r" aria-label="Rank stat ${i+1} ${l}"><option value="">–</option>${RANKS.map(x=>`<option${ln.r===x[0]?' selected':''}>${x[0]}</option>`).join('')}</select></div>`}).join('')}</div>
+  <label class="sl">Core <small>stat · tier · valeur</small></label><div class="ac"><input type="text" data-ak="${k}" data-af="stat" value="${esc(a.stat)}" placeholder="Core (ex. Combo)" aria-label="Core ${l}"><select data-ak="${k}" data-af="tier" aria-label="Tier ${l}"><option value="">T–</option>${[1,2,3,4,5,6,7,8,9,10].map(t=>`<option value="${t}"${+a.tier===t?' selected':''}>T${t}</option>`).join('')}</select><input type="text" data-ak="${k}" data-af="val" value="${esc(a.val)}" placeholder="+73 %" aria-label="Valeur ${l}"></div></div></details>`}).join('')};
+ const calcE=()=>{const b=B(),d=dps(b);
+  $(p+'-rdot').style.background=RAR[rIdx(b.rarity)][1];
+  $(p+'-boss').textContent=big(d.boss);$(p+'-boss2').textContent=big(d.boss);$(p+'-up').textContent=d.magT?fmt(d.up*100,1)+' %':'–';$(p+'-normal').textContent=big(d.normal);$(p+'-crit').textContent=big(d.crit);
+  $(p+'-proj').textContent=fmt(d.proj,0);$(p+'-magT').textContent=d.magT?fmt(d.magT,2)+' s':'—';
+  $(p+'-relp').textContent=fmt((1-d.up)*100,1)+' %';$(p+'-cavg').textContent='×'+fmt(d.cavg,2);
+  const gs=gains(b),mx=Math.max(...gs.map(x=>x[1]),1e-9);
+  $(p+'-gains').innerHTML=gs.length?gs.map(([l,v])=>`<div class="gain"><span>${l}</span><div class="bb"><i style="width:${Math.max(0,v/mx*100)}%"></i></div><em>+${fmt(v*100,1)} %</em></div>`).join(''):'<p class="note" style="margin:0">Remplis les stats pour voir quoi améliorer en priorité.</p>';
+  goalE();cmpE();if(key==='mine')renderHomeBuild()};
+ const goalE=()=>{const b=B(),k=$(p+'-gk').value,t=parseBig($(p+'-gt').value),cur=dps(b).boss,out=$(p+'-gr');
+  if(!$(p+'-gt').value.trim()){out.textContent='';return}
+  if(!isFinite(t)||t<=0){out.textContent='Écris un nombre, par exemple 5 B ou 1,2 T.';return}
+  if(!cur){out.textContent='Remplis d\'abord les stats.';return}
+  const v=solve(b,k,t),l=KEYSTAT.find(s=>s[0]===k)[1];
+  if(v==null){out.textContent=`Impossible d'atteindre ${big(t)} avec ${l.toLowerCase()} seule.`;return}
+  const u=STATS.find(s=>s[0]===k)[2];out.innerHTML=`${esc(l)} : <b style="color:var(--gold2)">${fmt(v,v<10?2:0)}${u?' '+esc(u):''}</b> <span class="note">(actuellement ${fmt(+b[k]||0,2)})</span>`};
+ const cmpE=()=>{const sel=$(p+'-cmp'),cur=sel.value,opts=compList(key);
+  sel.innerHTML='<option value="">—</option>'+opts.map((o,i)=>`<option value="${esc(o.id)}">${esc(o.label)} (${big(dps(o.b).boss)})</option>`).join('');
+  if(opts.some(o=>o.id===cur))sel.value=cur;else if(cmpPick[p]&&opts.some(o=>o.id===cmpPick[p])){sel.value=cmpPick[p]}
+  const o=opts.find(x=>x.id===sel.value),box=$(p+'-cmpres');if(!o){box.innerHTML='';return}
+  const a=B(),da=dps(a),db_=dps(o.b);
+  box.innerHTML=`<table class="cmp"><thead><tr><th></th><th>Ce build</th><th>${esc(o.label)}</th><th>Écart</th></tr></thead><tbody>
+   <tr><td><b>DPS boss</b></td><td><b>${big(da.boss)}</b></td><td><b>${big(db_.boss)}</b></td><td class="${db_.boss>da.boss?'up':'down'}">${da.boss?'×'+fmt(db_.boss/da.boss,2):''}</td></tr>
+   ${STATS.slice(0,8).map(([k,l])=>{const x=+a[k]||0,y=+o.b[k]||0,r=x?y/x-1:0,inv=k==='rel';const c=!r?'':((r>0)!==inv?'up':'down');return `<tr><td>${l}</td><td>${fmt(x,2)}</td><td>${fmt(y,2)}</td><td class="${c}">${r?(r>0?'+':'')+fmt(r*100,1)+' %':''}</td></tr>`}).join('')}</tbody></table>`};
+ root.addEventListener('input',e=>{const t=e.target,b=B();
+  if(t.dataset.ak){setAcc(t);return}
+  const k=t.id.slice(p.length+1);
+  if(k==='gt'||k==='gk'){goalE();return}if(k==='cmp'){cmpPick[p]=t.value;cmpE();return}if(k==='file')return;
+  if(k in b){b[k]=t.value;save();calcE()}});
+ const setAcc=t=>{const a=B().acs[t.dataset.ak];if(t.dataset.li!=null){a.lines[+t.dataset.li][t.dataset.af]=t.value;if(t.dataset.af==='r'){const c=RANKS.find(x=>x[0]===t.value)?.[1]||'';t.style.color=c;t.style.borderColor=c}}else a[t.dataset.af]=t.value;save();const box=t.closest('.acc');box.classList.toggle('on',!!(a.rar||a.stat||a.lines.some(x=>x.k)));box.style.setProperty('--rc',a.rar?RAR[rIdx(a.rar)][1]:'');box.querySelector('.as').textContent=accSum(a);accCount()};
+ const accCount=()=>{const A=B().acs,n=ACC.filter(([k])=>{const a=A[k];return a.rar||a.stat||a.lines.some(x=>x.k)}).length;$(p+'-acount').textContent=n+' / 7 remplis'};
+ root.addEventListener('change',e=>{if(e.target.dataset.ak)setAcc(e.target)});
+ $(p+'-go').onclick=()=>pub?publish():saveMine();
+ root.addEventListener('click',e=>{const t=e.target.closest('[data-pt]');if(!t)return;root.querySelectorAll('[data-pt]').forEach(b=>b.classList.toggle('on',b===t));root.querySelectorAll('[data-pp]').forEach(x=>x.hidden=x.dataset.pp!==t.dataset.pt)});
+ const showTab=k=>root.querySelector(`[data-pt="${k}"]`)?.click();
+ const drop=$(p+'-drop');
+ ['dragenter','dragover'].forEach(x=>drop.addEventListener(x,e=>{e.preventDefault();drop.classList.add('hov')}));
+ ['dragleave','drop'].forEach(x=>drop.addEventListener(x,()=>drop.classList.remove('hov')));
+ drop.addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer.files.length)readShot(p,key,e.dataTransfer.files,fill)});
+ $(p+'-file').addEventListener('change',e=>{if(e.target.files.length)readShot(p,key,[...e.target.files],fill);e.target.value=''});
+ return{fill,calc:calcE,cmp:cmpE,showTab};
+}
+const cmpPick={};
+function compList(key){const l=[];
+ if(key!=='mine'&&dps(S.mine).boss)l.push({id:'mine',label:'Mon build',b:S.mine});
+ S.myBuilds.forEach((b,i)=>l.push({id:'my'+b.t,label:`${bName(b)}, ${new Date(b.t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}`,b}));
+ pubs.forEach(x=>l.push({id:'p'+x.id,label:`${bName(x.b)} (${x.b.pseudo||'anonyme'})`,b:x.b}));return l}
+
+async function readShot(p,key,files,fill){const st=$(p+'-st');files=[...files].filter(f=>/^image\//.test(f.type));if(!files.length)return;
+ const sample=await window.claude?.use?.('sample').catch(()=>null);
+ const lim=sample&&await sample.limits().catch(()=>null);
+ if(!sample||!lim?.images){st.textContent='La lecture des captures n\'est pas disponible ici : remplis les stats à la main.';return}
+ files=files.slice(0,lim.images.maxCount||4);
+ st.textContent=`Lecture de ${files.length>1?files.length+' captures':'la capture'}… (jusqu'à une minute)`;
+ const P=`Ces ${files.length} image(s) sont des captures du jeu Roblox Zombie Castle Defense : la carte d'une arme, et parfois les fiches de ses accessoires. Lis TOUT ce qui est affiché et réponds uniquement avec un objet JSON de cette forme :
+{"weapon":"une de ${WEAP.join(', ')} ou null","skin":"nom du skin affiché avant le nom de l'arme (ex. Galaxy pour Galaxy Deagle) ou null","rarity":"une de ${RAR.map(r=>r[0]).join(', ')} ou null",
+"dmg":nombre,"rate":tirs par minute,"mag":nombre,"rel":secondes,"cc":pourcentage,"cd":multiplicateur,"dbl":pourcentage,"gs":pourcentage,"acc":nombre,"bnc":pourcentage,"prc":pourcentage,"drop":pourcentage,"gold":pourcentage,
+"acs":{${ACC.map(a=>`"${a[0]}":{"rar":"rareté ou null","stat":"nom du core ou null","tier":nombre ou null,"val":"valeur du core telle qu'affichée ou null","lines":[jusqu'à 3 objets {"k":"clé de stat","v":nombre en %,"r":"rank"}]}`).join(',')}}}
+Correspondance des stats (anglais ou français) : dmg=Damage/Dégâts, rate=Fire rate/Cadence de tir, mag=Magazine size/Taille du chargeur, rel=Reload speed/Vitesse de rechargement, cc=Crit chance/Chance de critique, cd=Crit damage/Dégâts critiques, dbl=Double shot/Double tir, gs=Giant slayer/Tueur de géants, acc=Accuracy/Précision, bnc=Bounce/Rebond, prc=Pierce/Perforation, drop=Drop chance/Chance de drop, gold=Gold gain/Gain d'or.
+Accessoires : vue=Sight/Scope/Viseur/Vue, laser=Laser, sil=Suppressor/Silencer/Silencieux, grip=Foregrip/Front grip/Poignée avant, mag=Magazine/Chargeur, rear=Rear grip/Adhérence arrière, stock=Stock/Crosse. Ranks possibles : ${RANKS.map(x=>x[0]).join(', ')}.
+Règles : convertis K, M, B, T, Qa en nombres complets (2.43M = 2430000). Si les dégâts critiques sont affichés en % (ex. 1078 %), donne le multiplicateur (10.78). Pour la cadence affichée par seconde, multiplie par 60. Enlève les signes % et ×. Mets null pour toute valeur absente ou illisible, n'invente rien. Si une stat apparaît plusieurs fois, prends la valeur totale de l'arme.`;
+ try{const r=await sample.json(P,{images:files});
+  const b=S[key],got=[];let n=0,na=0;
+  if(r&&typeof r==='object'){
+   if(WEAP.includes(r.weapon)){b.weapon=r.weapon;got.push('weapon')}
+   if(typeof r.skin==='string'&&r.skin.trim()){b.skin=r.skin.trim().slice(0,40);got.push('skin')}
+   if(RAR.some(x=>x[0]===r.rarity)){b.rarity=r.rarity;got.push('rarity')}
+   STATS.forEach(([k])=>{const v=Number(r[k]);if(r[k]!=null&&r[k]!==''&&isFinite(v)){b[k]=v;n++;got.push(k)}});
+   if(r.acs&&typeof r.acs==='object'){const c=cleanAcs(r.acs);ACC.forEach(([k])=>{const a=c[k];if(a.rar||a.stat||a.lines.some(x=>x.k)){b.acs[k]=a;na++;got.push('acc:'+k)}})}}
+  save();fill();
+  got.forEach(k=>{const els=k.startsWith('acc:')?[$(p+'-accs').querySelector(`[data-ak="${k.slice(4)}"]`)?.closest('.acc')]:[$(p+'-'+k)];els.forEach(e=>{if(!e)return;e.classList.add('auto');setTimeout(()=>e.classList.remove('auto'),6000)})});
+  const parts=[];if(got.includes('weapon'))parts.push('arme');if(got.includes('rarity'))parts.push('rareté');if(n)parts.push(n+' stat'+(n>1?'s':''));if(na)parts.push(na+' accessoire'+(na>1?'s':''));
+  st.textContent=parts.length?`Rempli automatiquement : ${parts.join(', ')}. Les champs en vert viennent de la capture : vérifie-les avant d'enregistrer.`:'Rien n\'a pu être lu sur cette capture. Essaie une image plus nette.';
+ }catch(e){st.textContent=e?.code==='not_granted'?'Lecture refusée : remplis les stats à la main.':e?.code==='rate_limited'?'Trop de demandes, réessaie dans un moment.':e?.code==='image_rejected'?'Image refusée : essaie une autre capture (PNG ou JPEG).':e?.code==='invalid_json'?'La capture a été mal lue. Réessaie.':'La capture n\'a pas pu être lue. Réessaie ou remplis à la main.'}}
+document.addEventListener('paste',e=>{const t=S.tab==='build'?['mine','mine']:S.tab==='publier'?['pub','draft']:null;if(!t)return;const f=[...(e.clipboardData?.files||[])].filter(x=>x.type.startsWith('image/'));if(f.length){e.preventDefault();readShot(t[0],t[1],f,EDS[t[0]].fill)}});
+
+function saveMine(){const b=S.mine;if(!dps(b).boss){$('mine-msg').textContent='Remplis au moins les dégâts et la cadence.';return}
+ S.myBuilds.unshift({...JSON.parse(JSON.stringify(b)),t:Date.now()});S.myBuilds=S.myBuilds.slice(0,20);save();$('mine-msg').textContent='Build enregistré.';EDS.mine.cmp();EDS.pub.cmp();setTimeout(()=>$('mine-msg').textContent='',2000)}
+let DB=null;
+async function publish(){const b=S.draft,msg=$('pub-msg');
+ if(!dps(b).boss){msg.textContent='Remplis au moins les dégâts et la cadence.';return}
+ if(!DB){msg.textContent='La publication n\'est pas disponible ici (connecte-toi à Claude).';return}
+ const id='b'+Date.now()+Math.random().toString(36).slice(2,6);
+ const doc={...JSON.parse(JSON.stringify(b)),boss:dps(b).boss,t:Date.now(),reports:0,by:ME||''};
+ msg.textContent='Publication…';$('pub-go').disabled=true;
+ try{await DB.doc('builds/'+id).set(doc);msg.textContent='Build publié dans Joueurs.';S.draft=newBuild();save();EDS.pub.fill()}
+ catch(e){msg.textContent=e?.code==='auth'?'Connecte-toi avec Discord pour publier.':'Publication impossible. Réessaie.'}
+ finally{$('pub-go').disabled=false}}
+
+function cleanAcs(x,old){const o=newAcs();if(x&&typeof x==='object')ACC.forEach(([k])=>{const a=x[k];if(a&&typeof a==='object'){o[k]={rar:RAR.some(r=>r[0]===a.rar)?a.rar:'',stat:String(a.stat??'').slice(0,40),tier:(parseInt(a.tier)>=1&&parseInt(a.tier)<=10)?String(parseInt(a.tier)):'',val:String(a.val??'').slice(0,20),lines:[0,1,2].map(i=>{const x=Array.isArray(a.lines)?a.lines[i]:null;return{k:STATS.some(t=>t[0]===x?.k)?x.k:'',v:x?.v==null||x.v===''||!isFinite(Number(x.v))?'':String(Number(x.v)),r:RANKS.some(t=>t[0]===x?.r)?x.r:''}})}}});
+ if(Array.isArray(old))old.forEach(c=>{const f=ACC.find(([k])=>!o[k].stat);if(f&&c?.stat)o[f[0]]={rar:'',stat:String(c.stat).slice(0,40),tier:String(parseInt(c.tier)||''),val:String(c.val??'').slice(0,20),lines:newLines()}});return o}
+function cleanPub(d){const b=newBuild();if(!d||typeof d!=='object')return b;
+ b.weapon=WEAP.includes(d.weapon)?d.weapon:'Pistol';b.rarity=RAR.some(r=>r[0]===d.rarity)?d.rarity:'Legendary';
+ b.skin=String(d.skin??'').slice(0,40);b.pseudo=String(d.pseudo??'').slice(0,30);b.note=String(d.note??'').slice(0,120);
+ b.usage=USAGE.some(u=>u[0]===d.usage)?d.usage:'boss';STATS.forEach(([k])=>{const v=Number(d[k]);b[k]=isFinite(v)?v:''});
+ b.acs=cleanAcs(d.acs,d.cores);b.cores=[];
+ b.t=Number(d.t)||0;b.reports=Number(d.reports)||0;return b}
+function renderPlayers(){const f=S.pf;
+ $('fW').innerHTML='<option value="">Toutes les armes</option>'+WEAP.map(w=>`<option ${f.w===w?'selected':''}>${w}</option>`).join('');
+ $('fR').innerHTML='<option value="">toutes</option>'+RAR.map(r=>`<option ${f.r===r[0]?'selected':''}>${r[0]}</option>`).join('');
+ $('fU').innerHTML=[['','toutes'],...USAGE].map(u=>`<button data-fu="${u[0]}" class="${f.u===u[0]?'on':''}">${u[1]}</button>`).join('');
+ $('fS').innerHTML=[['fort','Plus fort'],['recent','Plus récents']].map(s=>`<button data-fs="${s[0]}" class="${f.s===s[0]?'on':''}">${s[1]}</button>`).join('');
+ const mine=dps(S.mine).boss;
+ let l=pubs.filter(x=>(!f.w||x.b.weapon===f.w)&&(!f.r||rIdx(x.b.rarity)<=rIdx(f.r))&&(!f.u||x.b.usage===f.u));
+ l.sort((a,b)=>f.s==='recent'?b.b.t-a.b.t:dps(b.b).boss-dps(a.b).boss);
+ $('pCount').textContent=pubState==='ok'?`${pubs.length} build${pubs.length>1?'s':''} publié${pubs.length>1?'s':''}`:'';
+ $('pList').innerHTML=pubState==='load'?'<p class="note">Chargement des builds…</p>':pubState==='off'?'<p class="note">Impossible de charger les builds. Vérifie ta connexion.</p>':!l.length?`<p class="note">${pubs.length?'Aucun build ne correspond à ces filtres.':'Aucun build publié pour l\'instant. Sois le premier, depuis l\'onglet Publier.'}</p>`:
+  l.map(x=>{const b=x.b,d=dps(b).boss,r=RAR[rIdx(b.rarity)];return `<div class="pl" data-open-b="${esc(x.id)}" tabindex="0" role="button" aria-label="Voir le détail de ${esc(bName(b))}" style="border-left-color:${r[1]}"><div><h4>${esc(bName(b))} <small><span class="dot" style="background:${r[1]};width:9px;height:9px"></span>${esc(b.rarity)}</small></h4><div class="meta">${esc([b.pseudo||'anonyme',b.t?new Date(b.t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):'',USAGE.find(u=>u[0]===b.usage)[1]].filter(Boolean).join(', '))}</div></div>
+   <div class="v"><b>${big(d)}</b>${mine?`<span class="${d>=mine?'up':'down'}">×${fmt(d/mine,2)}</span>`:''}</div>
+   <div class="acts"><button class="lnk" data-cmp="${esc(x.id)}">Comparer</button><button class="lnk m" data-rep="${esc(x.id)}">${x.rep?'Signalé':'Signaler'}</button></div>
+   ${b.note?`<div class="nt">${esc(b.note)}</div>`:''}</div>`}).join('')}
+document.addEventListener('click',async e=>{const t=e.target;
+ if(t.dataset.fu!=null){S.pf.u=t.dataset.fu;renderPlayers();save()}
+ if(t.dataset.fs){S.pf.s=t.dataset.fs;renderPlayers();save()}
+ if(t.dataset.cmp){cmpPick.mine='p'+t.dataset.cmp;go('build');EDS.mine.cmp();EDS.mine.showTab('c');$('mine-cmp').scrollIntoView({block:'center'})}
+ if(t.dataset.rep){const x=pubs.find(p=>p.id===t.dataset.rep);if(!x||x.rep||!DB)return;x.rep=1;t.textContent='Signalé';
+  try{await DB.doc('builds/'+x.id).update({reports:(x.b.reports||0)+1})}catch(err){t.textContent='Signalement impossible'}}
+});
+$('fW').onchange=e=>{S.pf.w=e.target.value;renderPlayers();save()};$('fR').onchange=e=>{S.pf.r=e.target.value;renderPlayers();save()};
+function openDetail(id){const x=pubs.find(p=>p.id===id);if(!x)return;const b=x.b,d=dps(b),r=RAR[rIdx(b.rarity)],mine=dps(S.mine).boss;
+ const used=ACC.filter(([k])=>{const a=b.acs[k];return a.rar||a.stat||a.lines.some(l=>l.k)});
+ $('detBox').innerHTML=`<div class="dhd"><h2 id="dT">${esc(bName(b))}</h2><div class="meta"><span class="dot" style="background:${r[1]}"></span>${esc(b.rarity)} · ${esc(b.pseudo||'anonyme')}${b.t?' · '+esc(new Date(b.t).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})):''} · ${USAGE.find(u=>u[0]===b.usage)[1]}</div>
+  <button class="dcl" id="dClose" aria-label="Fermer">×</button>
+  <div class="dps" style="margin:16px 0 0"><b>${big(d.boss)}</b><span class="note">DPS boss${mine?` · <span class="${d.boss>=mine?'up':'down'}">×${fmt(d.boss/mine,2)} par rapport à ton build</span>`:''}</span></div></div>
+ <div class="dbd">
+  ${b.note?`<p style="margin:0 0 6px">${esc(b.note)}</p>`:''}
+  <div class="kv"><div><span>DPS normal</span><b>${big(d.normal)}</b></div><div><span>Un critique</span><b>${big(d.crit)}</b></div><div><span>Projectiles / s</span><b>${fmt(d.proj,0)}</b></div><div><span>Tir par chargeur</span><b>${d.magT?fmt(d.magT,2)+' s':'—'}</b></div><div><span>Temps de tir</span><b>${fmt(d.up*100,1)} %</b></div><div><span>Critique moyen</span><b>×${fmt(d.cavg,2)}</b></div></div>
+  <h3>Stats de l'arme</h3>
+  <div class="dst">${STATS.map(([k,l,u])=>`<div><span>${l}</span><b>${b[k]===''||b[k]==null?'–':esc(fmt(+b[k],2))+(u?' '+u:'')}</b></div>`).join('')}</div>
+  <h3>Accessoires</h3>
+  ${used.length?`<div class="dac">${used.map(([k,l,ic])=>{const a=b.acs[k],rc=a.rar?RAR[rIdx(a.rar)][1]:'';return `<div class="acc on" style="${rc?'--rc:'+rc:''}"><div class="ah"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><b>${l}</b>${a.rar?`<span class="note" style="margin-left:auto">${esc(a.rar)}</span>`:''}</div>
+   ${a.lines.filter(x=>x.k).map(x=>{const rk=RANKS.find(y=>y[0]===x.r);return `<div class="ln2"><span>${STATS.find(t=>t[0]===x.k)[1]}</span><span>${x.v!==''?'+'+esc(fmt(+x.v,2))+' %':''} ${rk?`<span class="rkb" style="color:${rk[1]};border-color:${rk[1]}">${rk[0]}</span>`:''}</span></div>`}).join('')}
+   ${a.stat?`<div class="ln2" style="color:var(--gold2)"><span>Core : ${esc(a.stat)}${a.tier?' T'+esc(a.tier):''}</span><span>${esc(a.val)}</span></div>`:''}</div>`}).join('')}</div>`:'<p class="note" style="margin:0">Aucun accessoire renseigné.</p>'}
+  <div class="dft"><button class="btn gold" data-cmp="${esc(x.id)}">Comparer avec mon build</button>${ADMIN?`<button class="btn" data-adel="${esc(x.id)}" style="color:var(--mark)">Supprimer (admin)</button>`:''}<button class="btn" id="dClose2">Fermer</button></div>
+ </div>`;
+ $('detail').classList.add('on');$('dClose').focus();lastOpen=id}
+let lastOpen=null;const closeDetail=()=>{$('detail').classList.remove('on');const r=lastOpen&&document.querySelector(`[data-open-b="${CSS.escape(lastOpen)}"]`);r?.focus?.()};
+$('detail').addEventListener('click',e=>{if(e.target.id==='detail'||e.target.id==='dClose'||e.target.id==='dClose2'||e.target.dataset.cmp)closeDetail()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('detail').classList.contains('on'))closeDetail();if((e.key==='Enter'||e.key===' ')&&e.target.dataset?.openB){e.preventDefault();openDetail(e.target.dataset.openB)}});
+document.addEventListener('click',e=>{if(e.target.closest('.acts'))return;const row=e.target.closest('[data-open-b]');if(row)openDetail(row.dataset.openB)});
+function renderHomeBuild(){const b=S.mine,d=dps(b),r=RAR[rIdx(b.rarity)],box=$('hBuild');
+ if(!d.boss){box.innerHTML='<h3>Aucun build enregistré</h3><button class="btn gold" data-go="build">Saisir mon arme</button>';return}
+ const gs=gains(b).slice(0,3);
+ box.innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start"><div><h3 style="margin:0 0 4px">${esc(bName(b))}</h3><span class="note" style="display:inline-flex;align-items:center;gap:6px"><span class="dot" style="background:${r[1]}"></span>${esc(b.rarity)}</span></div><button class="btn" data-go="build">Modifier</button></div>
+ <div class="dps" style="margin:14px 0 10px"><b>${big(d.boss)}</b><span class="note">DPS boss</span></div>
+ <div class="kv" style="border-bottom:0;padding-bottom:4px"><div><span>DPS normal</span><b>${big(d.normal)}</b></div><div><span>Temps de tir</span><b>${fmt(d.up*100,1)} %</b></div></div>
+ <div class="note" style="margin:10px 0 4px">Ce qui rapporte le plus</div>${gs.map(([l,v])=>`<div class="gain"><span>${l}</span><div class="bb"><i style="width:${v/gs[0][1]*100}%"></i></div><em>+${fmt(v*100,1)} %</em></div>`).join('')}`}
+
+const EDS={};
+async function initDB(){const db=await window.claude?.use?.('db').catch(()=>null);
+ if(!db){pubState='off';renderPlayers();return}DB=db;
+ try{db.doc('site/announce').onSnapshot(sn=>{if(sn.exists){ANN=cleanAnn(sn.data());renderAnn();if(ADMIN&&!$('anTitle').matches(':focus')&&!$('anItems').matches(':focus'))fillAnnForm()}},()=>{})}catch(e){}
+ initAdmin(db);
+ const timer=setTimeout(()=>{if(pubState==='load'){pubState='off';renderPlayers()}},10000);
+ try{db.collection('builds').onSnapshot(snap=>{clearTimeout(timer);pubs.length=0;snap.docs.forEach(d=>pubs.push({id:d.id,b:cleanPub(d.data()),rep:0}));pubState='ok';renderPlayers();renderAdmin();EDS.mine?.cmp();EDS.pub?.cmp()},()=>{clearTimeout(timer);pubState='off';renderPlayers()})}
+ catch(e){clearTimeout(timer);pubState='off';renderPlayers()}}
+
+/* ---------- Admin ---------- */
+const ANN0={ver:'1.0.0',date:'19 décembre 2026',title:'Première version du site',items:['Calcule tes gains de raid par tour, par session et par heure.','Mon build : DPS boss, priorités, objectif et comparaison.','Publie tes builds et compare-les à ceux des joueurs.','Remplissage automatique depuis une capture de ta carte d\'arme.']};
+let ANN=ANN0,USER=null,ME=null,logs=[];
+function renderAnn(){const a=ANN;$('annMeta').textContent=[a.ver,a.date].filter(Boolean).join(' · ');$('annTitle').textContent=a.title||'';$('annList').innerHTML=(a.items||[]).map(x=>`<li>${esc(x)}</li>`).join('')}
+function cleanAnn(d){if(!d||typeof d!=='object')return ANN0;return{ver:String(d.ver??'').slice(0,20),date:String(d.date??'').slice(0,40),title:String(d.title??'').slice(0,80),items:Array.isArray(d.items)?d.items.slice(0,12).map(x=>String(x).slice(0,200)):[]}}
+async function logAct(what){if(!DB||!ADMIN)return;try{await DB.doc('adminlog/l'+Date.now()+Math.random().toString(36).slice(2,5)).set({by:ME||'',what:String(what).slice(0,160),t:Date.now()})}catch(e){}}
+const twoStep=(b,fn,label='Confirmer ?')=>{if(b.dataset.c){delete b.dataset.c;fn()}else{b.dataset.c=1;const o=b.textContent;b.textContent=label;setTimeout(()=>{if(b.dataset.c){delete b.dataset.c;b.textContent=o}},4000)}};
+async function delBuild(id,btn){const x=pubs.find(p=>p.id===id);if(!x||!DB)return;btn&&(btn.disabled=true);try{await DB.doc('builds/'+id).delete();logAct(`a supprimé le build ${bName(x.b)} de ${x.b.pseudo||'anonyme'}`)}catch(e){btn&&(btn.textContent='Échec',btn.disabled=false)}}
+async function clearRep(id){const x=pubs.find(p=>p.id===id);if(!x||!DB)return;try{await DB.doc('builds/'+id).update({reports:0});logAct(`a validé le build ${bName(x.b)} de ${x.b.pseudo||'anonyme'} (signalement ignoré)`)}catch(e){}}
+async function names(ids){if(!USER?.profiles)return{};try{return await USER.profiles([...new Set(ids.filter(Boolean))])}catch(e){return{}}}
+const admRow=(x,rep)=>{const b=x.b;return `<div class="arow"><div><b>${esc(bName(b))}</b> <span class="note">${esc(b.rarity)}</span>${b.reports?` <span class="badge">${b.reports} signalement${b.reports>1?'s':''}</span>`:''}<div class="meta">${esc(b.pseudo||'anonyme')} · ${big(dps(b).boss)} · ${b.t?esc(new Date(b.t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})):''}${b.note?' · '+esc(b.note):''}</div></div>
+ <div class="acts"><button class="lnk" data-av="${esc(x.id)}">Voir</button>${rep?`<button class="lnk" data-aok="${esc(x.id)}">Garder</button>`:''}<button class="lnk d" data-adel="${esc(x.id)}">Supprimer</button></div></div>`};
+async function renderAdmin(){if(!ADMIN)return;
+ const rep=pubs.filter(x=>x.b.reports>0).sort((a,b)=>b.b.reports-a.b.reports),q=($('admQ').value||'').toLowerCase();
+ $('admN').textContent=pubs.length;$('admR').textContent=rep.length;$('admRb').textContent=rep.length;$('admRb').className='badge'+(rep.length?'':' ok');$('admL').textContent=logs.length;
+ $('admRep').innerHTML=rep.length?rep.map(x=>admRow(x,1)).join(''):'<p class="note" style="margin:0">Aucun build signalé. Tout est propre.</p>';
+ const all=pubs.filter(x=>!q||[bName(x.b),x.b.pseudo,x.b.rarity,x.b.note].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.b.t-a.b.t);
+ $('admAll').innerHTML=all.length?all.map(x=>admRow(x,0)).join(''):`<p class="note" style="margin:0">${pubs.length?'Aucun build ne correspond.':'Aucun build publié.'}</p>`;
+ const ps=await names(logs.map(l=>l.by));
+ $('admLog').innerHTML=logs.length?logs.slice(0,40).map(l=>`<div><div><b>${esc(ps[l.by]?.name||'Un admin')}</b> ${esc(l.what)}</div><span>${esc(new Date(l.t).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</span></div>`).join(''):'<p class="note" style="margin:0">Aucune action pour l\'instant.</p>';}
+function fillAnnForm(){$('anVer').value=ANN.ver;$('anDate').value=ANN.date;$('anTitle').value=ANN.title;$('anItems').value=(ANN.items||[]).join('\n')}
+$('anSave').onclick=async()=>{const a=cleanAnn({ver:$('anVer').value.trim(),date:$('anDate').value.trim(),title:$('anTitle').value.trim(),items:$('anItems').value.split('\n').map(x=>x.trim()).filter(Boolean)});
+ if(!DB){$('anMsg').textContent='Pas de connexion.';return}$('anMsg').textContent='Enregistrement…';
+ try{await DB.doc('site/announce').set(a);$('anMsg').textContent='Annonce publiée sur l\'accueil.';logAct(`a modifié l'annonce : ${a.title||a.ver}`)}catch(e){$('anMsg').textContent='Échec : tu n\'as pas les droits.'}};
+$('admQ').addEventListener('input',renderAdmin);
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.dataset.av)openDetail(t.dataset.av);
+ if(t.dataset.aok)clearRep(t.dataset.aok);
+ if(t.dataset.adel){const id=t.dataset.adel;twoStep(t,()=>{delBuild(id,t);if($('detail').classList.contains('on'))closeDetail()},'Confirmer ?')}});
+async function initAdmin(db){const u=await window.claude?.use?.('user').catch(()=>null);USER=u;
+ let can=false,own=false;try{can=!!(await u?.canEdit());own=!!(await u?.isOwner())}catch(e){}
+ try{ME=u?await u.id():null}catch(e){}
+ ADMIN=can;if(!can&&S.tab==='admin')S.tab='accueil';renderNav();if(!can)return;
+ let nm='';try{const m=await u.me();nm=m?.name||''}catch(e){}
+ $('admWho').textContent=`Connecté${nm?' en tant que '+nm:''} · ${own?'Propriétaire':'Admin'}. Seuls le propriétaire et les admins voient cet onglet.`;
+ fillAnnForm();
+ try{db.collection('adminlog').orderBy('t','desc').limit(60).onSnapshot(sn=>{logs=sn.docs.map(d=>{const x=d.data();return{by:String(x.by||''),what:String(x.what||''),t:Number(x.t)||0}});renderAdmin()},()=>{})}catch(e){}
+ renderAdmin()}
+const start=d=>{load(d);if(!TABS.some(t=>t[0]===S.tab)&&S.tab!=='admin')S.tab='accueil';S.mine=Object.assign(newBuild(),S.mine||{});S.draft=Object.assign(newBuild(),S.draft||{});[S.mine,S.draft].forEach(b=>{b.acs=cleanAcs(b.acs,b.cores);b.cores=[]});
+ EDS.mine=editor('mine','mine',false);EDS.pub=editor('pub','draft',true);all();EDS.mine.fill();EDS.pub.fill();renderPlayers();renderAnn();initDB()};
+const h=window.claude?.hot;h?.snapshot?.(()=>JSON.parse(JSON.stringify(S||{})));
+h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+</body>
+</html>
