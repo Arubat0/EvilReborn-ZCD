@@ -129,6 +129,8 @@ h2{font-size:28px;margin-bottom:6px}h3{font-size:18px;margin-bottom:12px}
 .rune .rn{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:var(--card2);color:var(--mute)}.rune.on .rn{color:var(--gold2)}
 .rune input,.rune select{padding:9px 8px}
 @media(max-width:600px){.rune{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr)}.rune input[data-rf=val]{grid-column:2/4}}
+.pubgo{width:100%;margin-top:10px;border-color:var(--gold2);color:var(--gold2);background:rgba(143,224,74,.08);display:flex;align-items:center;justify-content:center;gap:8px}
+.pmsum{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card2);border-radius:12px;padding:12px 14px;margin-top:12px}
 .ac4{grid-template-columns:44px minmax(0,1.5fr) 72px minmax(0,1fr)!important;align-items:center}
 .cslot{width:44px;height:44px;border-radius:10px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center}.cslot:has(img){border:0}
 .cimg{image-rendering:pixelated;vertical-align:middle;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
@@ -501,6 +503,18 @@ nav button.on{color:var(--gold2);text-shadow:0 0 10px rgba(143,224,74,.5)}
 </style>
 <div class="ov" id="detail" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="modal det" id="detBox"></div></div>
 <div class="ov" id="prof" role="dialog" aria-modal="true" aria-labelledby="pfT"><div class="modal det" id="profBox"></div></div>
+<div class="ov" id="pubM" role="dialog" aria-modal="true" aria-labelledby="pmT"><div class="modal" style="max-width:440px">
+  <h2 id="pmT" style="font-size:26px">Publier ton build</h2>
+  <div class="pmsum" id="pmSum"></div>
+  <div class="grid" style="gap:12px;margin-top:14px">
+    <div><label for="pmPseudo">Pseudo</label><input id="pmPseudo" type="text" maxlength="30"></div>
+    <div><label for="pmUsage">Usage</label><select id="pmUsage"><option value="boss">Boss</option><option value="farm">Farm</option><option value="hyb">Hybride</option></select></div>
+    <div><label for="pmNote">Note <small class="note">facultatif</small></label><input id="pmNote" type="text" maxlength="120" placeholder="ex. build full DPS boss"></div>
+  </div>
+  <p class="note" style="margin:12px 0 0">Ton build sera visible par tous dans l'onglet Joueurs. Ton build enregistré ne change pas.</p>
+  <p id="pmMsg" style="margin:10px 0 0;min-height:1.3em" aria-live="polite"></p>
+  <div class="foot" style="margin-top:8px;justify-content:flex-end"><button class="btn" id="pmCancel" type="button">Annuler</button><button class="btn gold" id="pmGo" type="button">Publier</button></div>
+</div></div>
 <div class="ov" id="fbM" role="dialog" aria-modal="true" aria-labelledby="fbT"><div class="modal">
   <h2 id="fbT" style="font-size:26px">Donne ton avis</h2>
   <p class="note" style="margin:6px 0 14px">Un bug, une idée ou ton ressenti : ton message arrive directement à l'équipe du site.</p>
@@ -753,7 +767,7 @@ function edHTML(p,pub){return `<div class="edw"><div class="edf">
  <aside class="eds"><div class="card">
   <div class="note">DPS boss</div><div class="dps" style="margin:2px 0 10px"><b id="${p}-boss">0</b></div>
   <div class="kv2"><div><span>DPS normal</span><b id="${p}-normal">0</b></div><div><span>Temps de tir</span><b id="${p}-up">–</b></div></div>
-  <button class="btn gold" id="${p}-go" style="width:100%;margin-top:14px">${pub?'Publier ce build':'Enregistrer mon build'}</button>
+  <button class="btn gold" id="${p}-go" style="width:100%;margin-top:14px">${pub?'Publier ce build':'Enregistrer mon build'}</button>${pub?'':`<button class="btn pubgo" id="${p}-pubgo" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>Publier le build</button>`}
   <p class="note" id="${p}-msg" style="margin:8px 0 0;min-height:1.2em" aria-live="polite"></p>
   <div class="seg tabs" role="tablist">${[['g','Priorités'],['o','Objectif'],['c','Comparer']].map((t,i)=>`<button role="tab" data-pt="${t[0]}" class="${i?'':'on'}">${t[1]}</button>`).join('')}</div>
   <div class="tp" data-pp="g"><p class="note" style="margin:0 0 6px">Ce que rapporte +10 % sur chaque stat :</p><div id="${p}-gains"></div>
@@ -813,6 +827,7 @@ function editor(p,key,pub){
  const accCount=()=>{const A=B().acs,n=ACC.filter(([k])=>{const a=A[k];return a.rar||a.stat||a.lines.some(x=>x.k)}).length;$(p+'-acount').textContent=n+' / 7 remplis'};
  root.addEventListener('change',e=>{if(e.target.dataset.ak)setAcc(e.target);if(e.target.dataset.ri!=null)e.target.dispatchEvent(new Event('input',{bubbles:true}))});
  $(p+'-go').onclick=()=>pub?publish():saveMine();
+ if(!pub)$(p+'-pubgo').onclick=openPubM;
  root.addEventListener('click',e=>{const t=e.target.closest('[data-pt]');if(!t)return;root.querySelectorAll('[data-pt]').forEach(b=>b.classList.toggle('on',b===t));root.querySelectorAll('[data-pp]').forEach(x=>x.hidden=x.dataset.pp!==t.dataset.pt)});
  const showTab=k=>root.querySelector(`[data-pt="${k}"]`)?.click();
  const drop=$(p+'-drop');
@@ -873,6 +888,22 @@ document.addEventListener('paste',e=>{const t=S.tab==='build'?['mine','mine']:S.
 function saveMine(){const b=S.mine;if(!dps(b).boss){$('mine-msg').textContent='Remplis au moins les dégâts et la cadence.';return}
  S.myBuilds.unshift({...JSON.parse(JSON.stringify(b)),t:Date.now()});S.myBuilds=S.myBuilds.slice(0,20);save();$('mine-msg').textContent='Build enregistré.';EDS.mine.cmp();EDS.pub.cmp();setTimeout(()=>$('mine-msg').textContent='',2000)}
 let DB=null;
+async function openPubM(){const b=S.mine,d=dps(b),r=RAR[rIdx(b.rarity)];
+ if(!d.boss){$('mine-msg').textContent='Remplis au moins les dégâts et la cadence.';return}
+ const a=API();if(a){await a.ready;if(!a.me){toast('Connecte-toi pour publier.');a.login();return}if(a.banned){toast('Ton compte est banni : tu ne peux plus publier de build.');return}}
+ $('pmSum').innerHTML=`<span class="dot" style="background:${rBg(r)}"></span><b>${esc(bName(b))}</b><span class="note">${esc(b.rarity)}</span><b class="up" style="margin-left:auto">${big(d.boss)}</b>`;
+ $('pmPseudo').value=b.pseudo||a?.me?.name||'';$('pmUsage').value=b.usage||'boss';$('pmNote').value=b.note||'';$('pmMsg').textContent='';$('pmGo').disabled=false;
+ $('pubM').classList.add('on');setTimeout(()=>$('pmPseudo').focus(),30)}
+const closePubM=()=>$('pubM').classList.remove('on');
+$('pmCancel').onclick=closePubM;$('pubM').addEventListener('click',e=>{if(e.target.id==='pubM')closePubM()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('pubM').classList.contains('on'))closePubM()});
+$('pmGo').onclick=async()=>{const m=$('pmMsg');if(!DB){m.textContent='Publication impossible pour le moment.';return}
+ S.mine.pseudo=$('pmPseudo').value.trim().slice(0,30);S.mine.usage=$('pmUsage').value;S.mine.note=$('pmNote').value.trim().slice(0,120);save();
+ const b=S.mine,id='b'+Date.now()+Math.random().toString(36).slice(2,6);
+ const doc={...JSON.parse(JSON.stringify(b)),boss:dps(b).boss,t:Date.now(),reports:0,by:ME||''};
+ $('pmGo').disabled=true;m.style.color='';m.textContent='Publication…';
+ try{await DB.doc('builds/'+id).set(doc);closePubM();toast('Build publié dans Joueurs !')}
+ catch(e){m.style.color='var(--mark)';m.textContent=e?.code==='auth'?'Connecte-toi pour publier.':'Publication impossible. Réessaie.';$('pmGo').disabled=false}};
 async function publish(){const b=S.draft,msg=$('pub-msg');
  if(!dps(b).boss){msg.textContent='Remplis au moins les dégâts et la cadence.';return}
  if(!DB){msg.textContent='La publication n\'est pas disponible ici (connecte-toi à Claude).';return}
