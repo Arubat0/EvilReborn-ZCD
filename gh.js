@@ -225,6 +225,10 @@
     .on("postgres_changes", { event: "*", schema: "public", table: "votes" }, () => fire("votes"))
     .on("postgres_changes", { event: "*", schema: "public", table: "codes" }, () => fire("codes"))
     .on("postgres_changes", { event: "*", schema: "public", table: "comments" }, () => fire("comments"))
+    .on("postgres_changes", { event: "*", schema: "public", table: "follows" }, () => fire("follows"))
+    .on("postgres_changes", { event: "*", schema: "public", table: "weapon_votes" }, () => fire("tiers"))
+    .on("postgres_changes", { event: "*", schema: "public", table: "comment_reports" }, () => fire("comreports"))
+    .on("postgres_changes", { event: "*", schema: "public", table: "site" }, () => fire("site"))
     .subscribe();
 
   const authErr = () => Object.assign(new Error("auth"), { code: "auth" });
@@ -287,8 +291,8 @@
     async profiles(ids) {
       await ready; const out = {};
       if (!ids.length) return out;
-      const { data } = await sb.from("profiles").select("id,name,avatar,nick,roblox").in("id", ids);
-      (data || []).forEach((p) => (out[p.id] = { name: p.nick || p.name || "", roblox: p.roblox || "", avatar: /^https:\/\//.test(p.avatar || "") ? p.avatar : "" }));
+      const { data } = await sb.from("profiles").select("id,name,avatar,nick,roblox,created_at").in("id", ids);
+      (data || []).forEach((p) => (out[p.id] = { name: p.nick || p.name || "", roblox: p.roblox || "", since: p.created_at || "", avatar: /^https:\/\//.test(p.avatar || "") ? p.avatar : "" }));
       return out;
     },
   };
@@ -367,10 +371,35 @@
       return r.count || 0;
     },
     async siteGet(key) { const { data } = await sb.from("site").select("value").eq("key", key).maybeSingle(); return data ? data.value : null; },
-    async siteSet(key, value) {
+    async siteSet(key, value, logText) {
       await ready; need();
       ok(await sb.from("site").upsert({ key, value: value === null ? "" : value, updated_at: new Date().toISOString() }));
-      logTeam(key === "discord_invite" ? (value ? "a changé le lien du serveur Discord" : "a retiré le lien du serveur Discord") : "a modifié un réglage du site");
+      logTeam(logText || (key === "discord_invite" ? (value ? "a changé le lien du serveur Discord" : "a retiré le lien du serveur Discord") : "a modifié un réglage du site"));
+    },
+    async siteDel(key, logText) { await ready; need(); ok(await sb.from("site").delete().eq("key", key)); if (logText) logTeam(logText); },
+    async publishScheduled() { try { return !!(await sb.rpc("publish_scheduled")).data; } catch (e) { return false; } },
+    /* favoris */
+    async favs() { await ready; if (!me) return []; const { data } = await sb.from("favorites").select("build_id").eq("user_id", me.id).limit(1000); return (data || []).map((x) => x.build_id); },
+    async favAdd(bid) { await ready; need(); ok(await sb.from("favorites").insert({ build_id: bid })); },
+    async favDel(bid) { await ready; need(); ok(await sb.from("favorites").delete().eq("user_id", me.id).eq("build_id", bid)); },
+    /* abonnements */
+    async follows() { const { data } = await sb.from("follows").select("follower,followed").limit(5000); return data || []; },
+    async follow(uid) { await ready; need(); ok(await sb.from("follows").insert({ followed: uid })); fire("follows"); },
+    async unfollow(uid) { await ready; need(); ok(await sb.from("follows").delete().eq("follower", me.id).eq("followed", uid)); fire("follows"); },
+    /* tier list */
+    async tiers() { const { data, error } = await sb.rpc("weapon_tiers"); if (error) throw error; return data || []; },
+    async myTiers() { await ready; if (!me) return {}; const { data } = await sb.from("weapon_votes").select("weapon,tier").eq("user_id", me.id); const o = {}; (data || []).forEach((x) => (o[x.weapon] = x.tier)); return o; },
+    async setTier(weapon, tier) { await ready; need(); if (tier) ok(await sb.from("weapon_votes").upsert({ user_id: me.id, weapon, tier, t: new Date().toISOString() })); else ok(await sb.from("weapon_votes").delete().eq("user_id", me.id).eq("weapon", weapon)); fire("tiers"); },
+    /* signalement de commentaires */
+    async reportComment(cid) { await ready; need(); const r = await sb.from("comment_reports").insert({ comment_id: cid }); if (r.error && r.error.code !== "23505") throw r.error; },
+    async commentReports() { return ok(await sb.from("comment_reports").select("comment_id,t,comments(id,text,user_id,build_id,t)").order("t", { ascending: false }).limit(500)); },
+    async clearCommentReports(cid, text) { ok(await sb.from("comment_reports").delete().eq("comment_id", cid)); logTeam("a gardé un commentaire signalé : « " + String(text || "").slice(0, 60) + " »"); fire("comreports"); },
+    async modDelComment(cid, text) { ok(await sb.from("comments").delete().eq("id", cid)); logTeam("a supprimé un commentaire signalé : « " + String(text || "").slice(0, 60) + " »"); fire("comments"); fire("comreports"); },
+    /* recherche de joueurs */
+    async searchProfiles(q) {
+      q = String(q || "").replace(/[^\p{L}\p{N} _.-]/gu, "").trim().slice(0, 30); if (q.length < 2) return [];
+      const { data } = await sb.from("profiles").select("id,name,avatar,nick").or(`name.ilike.%${q}%,nick.ilike.%${q}%`).limit(12);
+      return (data || []).map((p) => ({ id: p.id, name: p.nick || p.name || "Joueur", avatar: /^https:\/\//.test(p.avatar || "") ? p.avatar : "" }));
     },
     async comments(bid) { return ok(await sb.from("comments").select("id,user_id,text,t").eq("build_id", bid).order("t", { ascending: true }).limit(200)); },
     async addComment(bid, text) { await ready; need(); ok(await sb.from("comments").insert({ build_id: bid, text })); fire("comments"); },
