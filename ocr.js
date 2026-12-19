@@ -4,7 +4,7 @@
   "use strict";
   const LIB = "https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js";
   const WEAP = ["Pistol", "Deagle", "SCAR", "AK47", "M16", "P90", "LMG", "Barrett", "Pumpgun", "SPAS-12"];
-  const RAR = ["Legendary", "Mythic", "Ancient", "Celestial", "Immortal", "Suprême", "Éternel", "Divin", "Cosmic", "Transcendant", "Ethereal", "Primordial", "Sacred"];
+  const RAR = ["Legendary", "Mythic", "Ancient", "Celestial", "Immortal", "Suprême", "Éternel", "Divin", "Cosmic", "Transcendant", "Ethereal", "Primordial", "Sacred", "Omega"];
   // Libellés possibles de chaque stat (anglais et français), du plus précis au plus court
   const LABELS = [
     ["cd", ["critical damage", "crit damage", "crit dmg", "degats critiques", "degat critique"]],

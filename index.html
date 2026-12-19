@@ -123,6 +123,12 @@ h2{font-size:28px;margin-bottom:6px}h3{font-size:18px;margin-bottom:12px}
 .al{display:grid;gap:6px}.ln{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 78px;gap:6px}.ln select,.ln input{padding:9px 7px;font-size:15px}.rk{font-weight:700;text-align:center}
 .cv{display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--gold2);border:1px solid var(--line);border-radius:10px;min-height:44px;font-variant-numeric:tabular-nums}
 .cdesc{font-size:13px}
+.runes{display:grid;gap:8px}
+.rune{display:grid;grid-template-columns:28px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.3fr);gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-left:3px solid var(--line);border-radius:12px;background:rgba(12,7,8,.6)}
+.rune.on{border-left-color:var(--rc,var(--gold2))}
+.rune .rn{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:var(--card2);color:var(--mute)}.rune.on .rn{color:var(--gold2)}
+.rune input,.rune select{padding:9px 8px}
+@media(max-width:600px){.rune{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr)}.rune input[data-rf=val]{grid-column:2/4}}
 .ac4{grid-template-columns:44px minmax(0,1.5fr) 72px minmax(0,1fr)!important;align-items:center}
 .cslot{width:44px;height:44px;border-radius:10px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center}.cslot:has(img){border:0}
 .cimg{image-rendering:pixelated;vertical-align:middle;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
@@ -654,7 +660,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&S.welcomed)$('welcome').clas
 
 /* ---------- Builds ---------- */
 const WEAP=['Pistol','Deagle','SCAR','AK47','M16','P90','LMG','Barrett','Pumpgun','SPAS-12'];
-const RAR=[['Legendary','#f0a030'],['Mythic','#e04a7a'],['Ancient','#b08a5a'],['Celestial','#7fd3ff'],['Immortal','#ff5a3c'],['Suprême','#ffd84a'],['Éternel','#c38bff'],['Divin','#fff3b0'],['Cosmic','#6a5cff'],['Transcendant','#4fe0c0'],['Ethereal','#e8e8f0'],['Primordial','#ff8a2a'],['Sacred','#ffe07a']];
+const RAR=[['Legendary','#f0a030'],['Mythic','#e04a7a'],['Ancient','#b08a5a'],['Celestial','#7fd3ff'],['Immortal','#ff5a3c'],['Suprême','#ffd84a'],['Éternel','#c38bff'],['Divin','#fff3b0'],['Cosmic','#6a5cff'],['Transcendant','#4fe0c0'],['Ethereal','#e8e8f0'],['Primordial','#ff8a2a'],['Sacred','#ffe07a'],['Omega','#e0203c','linear-gradient(90deg,#860f22,#dd1e38 45%,#f6aba8 75%,#fcd9d1)']];
+const rBg=r=>r?.[2]||r?.[1]||'';;
 const rIdx=r=>Math.max(0,RAR.findIndex(x=>x[0]===r));
 const STATS=[['dmg','Dégâts',''],['rate','Cadence de tir','/min'],['mag','Taille du chargeur',''],['rel','Vitesse de rechargement','s'],['cc','Chance de critique','%'],['cd','Dégâts critiques','×'],['dbl','Double tir','%'],['gs','Tueur de géants','%'],['acc','Précision',''],['bnc','Rebond','%'],['prc','Perforation','%'],['drop','Chance de drop','%'],['gold','Gain d\'or','%']];
 const KEYSTAT=[['dmg','Dégâts'],['cd','Dégâts critiques'],['gs','Tueur de géants'],['dbl','Double tir'],['rate','Cadence de tir'],['mag','Taille du chargeur'],['rel','Vitesse de rechargement']];
@@ -663,7 +670,9 @@ const ACC=[['vue','Vue','<circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5
 const RANKS=[['F','#8a8a8a'],['E','#b5b5b5'],['D','#7fd36a'],['C','#4fa9ff'],['B','#b57bff'],['A','#ffb23f'],['S','#ff5a4a'],['SS','#ff3fa0'],['SSS','#8fe04a']];
 const newLines=()=>[0,1,2].map(()=>({k:'',v:'',r:''}));
 const newAcs=()=>Object.fromEntries(ACC.map(a=>[a[0],{rar:'',stat:'',tier:'',val:'',lines:newLines()}]));
-const newBuild=()=>({dist:'mid',weapon:'Pistol',skin:'',rarity:'Legendary',dmg:'',rate:'',mag:'',rel:'',cc:'',cd:1.5,dbl:'',gs:'',acc:'',bnc:'',prc:'',drop:'',gold:'',acs:newAcs(),cores:[],pseudo:'',usage:'boss',note:''});
+const newRunes=()=>[0,1,2].map(()=>({name:'',rar:'',val:''}));
+const cleanRunes=x=>[0,1,2].map(i=>{const r=Array.isArray(x)?x[i]:null;return{name:String(r?.name??'').slice(0,40),rar:RAR.some(q=>q[0]===r?.rar)?r.rar:'',val:String(r?.val??'').slice(0,40)}});
+const newBuild=()=>({runes:newRunes(),dist:'mid',weapon:'Pistol',skin:'',rarity:'Legendary',dmg:'',rate:'',mag:'',rel:'',cc:'',cd:1.5,dbl:'',gs:'',acc:'',bnc:'',prc:'',drop:'',gold:'',acs:newAcs(),cores:[],pseudo:'',usage:'boss',note:''});
 const SU=['','K','M','B','T','Qa','Qi','Sx'];
 const big=n=>{n=+n;if(!isFinite(n)||n<=0)return '0';let i=0;while(n>=1000&&i<SU.length-1){n/=1000;i++}return n.toLocaleString('fr-FR',{maximumFractionDigits:n<10?2:n<100?2:2})+(i?' '+SU[i]:'')};
 const parseBig=s=>{s=String(s).trim().replace(/\s/g,'').replace(',','.');const m=s.match(/^([\d.]+)([a-z]*)$/i);if(!m)return NaN;const k=SU.findIndex(u=>u.toLowerCase()===m[2].toLowerCase());return k<0?NaN:+m[1]*1000**k};
@@ -733,6 +742,9 @@ function edHTML(p,pub){return `<div class="edw"><div class="edf">
  <div class="card blk"><div class="bh"><h3>Accessoires</h3><span class="note" id="${p}-acount"></span></div>
   <p class="note" style="margin:-4px 0 10px">Touche un accessoire pour le remplir : rareté, 3 stats avec leur rank, et son core.</p>
   <div class="accs" id="${p}-accs"></div></div>
+ <div class="card blk"><div class="bh"><h3>Runes</h3><span class="note" id="${p}-rcount"></span></div>
+  <p class="note" style="margin:-4px 0 10px">Tu peux équiper 3 runes au maximum.</p>
+  <div class="runes" id="${p}-runes"></div></div>
  ${pub?`<div class="card blk"><h3>Qui et pourquoi</h3><div class="trio">
    <div class="fi"><label for="${p}-pseudo">Pseudo</label><input id="${p}-pseudo" type="text" maxlength="30"></div>
    <div class="fi"><label for="${p}-usage">Usage</label><select id="${p}-usage">${USAGE.map(u=>`<option value="${u[0]}">${u[1]}</option>`).join('')}</select></div>
@@ -759,14 +771,16 @@ function edHTML(p,pub){return `<div class="edw"><div class="edf">
 const accSum=a=>{const n=a.lines.filter(x=>x.k).length,parts=[];if(a.rar)parts.push(a.rar);if(n)parts.push(n+' stat'+(n>1?'s':''));if(a.stat)parts.push('core '+a.stat+(a.tier?' T'+a.tier:''));return parts.join(' · ')||'Vide'};
 function editor(p,key,pub){
  const root=$('ed-'+p);root.innerHTML=edHTML(p,pub);const B=()=>S[key];
- const fill=()=>{const b=B();if(!b.dist)b.dist='mid';['weapon','skin','rarity','dist',...STATS.map(s=>s[0]),...(pub?['pseudo','usage','note']:[])].forEach(k=>{const e=$(p+'-'+k);if(e)e.value=b[k]??''});drawCores();accCount();calcE()};
+ const fill=()=>{const b=B();if(!b.dist)b.dist='mid';['weapon','skin','rarity','dist',...STATS.map(s=>s[0]),...(pub?['pseudo','usage','note']:[])].forEach(k=>{const e=$(p+'-'+k);if(e)e.value=b[k]??''});drawCores();drawRunes();accCount();calcE()};
+ const drawRunes=()=>{const R=B().runes||(B().runes=newRunes());$(p+'-runes').innerHTML=R.map((r,i)=>{const c=r.rar?RAR[rIdx(r.rar)]:null;return `<div class="rune${r.name?' on':''}" style="${c?'--rc:'+c[1]:''}"><span class="rn">${i+1}</span><input type="text" data-ri="${i}" data-rf="name" value="${esc(r.name)}" placeholder="Rune ${i+1}" maxlength="40" aria-label="Nom de la rune ${i+1}"><select data-ri="${i}" data-rf="rar" aria-label="Rareté de la rune ${i+1}"><option value="">Rareté</option>${RAR.map(x=>`<option${r.rar===x[0]?' selected':''}>${x[0]}</option>`).join('')}</select><input type="text" data-ri="${i}" data-rf="val" value="${esc(r.val)}" placeholder="Effet (ex. +12 % dégâts)" maxlength="40" aria-label="Effet de la rune ${i+1}"></div>`}).join('');runeCount()};
+ const runeCount=()=>{const n=(B().runes||[]).filter(r=>r.name).length;$(p+'-rcount').textContent=n+' / 3 équipées'};
  const drawCores=()=>{const A=B().acs;$(p+'-accs').innerHTML=ACC.map(([k,l,ic])=>{const a=A[k],r=a.rar?RAR[rIdx(a.rar)][1]:'',on=a.rar||a.stat||a.lines.some(x=>x.k);return `<details class="acc${on?' on':''}" style="${r?'--rc:'+r:''}"><summary class="ah"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><b>${l}</b><span class="sci">${coreImg(coreOf(a.stat),24)}</span><span class="as">${esc(accSum(a))}</span></summary><div class="ab">
   <label class="sl">Rareté</label><select data-ak="${k}" data-af="rar" aria-label="Rareté ${l}"><option value="">Aucun</option>${RAR.map(x=>`<option${a.rar===x[0]?' selected':''}>${x[0]}</option>`).join('')}</select>
   <label class="sl">Stats <small>stat · valeur · rank</small></label><div class="al">${a.lines.map((ln,i)=>{const rc=ln.r?RANKS.find(x=>x[0]===ln.r)?.[1]:'';return `<div class="ln"><select data-ak="${k}" data-li="${i}" data-af="k" aria-label="Stat ${i+1} ${l}"><option value="">Stat ${i+1}</option>${STATS.map(([sk,sl])=>`<option value="${sk}"${ln.k===sk?' selected':''}>${sl}</option>`).join('')}</select><div class="u"><input type="number" step="any" inputmode="decimal" data-ak="${k}" data-li="${i}" data-af="v" value="${esc(ln.v)}" placeholder="–" aria-label="Valeur en % stat ${i+1} ${l}" style="padding-right:26px"><i style="right:8px">%</i></div><select class="rk" style="${rc?'color:'+rc+';border-color:'+rc:''}" data-ak="${k}" data-li="${i}" data-af="r" aria-label="Rank stat ${i+1} ${l}"><option value="">–</option>${RANKS.map(x=>`<option${ln.r===x[0]?' selected':''}>${x[0]}</option>`).join('')}</select></div>`}).join('')}</div>
   <label class="sl">Core <small>choisis le core et son tier</small></label><div class="ac ac4"><span class="cslot" data-cs="${k}">${coreImg(coreOf(a.stat),40)}</span><select data-ak="${k}" data-af="stat" aria-label="Core ${l}"><option value="">Aucun core</option>${CORES.map(c=>`<option value="${esc(c[1])}"${coreOf(a.stat)===c?' selected':''}>${esc(c[1])}</option>`).join('')}${a.stat&&!coreOf(a.stat)?`<option selected value="${esc(a.stat)}">${esc(a.stat)}</option>`:''}</select><select data-ak="${k}" data-af="tier" aria-label="Tier ${l}"><option value="">T–</option>${[1,2,3,4,5,6,7,8,9].map(t=>{const c=coreOf(a.stat),dis=c&&coreVal(c,t)==null;return `<option value="${t}"${+a.tier===t?' selected':''}${dis?' disabled':''}>T${t}</option>`}).join('')}</select><output class="cv" data-cv="${k}">${esc(coreTxt(coreOf(a.stat),a.tier)||a.val||'')}</output></div>
   <p class="note cdesc" data-cd="${k}" style="margin:0">${coreDesc(coreOf(a.stat))}</p></div></div></details>`}).join('')};
  const calcE=()=>{const b=B(),d=dps(b);
-  $(p+'-rdot').style.background=RAR[rIdx(b.rarity)][1];
+  $(p+'-rdot').style.background=rBg(RAR[rIdx(b.rarity)]);
   $(p+'-boss').textContent=big(d.boss);{const fx=coreFx(b),base=dps(b,{fx:{burn:0,combo:0,far:0,close:0,ammo:0}}).boss,gain=base?d.boss/base-1:0;$(p+'-corenote').innerHTML=gain>0.0005?`Avec tes cores : <b class="up">+${fmt(gain*100,1)} %</b> de DPS boss (sans cores : ${big(base)}).`:'';}$(p+'-boss2').textContent=big(d.boss);$(p+'-up').textContent=d.magT?fmt(d.up*100,1)+' %':'–';$(p+'-normal').textContent=big(d.normal);$(p+'-crit').textContent=big(d.crit);
   $(p+'-proj').textContent=fmt(d.proj,0);$(p+'-magT').textContent=d.magT?fmt(d.magT,2)+' s':'—';
   $(p+'-relp').textContent=fmt((1-d.up)*100,1)+' %';$(p+'-cavg').textContent='×'+fmt(d.cavg,2);
@@ -790,13 +804,14 @@ function editor(p,key,pub){
    <tr><td><b>DPS boss</b></td><td><b>${big(da.boss)}</b></td><td><b>${big(db_.boss)}</b></td><td class="${db_.boss>da.boss?'up':'down'}">${da.boss?'×'+fmt(db_.boss/da.boss,2):''}</td></tr>
    ${STATS.slice(0,8).map(([k,l])=>{const x=+a[k]||0,y=+o.b[k]||0,r=x?y/x-1:0,inv=k==='rel';const c=!r?'':((r>0)!==inv?'up':'down');return `<tr><td>${l}</td><td>${fmt(x,2)}</td><td>${fmt(y,2)}</td><td class="${c}">${r?(r>0?'+':'')+fmt(r*100,1)+' %':''}</td></tr>`}).join('')}</tbody></table>`};
  root.addEventListener('input',e=>{const t=e.target,b=B();
+  if(t.dataset.ri!=null){const R=b.runes||(b.runes=newRunes()),r=R[+t.dataset.ri];r[t.dataset.rf]=t.value;save();const box=t.closest('.rune');box.classList.toggle('on',!!r.name);box.style.setProperty('--rc',r.rar?RAR[rIdx(r.rar)][1]:'');runeCount();return}
   if(t.dataset.ak){setAcc(t);return}
   const k=t.id.slice(p.length+1);
   if(k==='gt'||k==='gk'){goalE();return}if(k==='ct'){calcE();return}if(k==='cmp'){cmpPick[p]=t.value;cmpE();return}if(k==='file')return;
   if(k in b){b[k]=t.value;save();calcE()}});
  const setAcc=t=>{const a=B().acs[t.dataset.ak];if(t.dataset.li!=null){a.lines[+t.dataset.li][t.dataset.af]=t.value;if(t.dataset.af==='r'){const c=RANKS.find(x=>x[0]===t.value)?.[1]||'';t.style.color=c;t.style.borderColor=c}}else{a[t.dataset.af]=t.value;if(t.dataset.af==='stat'||t.dataset.af==='tier'){const c=coreOf(a.stat);if(t.dataset.af==='stat'&&c&&(!a.tier||coreVal(c,a.tier)==null))a.tier=String(c[3].findIndex(v=>v!=null)+1);a.val=coreTxt(c,a.tier);const box0=t.closest('.acc'),tsel=box0.querySelector('[data-af="tier"]');tsel.querySelectorAll('option[value]').forEach(o=>{if(o.value)o.disabled=!!c&&coreVal(c,o.value)==null});tsel.value=a.tier||'';box0.querySelector('[data-cv]').textContent=a.val;box0.querySelector('[data-cd]').innerHTML=coreDesc(c);box0.querySelector('[data-cs]').innerHTML=coreImg(c,40);box0.querySelector('.sci').innerHTML=coreImg(c,24);calcE()}}save();const box=t.closest('.acc');box.classList.toggle('on',!!(a.rar||a.stat||a.lines.some(x=>x.k)));box.style.setProperty('--rc',a.rar?RAR[rIdx(a.rar)][1]:'');box.querySelector('.as').textContent=accSum(a);accCount()};
  const accCount=()=>{const A=B().acs,n=ACC.filter(([k])=>{const a=A[k];return a.rar||a.stat||a.lines.some(x=>x.k)}).length;$(p+'-acount').textContent=n+' / 7 remplis'};
- root.addEventListener('change',e=>{if(e.target.dataset.ak)setAcc(e.target)});
+ root.addEventListener('change',e=>{if(e.target.dataset.ak)setAcc(e.target);if(e.target.dataset.ri!=null)e.target.dispatchEvent(new Event('input',{bubbles:true}))});
  $(p+'-go').onclick=()=>pub?publish():saveMine();
  root.addEventListener('click',e=>{const t=e.target.closest('[data-pt]');if(!t)return;root.querySelectorAll('[data-pt]').forEach(b=>b.classList.toggle('on',b===t));root.querySelectorAll('[data-pp]').forEach(x=>x.hidden=x.dataset.pp!==t.dataset.pt)});
  const showTab=k=>root.querySelector(`[data-pt="${k}"]`)?.click();
@@ -874,7 +889,7 @@ function cleanPub(d){const b=newBuild();if(!d||typeof d!=='object')return b;
  b.skin=String(d.skin??'').slice(0,40);b.pseudo=String(d.pseudo??'').slice(0,30);b.note=String(d.note??'').slice(0,120);
  b.usage=USAGE.some(u=>u[0]===d.usage)?d.usage:'boss';STATS.forEach(([k])=>{const v=Number(d[k]);b[k]=isFinite(v)?v:''});
  b.acs=cleanAcs(d.acs,d.cores);b.cores=[];
- b.dist=['near','mid','far'].includes(d.dist)?d.dist:'mid';b.t=Number(d.t)||0;b.reports=Number(d.reports)||0;b.by=typeof d.by==='string'?d.by:'';return b}
+ b.runes=cleanRunes(d.runes);b.dist=['near','mid','far'].includes(d.dist)?d.dist:'mid';b.t=Number(d.t)||0;b.reports=Number(d.reports)||0;b.by=typeof d.by==='string'?d.by:'';return b}
 function renderPlayers(){const f=S.pf;
  $('fW').innerHTML='<option value="">Toutes les armes</option>'+WEAP.map(w=>`<option ${f.w===w?'selected':''}>${w}</option>`).join('');
  $('fR').innerHTML='<option value="">toutes</option>'+RAR.map(r=>`<option ${f.r===r[0]?'selected':''}>${r[0]}</option>`).join('');
@@ -885,7 +900,7 @@ function renderPlayers(){const f=S.pf;
  l.sort((a,b)=>f.s==='recent'?b.b.t-a.b.t:f.s==='aime'?(VOTES.counts[b.id]||0)-(VOTES.counts[a.id]||0)||dps(b.b).boss-dps(a.b).boss:dps(b.b).boss-dps(a.b).boss);needNames(pubs.map(x=>x.b.by));
  $('pCount').textContent=pubState==='ok'?`${pubs.length} build${pubs.length>1?'s':''} publié${pubs.length>1?'s':''}`:'';
  $('pList').innerHTML=pubState==='load'?'<p class="note">Chargement des builds…</p>':pubState==='off'?'<p class="note">Impossible de charger les builds. Vérifie ta connexion.</p>':!l.length?`<p class="note">${pubs.length?'Aucun build ne correspond à ces filtres.':'Aucun build publié pour l\'instant. Sois le premier, depuis l\'onglet Publier.'}</p>`:
-  l.map(x=>{const b=x.b,d=dps(b).boss,r=RAR[rIdx(b.rarity)];return `<div class="pl" data-open-b="${esc(x.id)}" tabindex="0" role="button" aria-label="Voir le détail de ${esc(bName(b))}" style="border-left-color:${r[1]}"><div><h4>${esc(bName(b))} <small><span class="dot" style="background:${r[1]};width:9px;height:9px"></span>${esc(b.rarity)}</small></h4><div class="meta">${authorChip(b)}${esc([b.pseudo&&b.pseudo!==NAMES[b.by]?.name?b.pseudo:'',b.t?new Date(b.t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):'',USAGE.find(u=>u[0]===b.usage)[1]].filter(Boolean).join(', '))}</div></div>
+  l.map(x=>{const b=x.b,d=dps(b).boss,r=RAR[rIdx(b.rarity)];return `<div class="pl" data-open-b="${esc(x.id)}" tabindex="0" role="button" aria-label="Voir le détail de ${esc(bName(b))}" style="border-left-color:${r[1]}${r[2]?';border-image:'+r[2].replace('90deg','180deg')+' 1':''}"><div><h4>${esc(bName(b))} <small><span class="dot" style="background:${rBg(r)};width:9px;height:9px"></span>${esc(b.rarity)}</small></h4><div class="meta">${authorChip(b)}${esc([b.pseudo&&b.pseudo!==NAMES[b.by]?.name?b.pseudo:'',b.t?new Date(b.t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):'',USAGE.find(u=>u[0]===b.usage)[1]].filter(Boolean).join(', '))}</div></div>
    <div class="v"><b>${big(d)}</b>${mine?`<span class="${d>=mine?'up':'down'}">×${fmt(d/mine,2)}</span>`:''}</div>
    <div class="acts">${voteBtn(x.id)}<button class="lnk" data-cmp="${esc(x.id)}">Comparer</button><button class="lnk m" data-rep="${esc(x.id)}">${x.rep?'Signalé':'Signaler'}</button></div>
    ${b.note?`<div class="nt">${esc(b.note)}</div>`:''}</div>`}).join('');renderRank()}
@@ -899,7 +914,7 @@ document.addEventListener('click',async e=>{const t=e.target;
 $('fW').onchange=e=>{S.pf.w=e.target.value;renderPlayers();save()};$('fR').onchange=e=>{S.pf.r=e.target.value;renderPlayers();save()};
 function openDetail(id){const x=pubs.find(p=>p.id===id);if(!x)return;const b=x.b,d=dps(b),r=RAR[rIdx(b.rarity)],mine=dps(S.mine).boss;
  const used=ACC.filter(([k])=>{const a=b.acs[k];return a.rar||a.stat||a.lines.some(l=>l.k)});
- $('detBox').innerHTML=`<div class="dhd"><h2 id="dT">${esc(bName(b))}</h2><div class="meta"><span class="dot" style="background:${r[1]}"></span>${esc(b.rarity)} · ${b.by?authorChip(b):esc(b.pseudo||'anonyme')}${b.t?' · '+esc(new Date(b.t).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})):''} · ${USAGE.find(u=>u[0]===b.usage)[1]}</div>
+ $('detBox').innerHTML=`<div class="dhd"><h2 id="dT">${esc(bName(b))}</h2><div class="meta"><span class="dot" style="background:${rBg(r)}"></span>${esc(b.rarity)} · ${b.by?authorChip(b):esc(b.pseudo||'anonyme')}${b.t?' · '+esc(new Date(b.t).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})):''} · ${USAGE.find(u=>u[0]===b.usage)[1]}</div>
   <button class="dcl" id="dClose" aria-label="Fermer">×</button>
   <div class="dps" style="margin:16px 0 0"><b>${big(d.boss)}</b><span class="note">DPS boss${mine?` · <span class="${d.boss>=mine?'up':'down'}">×${fmt(d.boss/mine,2)} par rapport à ton build</span>`:''}</span></div></div>
  <div class="dbd">
@@ -911,6 +926,8 @@ function openDetail(id){const x=pubs.find(p=>p.id===id);if(!x)return;const b=x.b
   ${used.length?`<div class="dac">${used.map(([k,l,ic])=>{const a=b.acs[k],rc=a.rar?RAR[rIdx(a.rar)][1]:'';return `<div class="acc on" style="${rc?'--rc:'+rc:''}"><div class="ah"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><b>${l}</b>${a.rar?`<span class="note" style="margin-left:auto">${esc(a.rar)}</span>`:''}</div>
    ${a.lines.filter(x=>x.k).map(x=>{const rk=RANKS.find(y=>y[0]===x.r);return `<div class="ln2"><span>${STATS.find(t=>t[0]===x.k)[1]}</span><span>${x.v!==''?'+'+esc(fmt(+x.v,2))+' %':''} ${rk?`<span class="rkb" style="color:${rk[1]};border-color:${rk[1]}">${rk[0]}</span>`:''}</span></div>`}).join('')}
    ${a.stat?`<div class="ln2" style="color:var(--gold2);align-items:center"><span class="cl">${coreImg(coreOf(a.stat),26)}<span>Core : ${esc(a.stat)}${a.tier?' T'+esc(a.tier):''}</span></span><span>${esc(coreTxt(coreOf(a.stat),a.tier)||a.val)}</span></div>`:''}</div>`}).join('')}</div>`:'<p class="note" style="margin:0">Aucun accessoire renseigné.</p>'}
+  <h3>Runes</h3>
+  ${(b.runes||[]).some(r=>r.name)?`<div class="dac">${b.runes.filter(r=>r.name).map(r=>{const c=r.rar?RAR[rIdx(r.rar)]:null;return `<div class="acc on" style="${c?'--rc:'+c[1]:''}"><div class="ah"><b>${esc(r.name)}</b>${r.rar?`<span class="note" style="margin-left:auto">${esc(r.rar)}</span>`:''}</div>${r.val?`<div class="ln2"><span>${esc(r.val)}</span></div>`:''}</div>`}).join('')}</div>`:'<p class="note" style="margin:0">Aucune rune renseignée.</p>'}
   <div class="dft">${voteBtn(x.id)}<button class="btn gold" data-cmp="${esc(x.id)}">Comparer avec mon build</button>${ADMIN?`<button class="btn" data-adel="${esc(x.id)}" style="color:var(--mark)">Supprimer (admin)</button>`:''}<button class="btn" id="dClose2">Fermer</button></div>
  </div>`;
  $('detail').classList.add('on');$('dClose').focus();lastOpen=id}
@@ -921,7 +938,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.acts'))return;const 
 function renderHomeBuild(){const b=S.mine,d=dps(b),r=RAR[rIdx(b.rarity)],box=$('hBuild');
  if(!d.boss){box.innerHTML='<h3>Aucun build enregistré</h3><button class="btn gold" data-go="build">Saisir mon arme</button>';return}
  const gs=gains(b).slice(0,3);
- box.innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start"><div><h3 style="margin:0 0 4px">${esc(bName(b))}</h3><span class="note" style="display:inline-flex;align-items:center;gap:6px"><span class="dot" style="background:${r[1]}"></span>${esc(b.rarity)}</span></div><button class="btn" data-go="build">Modifier</button></div>
+ box.innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start"><div><h3 style="margin:0 0 4px">${esc(bName(b))}</h3><span class="note" style="display:inline-flex;align-items:center;gap:6px"><span class="dot" style="background:${rBg(r)}"></span>${esc(b.rarity)}</span></div><button class="btn" data-go="build">Modifier</button></div>
  <div class="dps" style="margin:14px 0 10px"><b>${big(d.boss)}</b><span class="note">DPS boss</span></div>
  <div class="kv" style="border-bottom:0;padding-bottom:4px"><div><span>DPS normal</span><b>${big(d.normal)}</b></div><div><span>Temps de tir</span><b>${fmt(d.up*100,1)} %</b></div></div>
  <div class="note" style="margin:10px 0 4px">Ce qui rapporte le plus</div>${gs.map(([l,v])=>`<div class="gain"><span>${l}</span><div class="bb"><i style="width:${v/gs[0][1]*100}%"></i></div><em>+${fmt(v*100,1)} %</em></div>`).join('')}`}
@@ -1091,7 +1108,7 @@ async function initAdmin(db){const u=await window.claude?.use?.('user').catch(()
  fillAnnForm();
  try{db.collection('adminlog').orderBy('t','desc').limit(60).onSnapshot(sn=>{logs=sn.docs.map(d=>{const x=d.data();return{by:String(x.by||''),what:String(x.what||''),t:Number(x.t)||0}});renderAdmin()},()=>{})}catch(e){}
  renderAdmin();loadAdmin2()}
-const start=d=>{load(d);if(S.tab==='historique')S.tab='raid';if(!TABS.some(t=>t[0]===S.tab)&&S.tab!=='admin')S.tab='accueil';S.mine=Object.assign(newBuild(),S.mine||{});S.draft=Object.assign(newBuild(),S.draft||{});[S.mine,S.draft].forEach(b=>{b.acs=cleanAcs(b.acs,b.cores);b.cores=[]});
+const start=d=>{load(d);if(S.tab==='historique')S.tab='raid';if(!TABS.some(t=>t[0]===S.tab)&&S.tab!=='admin')S.tab='accueil';S.mine=Object.assign(newBuild(),S.mine||{});S.draft=Object.assign(newBuild(),S.draft||{});[S.mine,S.draft].forEach(b=>{b.acs=cleanAcs(b.acs,b.cores);b.cores=[];b.runes=cleanRunes(b.runes)});
  EDS.mine=editor('mine','mine',false);EDS.pub=editor('pub','draft',true);all();EDS.mine.fill();EDS.pub.fill();renderPlayers();renderAnn();initDB();initCommunity()};
 const h=window.claude?.hot;h?.snapshot?.(()=>JSON.parse(JSON.stringify(S||{})));
 h?.ready?h.ready(start):start(h?.data??{});

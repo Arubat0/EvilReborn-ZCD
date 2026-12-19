@@ -159,7 +159,7 @@
     "Si un compte existe avec cet e-mail, un lien vient de t'être envoyé.": "If an account exists with this email, a link has just been sent.", "Mot de passe changé. Tu es connecté.": "Password changed. You're logged in.",
     "Connecte-toi pour publier.": "Log in to publish.", "Connecte-toi pour voter.": "Log in to vote.", "Connecte-toi pour donner ton avis.": "Log in to give feedback.",
     "connecte-toi": "log in", "avec Discord ou ton e-mail. Tout le reste du site marche sans compte.": "with Discord or your email. Everything else works without an account.",
-    "Préparation de la lecture… (la première fois, quelques secondes)": "Getting the reader ready… (a few seconds the first time)", "Les stats manquantes sont à remplir à la main.": "Fill in the missing stats by hand.", "Rien n'a pu être lu sur cette capture. Essaie une image plus nette, avec seulement la carte d'arme.": "Nothing could be read on this screenshot. Try a sharper image showing only the weapon card.", "La capture n'a pas pu être lue. Vérifie ta connexion, puis réessaie ou remplis à la main.": "The screenshot couldn't be read. Check your connection, then try again or fill in by hand.", "Trop de demandes, réessaie dans un moment.": "Too many requests, try again in a moment.",
+    "Préparation de la lecture… (la première fois, quelques secondes)": "Getting the reader ready… (a few seconds the first time)", "Les stats manquantes sont à remplir à la main.": "Fill in the missing stats by hand.", "Rien n'a pu être lu sur cette capture. Essaie une image plus nette, avec seulement la carte d'arme.": "Nothing could be read on this screenshot. Try a sharper image showing only the weapon card.", "La capture n'a pas pu être lue. Vérifie ta connexion, puis réessaie ou remplis à la main.": "The screenshot couldn't be read. Check your connection, then try again or fill in by hand.", "Runes": "Runes", "Tu peux équiper 3 runes au maximum.": "You can equip up to 3 runes.", "Effet (ex. +12 % dégâts)": "Effect (e.g. +12% damage)", "Aucune rune renseignée.": "No rune filled in.", "Trop de demandes, réessaie dans un moment.": "Too many requests, try again in a moment.",
   };
 
   // Phrases avec des nombres ou des noms
@@ -198,6 +198,9 @@
     [/^Code (.+) ajouté\.$/, (m) => `Code ${m[1]} added.`],
     [/^Lecture de la capture… (\d+) %$/, (m) => `Reading the screenshot… ${m[1]}%`],
     [/^(Rempli automatiquement : .+\.) Les stats manquantes sont à remplir à la main\.$/, (m) => trx(m[1]) + " Fill in the missing stats by hand."],
+    [/^(\d) \/ 3 équipées$/, (m) => `${m[1]} / 3 equipped`],
+    [/^Rune (\d)$/, (m) => `Rune ${m[1]}`],
+    [/^(Nom|Effet|Rareté) de la rune (\d)$/, (m) => `Rune ${m[2]} ${m[1] === 'Nom' ? 'name' : m[1] === 'Effet' ? 'effect' : 'rarity'}`],
     [/^Raid (.+)$/, (m) => `Raid ${m[1]}`],
   ];
 
