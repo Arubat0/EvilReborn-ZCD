@@ -37,7 +37,7 @@ section[data-v]{display:none}section[data-v].on{display:block}
 .grid{display:grid;gap:14px}
 @media(min-width:760px){.g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 label{display:block;font-size:14px;color:var(--mute);margin-bottom:5px}
-input[type=number],input[type=text],select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:16px;min-height:44px}
+input[type=number],input[type=text],input[type=search],input[type=url],select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:16px;min-height:44px}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
 .btn{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card2);padding:10px 16px;font-weight:600;cursor:pointer}
 .btn.gold{background:linear-gradient(#c92e27,#8e1a16);border-color:#d23a32;color:#fff;box-shadow:0 0 16px rgba(179,36,31,.35)}
@@ -48,7 +48,7 @@ h2{font-size:28px;margin-bottom:6px}h3{font-size:18px;margin-bottom:12px}
 </style>
 <header><div class="bar">
   <div class="logo"><img src="logo.jpg" alt="" width="36" height="36" class="lg">EvilReborn<small>ZCD</small></div><div class="sp"></div>
-  <div class="pill" id="passes"></div><button class="btn auth" id="authBtn" type="button" hidden></button>
+  <div class="pill" id="passes"></div><button class="btn auth" id="fbBtn" type="button" hidden aria-label="Donner mon avis"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="hl">Avis</span></button><button class="btn auth" id="authBtn" type="button" hidden></button>
 </div></header>
 
 <main>
@@ -121,6 +121,8 @@ h2{font-size:28px;margin-bottom:6px}h3{font-size:18px;margin-bottom:12px}
 .acc.on{border-left-color:var(--rc,var(--gold2))}
 .ah{display:flex;align-items:center;gap:8px}.ah svg{width:22px;height:22px;fill:none;stroke:var(--mute);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.acc.on .ah svg{stroke:var(--gold2)}
 .al{display:grid;gap:6px}.ln{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 78px;gap:6px}.ln select,.ln input{padding:9px 7px;font-size:15px}.rk{font-weight:700;text-align:center}
+.cv{display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--gold2);border:1px solid var(--line);border-radius:10px;min-height:44px;font-variant-numeric:tabular-nums}
+.cdesc{font-size:13px}
 .ac{display:grid;grid-template-columns:minmax(0,1.5fr) 72px minmax(0,1fr);gap:6px}.ac input,.ac select,.acc>select{padding:9px 8px}
 .edw{display:grid;gap:14px;margin-top:14px}
 @media(min-width:900px){.edw{grid-template-columns:minmax(0,1fr) 340px;align-items:start}.eds{position:sticky;top:74px}}
@@ -198,7 +200,9 @@ details.acc summary::after{content:"";width:8px;height:8px;border-right:2px soli
 @media(max-width:560px){.pl{grid-template-columns:minmax(0,1fr) auto}.pl .acts{grid-column:1/-1}}
 </style>
 <section data-v="joueurs">
-  <h2 style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">Builds des joueurs <small class="note" id="pCount" style="font-weight:500"></small></h2>
+  <div class="jh"><h2 style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">Builds des joueurs <small class="note" id="pCount" style="font-weight:500"></small></h2>
+   <div class="seg" id="jV"><button data-jv="list" class="on">Builds</button><button data-jv="rank">Classement</button></div></div>
+  <div id="jList">
   <div class="filt">
     <select id="fW" aria-label="Arme"></select>
     <label for="fR" style="margin:0">Rareté max</label><select id="fR"></select>
@@ -208,6 +212,27 @@ details.acc summary::after{content:"";width:8px;height:8px;border-right:2px soli
     <div class="seg" id="fS"></div>
   </div>
   <div class="card" style="padding:4px 16px"><div id="pList"><p class="note">Chargement des builds…</p></div></div>
+  </div>
+  <div id="jRank" hidden></div>
+</section>
+
+<style>
+.codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.cd{display:grid;gap:8px;align-content:start}
+.cd .cc{font:700 22px/1.1 ui-monospace,Consolas,monospace;letter-spacing:.5px;color:var(--gold2);word-break:break-all}
+.cd.exp{opacity:.55}.cd.exp .cc{color:var(--mute);text-decoration:line-through}
+.cd .rw{color:#d8cfc9}
+.cd .cb{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cadm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:10px;align-items:end}
+@media(max-width:600px){.cadm{grid-template-columns:1fr}}
+</style>
+<section data-v="codes">
+  <h2>Codes du jeu</h2>
+  <p class="note" style="margin:0 0 14px">Entre-les dans le jeu pour récupérer les récompenses. « Copier » met le code dans ton presse-papiers.</p>
+  <div class="card" id="codeAdd" hidden style="margin-bottom:14px"><h3>Ajouter un code</h3>
+    <div class="cadm"><div><label for="cNew">Code</label><input id="cNew" type="text" maxlength="60" autocomplete="off"></div><div><label for="cRew">Récompense <small class="note">facultatif</small></label><input id="cRew" type="text" maxlength="120"></div><button class="btn gold" id="cAdd">Ajouter</button></div>
+    <p class="note" id="cMsg" style="margin:8px 0 0" aria-live="polite"></p></div>
+  <div class="codes" id="codeList"><p class="note">Chargement des codes…</p></div>
 </section>
 
 <style>
@@ -304,7 +329,7 @@ details.acc summary::after{content:"";width:8px;height:8px;border-right:2px soli
 .x{background:none;border:0;color:var(--mute);cursor:pointer;min-width:36px;min-height:36px;font-size:18px}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
 </style>
-<section data-v="historique">
+<section data-v="raid" id="historique" style="margin-top:28px">
   <h2>Historique</h2>
   <div class="res" style="margin:12px 0 16px">
     <div class="stat m" data-b="mark"><b id="tMark">0</b><span>Marques au total</span></div>
@@ -340,12 +365,35 @@ details.acc summary::after{content:"";width:8px;height:8px;border-right:2px soli
 .drop,.or{display:none!important}
 .tm{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.tm:last-child{border:0}.tm img,.tm .av{width:32px;height:32px;border-radius:50%;background:var(--card2);flex:none}.tm b{flex:1}
 .np-builds_delete [data-adel],.np-reports [data-aok]{display:none!important}
+.np-feedback #fbCard,.np-ban #banCard{display:none!important}
+html:not(.is-owner) .ownonly{display:none!important}
+.jh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.vote{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--card2);border-radius:99px;padding:4px 11px;min-height:36px;cursor:pointer;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+.vote svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vote.on{border-color:var(--gold2);color:var(--gold2);background:rgba(143,224,74,.1)}.vote.on svg{fill:rgba(143,224,74,.25)}
+.au{display:inline-flex;align-items:center;gap:5px;background:none;border:0;padding:0;color:var(--ink);cursor:pointer;font:inherit;font-size:13px}
+.au:hover b{text-decoration:underline}.au img,.au .av{width:18px;height:18px;border-radius:50%;background:var(--card2)}
+.rk3{display:grid;gap:14px}@media(min-width:900px){.rk3{grid-template-columns:repeat(2,minmax(0,1fr))}.rk3>.card:first-child{grid-column:1/-1}}
+.rrow{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.rrow:last-child{border:0}.rrow .n{font-weight:800;color:var(--mute);text-align:center}.rrow:nth-child(1) .n{color:#ffd84a}.rrow:nth-child(2) .n{color:#d8d8e0}.rrow:nth-child(3) .n{color:#d08a4a}
+.rrow .v{text-align:right;font-variant-numeric:tabular-nums}.rrow .meta{font-size:13px;color:var(--mute)}
+.wtab{width:100%;border-collapse:collapse;font-size:15px}.wtab td,.wtab th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}.wtab th{color:var(--mute);font-weight:500;font-size:13px}.wtab td:last-child,.wtab th:last-child{text-align:right;font-variant-numeric:tabular-nums}.wtab tr[data-open-b]{cursor:pointer}
+.ph{display:flex;align-items:center;gap:14px}.ph img,.ph .av{width:64px;height:64px;border-radius:50%;background:var(--card2);flex:none;box-shadow:0 0 0 2px var(--line)}
+.fbk{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;border:1px solid}
+.fbk.bug{color:var(--mark);border-color:rgba(255,90,74,.5)}.fbk.idee{color:var(--gold2);border-color:rgba(143,224,74,.5)}.fbk.autre{color:var(--mute);border-color:var(--line)}
+.fbr{padding:10px 0;border-bottom:1px solid var(--line)}.fbr:last-child{border:0}.fbr p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}.fbr.done{opacity:.6}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;background:#251517;border:1px solid var(--gold2);color:var(--ink);padding:10px 16px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.5);max-width:90vw}
+.hl{display:inline}@media(max-width:520px){.hl{display:none}}
+@media(max-width:520px){#passes{display:none}.logo small{display:none}.logo{font-size:19px}.bar{gap:6px}.auth{padding:6px 9px;margin-left:4px}.modal{padding:18px}.wlogo{width:64px;height:64px;margin-bottom:8px}.modal h2{font-size:24px}.gp{gap:8px;margin:8px 0}.gp button{min-height:76px;padding:8px 4px}.gp svg{width:34px;height:34px}}
+.wbar{display:grid;grid-template-columns:7em minmax(0,1fr) 2.5em;gap:10px;align-items:center;padding:4px 0;font-size:14px}.wbar .bb{height:10px;background:var(--card2);border-radius:9px;overflow:hidden}.wbar .bb i{display:block;height:100%;background:linear-gradient(90deg,#8e1a16,#c92e27)}.wbar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
 .np-announce #annCard,.np-log #logCard{display:none!important}
 .pchk{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 2px 42px}
 .pchk label{display:flex;align-items:center;gap:6px;margin:0;color:var(--ink);font-size:14px;cursor:pointer;min-height:32px}
 .pchk input{width:18px;height:18px;accent-color:#c92e27}
 .pchk.ro label{cursor:default;opacity:.8}
 .tmw{padding:6px 0 10px;border-bottom:1px solid var(--line)}.tmw:last-child{border:0}.tmw .tm{border:0;padding:4px 0}
+section.adm{max-width:980px;margin:0 auto;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+.adm h3 input{font-weight:400}
 .adm h3{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
 .arow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .arow:last-child{border-bottom:0}.arow .meta{font-size:13px;color:var(--mute)}
@@ -377,6 +425,17 @@ textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-rad
       </div></div>
   </div>
   <div class="card" style="margin-top:14px"><h3>Tous les builds <input id="admQ" type="search" placeholder="Chercher un pseudo, une arme…" style="max-width:280px" aria-label="Chercher un build"></h3><div id="admAll"></div></div>
+  <div class="card" id="stCard" style="margin-top:14px"><h3>Statistiques</h3><div class="res" id="stTiles"></div><h3 style="margin-top:18px;font-size:16px">Builds par arme</h3><div id="stWeap"></div></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card" id="fbCard"><h3>Avis des joueurs <span class="badge" id="fbBadge">0</span></h3><div class="seg" id="fbF" style="margin-bottom:8px"></div><div id="fbList"></div></div>
+    <div class="card" id="banCard"><h3>Joueurs bannis</h3><p class="note" style="margin:0 0 8px">Un joueur banni ne peut plus publier, voter, signaler ni donner son avis. Les admins ne peuvent pas être bannis.</p>
+      <input type="search" id="banQ" placeholder="Chercher un joueur à bannir…" aria-label="Chercher un joueur"><div id="banFind"></div><h3 style="margin-top:14px;font-size:16px">Bannis</h3><div id="banList"></div></div>
+  </div>
+  <div class="card ownonly" id="dcCard" style="margin-top:14px"><h3>Annonces sur Discord</h3>
+    <p style="margin:0 0 8px">Le site poste un message dans un salon de ton serveur à chaque nouveau build et à chaque annonce publiée.</p>
+    <ol class="steps" style="margin-bottom:12px"><li>Sur Discord, ouvre les <b>Paramètres du salon</b> > <b>Intégrations</b> > <b>Webhooks</b>.</li><li>Clique sur <b>Nouveau webhook</b>, puis sur <b>Copier l'URL du webhook</b>.</li><li>Colle-la ici et clique sur <b>Enregistrer</b>, puis sur <b>Tester</b>.</li></ol>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><input id="dcUrl" type="url" placeholder="https://discord.com/api/webhooks/…" style="flex:1;min-width:220px" autocomplete="off"><button class="btn gold" id="dcSave">Enregistrer</button><button class="btn" id="dcTest">Tester</button><button class="btn" id="dcOff">Couper</button></div>
+    <p class="note" id="dcMsg" style="margin:8px 0 0" aria-live="polite"></p></div>
   <div class="grid g2" style="margin-top:14px">
     <div class="card"><h3>Équipe</h3><div id="admTeam"><p class="note">Chargement…</p></div></div>
     <div class="card" id="logCard"><h3>Journal des actions</h3><div class="lg" id="admLog"><p class="note">Aucune action pour l'instant.</p></div></div>
@@ -424,6 +483,14 @@ nav button.on{color:var(--gold2);text-shadow:0 0 10px rgba(143,224,74,.5)}
 .dft{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 </style>
 <div class="ov" id="detail" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="modal det" id="detBox"></div></div>
+<div class="ov" id="prof" role="dialog" aria-modal="true" aria-labelledby="pfT"><div class="modal det" id="profBox"></div></div>
+<div class="ov" id="fbM" role="dialog" aria-modal="true" aria-labelledby="fbT"><div class="modal">
+  <h2 id="fbT" style="font-size:26px">Donne ton avis</h2>
+  <p class="note" style="margin:6px 0 14px">Un bug, une idée ou ton ressenti : ton message arrive directement à l'équipe du site.</p>
+  <div class="seg" id="fbKind" style="margin-bottom:12px"><button data-fk="bug">Bug</button><button data-fk="idee" class="on">Idée</button><button data-fk="autre">Autre</button></div>
+  <label for="fbMsg">Ton message</label><textarea id="fbMsg" maxlength="1000" placeholder="Explique en quelques mots…"></textarea>
+  <div class="foot" style="margin-top:14px"><span class="note" id="fbOut" aria-live="polite"></span><div style="display:flex;gap:8px"><button class="btn" id="fbCancel">Annuler</button><button class="btn gold" id="fbSend">Envoyer</button></div></div>
+</div></div>
 <div class="ov" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wT">
   <div class="modal">
     <img src="logo.jpg" alt="Logo EvilReborn ZCD" class="wlogo" width="96" height="96"><h2 id="wT">Bienvenue sur EvilReborn ZCD</h2>
@@ -465,7 +532,8 @@ core:['#5fae2e','#1d3d0f','<circle cx="24" cy="24" r="11" fill="#d9ffc0"/><circl
 const badge=(n,s=40)=>{const[a,b,g]=B[n];return `<svg class="bdg" width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="g${n}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient></defs><circle cx="24" cy="24" r="22" fill="url(#g${n})" stroke="${a}" stroke-opacity=".6" stroke-width="2"/><circle cx="24" cy="24" r="19" fill="none" stroke="#fff" stroke-opacity=".12"/>${g}</svg>`};
 document.querySelectorAll('[data-b]').forEach(e=>e.insertAdjacentHTML('afterbegin',badge(e.dataset.b,+e.dataset.s||34)));
 let ADMIN=false;
-const TABS=[['accueil','Accueil','home'],['build','Mon build','gun'],['publier','Publier','upl'],['joueurs','Joueurs','ppl'],['raid','Raid','raid'],['historique','Historique','hist'],['reglages','Réglages','gear']];
+const TABS=[['accueil','Accueil','home'],['build','Mon build','gun'],['publier','Publier','upl'],['joueurs','Joueurs','ppl'],['codes','Codes','tag'],['raid','Raid','raid'],['reglages','Réglages','gear']];
+I.tag='<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>';
 I.gun='<path d="M3 9h14l2-2h2v4h-3l-1 2h-4l-1 3H8l1-3H3z"/><path d="M12 13v2"/>';
 I.shield2='<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>';
 I.upl='<path d="M12 15V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/>';
@@ -483,7 +551,7 @@ const def=()=>({welcomed:false,passes:{raid:false},raids:[],cur:null,runs:20,boo
 let S;
 function load(d){S=Object.assign(def(),d&&typeof d==='object'?d:{});
  if(!d||!Object.keys(d).length){try{const j=localStorage.getItem(KEY);if(j)S=Object.assign(def(),JSON.parse(j))}catch(e){}}
- if(location.hash){const t=location.hash.slice(1);if(TABS.some(x=>x[0]===t)||t==='admin')S.tab=t}}
+ if(location.hash){let t=location.hash.slice(1);if(t==='historique')t='raid';if(TABS.some(x=>x[0]===t)||t==='admin')S.tab=t}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const raid=()=>S.raids.find(r=>r.id===S.cur)||S.raids[0]||{id:null,name:'',mark:0,core:0,base:'screen',sec:0};
 function mult(r){const pass=S.passes.raid?2:1;const fromScreen=r.base==='screen';return (fromScreen?1:pass)*(+S.boost||1)}
@@ -583,14 +651,42 @@ const ACC=[['vue','Vue','<circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5
 const RANKS=[['F','#8a8a8a'],['E','#b5b5b5'],['D','#7fd36a'],['C','#4fa9ff'],['B','#b57bff'],['A','#ffb23f'],['S','#ff5a4a'],['SS','#ff3fa0'],['SSS','#8fe04a']];
 const newLines=()=>[0,1,2].map(()=>({k:'',v:'',r:''}));
 const newAcs=()=>Object.fromEntries(ACC.map(a=>[a[0],{rar:'',stat:'',tier:'',val:'',lines:newLines()}]));
-const newBuild=()=>({weapon:'Pistol',skin:'',rarity:'Legendary',dmg:'',rate:'',mag:'',rel:'',cc:'',cd:1.5,dbl:'',gs:'',acc:'',bnc:'',prc:'',drop:'',gold:'',acs:newAcs(),cores:[],pseudo:'',usage:'boss',note:''});
+const newBuild=()=>({dist:'mid',weapon:'Pistol',skin:'',rarity:'Legendary',dmg:'',rate:'',mag:'',rel:'',cc:'',cd:1.5,dbl:'',gs:'',acc:'',bnc:'',prc:'',drop:'',gold:'',acs:newAcs(),cores:[],pseudo:'',usage:'boss',note:''});
 const SU=['','K','M','B','T','Qa','Qi','Sx'];
 const big=n=>{n=+n;if(!isFinite(n)||n<=0)return '0';let i=0;while(n>=1000&&i<SU.length-1){n/=1000;i++}return n.toLocaleString('fr-FR',{maximumFractionDigits:n<10?2:n<100?2:2})+(i?' '+SU[i]:'')};
 const parseBig=s=>{s=String(s).trim().replace(/\s/g,'').replace(',','.');const m=s.match(/^([\d.]+)([a-z]*)$/i);if(!m)return NaN;const k=SU.findIndex(u=>u.toLowerCase()===m[2].toLowerCase());return k<0?NaN:+m[1]*1000**k};
+const CORES=[
+ ['burn','Brûler',1,[80,142,203,265,327,388,450,512,573],'','Tes tirs enflamment les ennemis : le feu les blesse une fois par seconde pendant 3 secondes.','Utilise les dégâts de ton tir, donc les critiques et le Tueur de géants comptent. Un ennemi qui brûle ne peut être rallumé qu\'une fois le feu éteint.','burn'],
+ ['drop','Chance de largage',1,[10,18,27,35,43,52,60,68,77],'+','Les ennemis lâchent plus souvent des objets pour toi.','Seulement les objets, pas les accessoires ni l\'or. S\'ajoute à la chance de drop de tes accessoires.',null],
+ ['vita','Vitalité',1,[15,28,41,54,67,80,93,106,119],'+','Tu as plus de vie maximum.','Marche en raid et dans les niveaux normaux.',null],
+ ['poison','Poison',2,[null,6,11,16,21,25,30,35,39],'','Tes tirs empoisonnent les ennemis. Le poison s\'accumule tant que tu continues à tirer.','Se cumule jusqu\'à 25 fois. Brûler et Poison marchent ensemble sur la même arme.',null],
+ ['speed','Vitesse lors de l\'élimination',2,[null,14,21,27,34,40,47,53,60],'','Chaque élimination te fait courir plus vite un moment.','Une nouvelle élimination relance le temps.',null],
+ ['far','Tir lointain',2,[null,30,43,55,68,80,93,106,118],'+','Plus de dégâts aux ennemis éloignés de toi.','Compte à partir de 50 studs. Marche aussi sur les boss.','far'],
+ ['luck','Chance',2,[null,5,10,15,21,26,31,36,41],'+','Ajoute à ta chance.','Marche partout tant que l\'arme est équipée, même au lobby. Pas à la station d\'accessoires.',null],
+ ['frost','Givre',3,[null,null,10,18,25,33,40,48,55],'','Tes tirs ralentissent les ennemis et les gèlent un moment.','Un ennemi peut geler au plus toutes les 3 secondes. Très bien contre les ennemis rapides.',null],
+ ['leech','Vol de vie lors de l\'élimination',3,[null,null,5,8,10,13,15,18,20],'','Chaque élimination te soigne un peu.','Soigne une part de ta vie maximum.',null],
+ ['ammo','Économiseur de munitions',3,[null,null,21,27,34,40,47,53,60],'','Certains de tes tirs n\'utilisent pas de balle.','Moins de rechargements dans les longs combats.','ammo'],
+ ['close','Combat rapproché',3,[null,null,48,62,77,91,105,119,134],'+','Plus de dégâts aux ennemis proches de toi.','Compte jusqu\'à 20 studs. Ne marche pas sur les boss volants.','close'],
+ ['boom','Explosion à la mort',4,[null,null,null,8,14,19,25,31,36],'','Les ennemis que tu tues explosent et blessent ceux autour.','L\'explosion utilise la vie maximum de l\'ennemi mort. Fort contre les grosses vagues.',null],
+ ['exec','Exécuter',4,[null,null,null,5,8,12,15,18,22],'','Les ennemis avec très peu de vie meurent d\'un coup quand tu les touches.','Ne marche pas sur les boss.',null],
+ ['roll','Meilleur lancer',4,[null,null,null,-36,-45,-53,-62,-71,-79],'','Ta roulade revient plus vite et va plus vite et plus loin.','Aide à sortir des attaques.',null],
+ ['combo','Combo',4,[null,null,null,20,33,47,60,73,87],'+','Continue de toucher le même ennemi et tes dégâts augmentent.','Bonus complet après 5 secondes. Une courte pause ou une nouvelle cible le remet à zéro.','combo'],
+ ['dodge','Esquive',4,[null,null,null,18,22,27,31,35,40],'','Une chance qu\'un coup ne te fasse aucun dégât.','Fort contre les boss qui frappent fort.',null]];
+const coreOf=n=>CORES.find(c=>c[0]===n||c[1].toLowerCase()===String(n||'').toLowerCase().trim());
+const coreVal=(c,t)=>{const v=c?.[3]?.[(+t||0)-1];return v==null?null:v};
+const coreTxt=(c,t)=>{const v=coreVal(c,t);return v==null?'':(c[4]==='+'&&v>0?'+':'')+v+' %'};
+const DIST=[['near','Près du boss (20 studs ou moins)'],['mid','Distance moyenne'],['far','Loin du boss (50 studs ou plus)']];
+function coreFx(b){const fx={burn:0,combo:0,far:0,close:0,ammo:0};if(!b?.acs)return fx;
+ ACC.forEach(([k])=>{const a=b.acs[k];const c=coreOf(a?.stat);if(!c||!c[7])return;const v=coreVal(c,a.tier);if(v!=null)fx[c[7]]+=v/100});return fx}
 function dps(b,ov={}){const g=k=>{const v=k in ov?ov[k]:b[k];return +v||0};
- const shots=g('rate')/60,proj=shots*(1+g('dbl')/100),magT=shots?g('mag')/shots:0,rel=g('rel'),up=magT+rel>0?magT/(magT+rel):(magT?1:0);
- const cd=g('cd')||1,cavg=1+Math.min(100,g('cc'))/100*(cd-1),raw=proj*g('dmg')*cavg,normal=raw*(g('mag')?up:1);
- return{shots,proj,magT,up,cavg,crit:g('dmg')*cd,raw,normal,boss:normal*(1+g('gs')/100)}}
+ const fx=ov.fx||coreFx(b),dist=b.dist||'mid',ammo=Math.min(.95,fx.ammo);
+ const M=(1+fx.combo)*(1+(dist==='far'?fx.far:0)+(dist==='near'?fx.close:0));
+ const shots=g('rate')/60,proj=shots*(1+g('dbl')/100),magEff=g('mag')/(1-ammo),magT=shots?magEff/shots:0,rel=g('rel'),up=magT+rel>0?magT/(magT+rel):(magT?1:0);
+ const cd=g('cd')||1,cavg=1+Math.min(100,g('cc'))/100*(cd-1),hit=g('dmg')*cavg*M,raw=proj*hit,normal=raw*(g('mag')?up:1),gsm=1+g('gs')/100;
+ const burn=fx.burn*hit*gsm;
+ return{shots,proj,magT,up,cavg,crit:g('dmg')*cd*M,raw,normal,burn,mult:M,boss:normal*gsm+burn}}
+function bestCores(b,tier){const base=dps(b).boss;if(!base)return [];const fx0=coreFx(b);
+ return CORES.filter(c=>c[7]&&coreVal(c,tier)!=null&&!(c[7]==='far'&&(b.dist||'mid')!=='far')&&!(c[7]==='close'&&(b.dist||'mid')!=='near')).map(c=>{const fx={...fx0};fx[c[7]]+=coreVal(c,tier)/100;return[c[1]+' '+coreTxt(c,tier),dps(b,{fx}).boss/base-1]}).sort((x,y)=>y[1]-x[1])}
 function gains(b){const base=dps(b).boss;if(!base)return [];
  return KEYSTAT.map(([k,l])=>{const v=+b[k]||0,nv=k==='rel'?v/1.1:v*1.1;return[l,dps(b,{[k]:nv}).boss/base-1]}).sort((a,b)=>b[1]-a[1])}
 function solve(b,k,target){const f=x=>dps(b,{[k]:x}).boss;const cur=+b[k]||0;
@@ -616,6 +712,8 @@ function edHTML(p,pub){return `<div class="edw"><div class="edf">
  <div class="card blk"><div class="bh"><h3>Stats de l'arme</h3><span class="live">DPS boss <b id="${p}-boss2">0</b></span></div>
   <p class="note" style="margin:-4px 0 12px">Ces 8 stats servent au calcul du DPS. Recopie-les depuis ta carte d'arme.</p>
   <div class="sg">${MAIN.map(k=>statIn(p,k)).join('')}</div>
+  <div class="fi" style="margin-top:12px"><label for="${p}-dist">Distance au boss <small>pour Tir lointain et Combat rapproché</small></label><select id="${p}-dist">${DIST.map(d=>`<option value="${d[0]}">${d[1]}</option>`).join('')}</select></div>
+  <p class="note" id="${p}-corenote" style="margin:10px 0 0"></p>
   <details class="more"><summary>Autres stats <small>n'entrent pas dans le DPS</small></summary><div class="sg">${OTHER.map(k=>statIn(p,k)).join('')}</div></details>
  </div>
  <div class="card blk"><div class="bh"><h3>Accessoires</h3><span class="note" id="${p}-acount"></span></div>
@@ -632,7 +730,9 @@ function edHTML(p,pub){return `<div class="edw"><div class="edf">
   <button class="btn gold" id="${p}-go" style="width:100%;margin-top:14px">${pub?'Publier ce build':'Enregistrer mon build'}</button>
   <p class="note" id="${p}-msg" style="margin:8px 0 0;min-height:1.2em" aria-live="polite"></p>
   <div class="seg tabs" role="tablist">${[['g','Priorités'],['o','Objectif'],['c','Comparer']].map((t,i)=>`<button role="tab" data-pt="${t[0]}" class="${i?'':'on'}">${t[1]}</button>`).join('')}</div>
-  <div class="tp" data-pp="g"><p class="note" style="margin:0 0 6px">Ce que rapporte +10 % sur chaque stat :</p><div id="${p}-gains"></div></div>
+  <div class="tp" data-pp="g"><p class="note" style="margin:0 0 6px">Ce que rapporte +10 % sur chaque stat :</p><div id="${p}-gains"></div>
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:16px 0 6px"><b style="font-size:15px">Meilleur core à ajouter</b><select id="${p}-ct" aria-label="Tier du core" style="width:auto;min-height:36px;padding:4px 8px">${[4,5,6,7,8,9].map(t=>`<option value="${t}"${t===8?' selected':''}>T${t}</option>`).join('')}</select></div>
+   <div id="${p}-bc"></div><p class="note" style="margin:6px 0 0">Seuls les cores qui changent le DPS contre un boss sont listés.</p></div>
   <div class="tp" data-pp="o" hidden><p class="note" style="margin:0 0 8px">Quel DPS boss vises-tu ? Écris par ex. 5 B ou 1,2 T.</p>
    <div class="goalrow"><input id="${p}-gt" type="text" placeholder="DPS visé" aria-label="DPS boss visé"><select id="${p}-gk" aria-label="Stat à monter">${KEYSTAT.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('')}</select></div>
    <p id="${p}-gr" style="margin:10px 0 0"></p></div>
@@ -645,18 +745,20 @@ function edHTML(p,pub){return `<div class="edw"><div class="edf">
 const accSum=a=>{const n=a.lines.filter(x=>x.k).length,parts=[];if(a.rar)parts.push(a.rar);if(n)parts.push(n+' stat'+(n>1?'s':''));if(a.stat)parts.push('core '+a.stat+(a.tier?' T'+a.tier:''));return parts.join(' · ')||'Vide'};
 function editor(p,key,pub){
  const root=$('ed-'+p);root.innerHTML=edHTML(p,pub);const B=()=>S[key];
- const fill=()=>{const b=B();['weapon','skin','rarity',...STATS.map(s=>s[0]),...(pub?['pseudo','usage','note']:[])].forEach(k=>{const e=$(p+'-'+k);if(e)e.value=b[k]??''});drawCores();accCount();calcE()};
+ const fill=()=>{const b=B();if(!b.dist)b.dist='mid';['weapon','skin','rarity','dist',...STATS.map(s=>s[0]),...(pub?['pseudo','usage','note']:[])].forEach(k=>{const e=$(p+'-'+k);if(e)e.value=b[k]??''});drawCores();accCount();calcE()};
  const drawCores=()=>{const A=B().acs;$(p+'-accs').innerHTML=ACC.map(([k,l,ic])=>{const a=A[k],r=a.rar?RAR[rIdx(a.rar)][1]:'',on=a.rar||a.stat||a.lines.some(x=>x.k);return `<details class="acc${on?' on':''}" style="${r?'--rc:'+r:''}"><summary class="ah"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><b>${l}</b><span class="as">${esc(accSum(a))}</span></summary><div class="ab">
   <label class="sl">Rareté</label><select data-ak="${k}" data-af="rar" aria-label="Rareté ${l}"><option value="">Aucun</option>${RAR.map(x=>`<option${a.rar===x[0]?' selected':''}>${x[0]}</option>`).join('')}</select>
   <label class="sl">Stats <small>stat · valeur · rank</small></label><div class="al">${a.lines.map((ln,i)=>{const rc=ln.r?RANKS.find(x=>x[0]===ln.r)?.[1]:'';return `<div class="ln"><select data-ak="${k}" data-li="${i}" data-af="k" aria-label="Stat ${i+1} ${l}"><option value="">Stat ${i+1}</option>${STATS.map(([sk,sl])=>`<option value="${sk}"${ln.k===sk?' selected':''}>${sl}</option>`).join('')}</select><div class="u"><input type="number" step="any" inputmode="decimal" data-ak="${k}" data-li="${i}" data-af="v" value="${esc(ln.v)}" placeholder="–" aria-label="Valeur en % stat ${i+1} ${l}" style="padding-right:26px"><i style="right:8px">%</i></div><select class="rk" style="${rc?'color:'+rc+';border-color:'+rc:''}" data-ak="${k}" data-li="${i}" data-af="r" aria-label="Rank stat ${i+1} ${l}"><option value="">–</option>${RANKS.map(x=>`<option${ln.r===x[0]?' selected':''}>${x[0]}</option>`).join('')}</select></div>`}).join('')}</div>
-  <label class="sl">Core <small>stat · tier · valeur</small></label><div class="ac"><input type="text" data-ak="${k}" data-af="stat" value="${esc(a.stat)}" placeholder="Core (ex. Combo)" aria-label="Core ${l}"><select data-ak="${k}" data-af="tier" aria-label="Tier ${l}"><option value="">T–</option>${[1,2,3,4,5,6,7,8,9,10].map(t=>`<option value="${t}"${+a.tier===t?' selected':''}>T${t}</option>`).join('')}</select><input type="text" data-ak="${k}" data-af="val" value="${esc(a.val)}" placeholder="+73 %" aria-label="Valeur ${l}"></div></div></details>`}).join('')};
+  <label class="sl">Core <small>choisis le core et son tier</small></label><div class="ac"><select data-ak="${k}" data-af="stat" aria-label="Core ${l}"><option value="">Aucun core</option>${CORES.map(c=>`<option value="${esc(c[1])}"${coreOf(a.stat)===c?' selected':''}>${esc(c[1])}</option>`).join('')}${a.stat&&!coreOf(a.stat)?`<option selected value="${esc(a.stat)}">${esc(a.stat)}</option>`:''}</select><select data-ak="${k}" data-af="tier" aria-label="Tier ${l}"><option value="">T–</option>${[1,2,3,4,5,6,7,8,9].map(t=>{const c=coreOf(a.stat),dis=c&&coreVal(c,t)==null;return `<option value="${t}"${+a.tier===t?' selected':''}${dis?' disabled':''}>T${t}</option>`}).join('')}</select><output class="cv" data-cv="${k}">${esc(coreTxt(coreOf(a.stat),a.tier)||a.val||'')}</output></div>
+  <p class="note cdesc" data-cd="${k}" style="margin:0">${coreOf(a.stat)?esc(coreOf(a.stat)[5])+' <span style="opacity:.8">'+esc(coreOf(a.stat)[6])+'</span>'+(coreOf(a.stat)[7]?'':' <i>(ne change pas le DPS)</i>'):''}</p></div></div></details>`}).join('')};
  const calcE=()=>{const b=B(),d=dps(b);
   $(p+'-rdot').style.background=RAR[rIdx(b.rarity)][1];
-  $(p+'-boss').textContent=big(d.boss);$(p+'-boss2').textContent=big(d.boss);$(p+'-up').textContent=d.magT?fmt(d.up*100,1)+' %':'–';$(p+'-normal').textContent=big(d.normal);$(p+'-crit').textContent=big(d.crit);
+  $(p+'-boss').textContent=big(d.boss);{const fx=coreFx(b),base=dps(b,{fx:{burn:0,combo:0,far:0,close:0,ammo:0}}).boss,gain=base?d.boss/base-1:0;$(p+'-corenote').innerHTML=gain>0.0005?`Avec tes cores : <b class="up">+${fmt(gain*100,1)} %</b> de DPS boss (sans cores : ${big(base)}).`:'';}$(p+'-boss2').textContent=big(d.boss);$(p+'-up').textContent=d.magT?fmt(d.up*100,1)+' %':'–';$(p+'-normal').textContent=big(d.normal);$(p+'-crit').textContent=big(d.crit);
   $(p+'-proj').textContent=fmt(d.proj,0);$(p+'-magT').textContent=d.magT?fmt(d.magT,2)+' s':'—';
   $(p+'-relp').textContent=fmt((1-d.up)*100,1)+' %';$(p+'-cavg').textContent='×'+fmt(d.cavg,2);
   const gs=gains(b),mx=Math.max(...gs.map(x=>x[1]),1e-9);
   $(p+'-gains').innerHTML=gs.length?gs.map(([l,v])=>`<div class="gain"><span>${l}</span><div class="bb"><i style="width:${Math.max(0,v/mx*100)}%"></i></div><em>+${fmt(v*100,1)} %</em></div>`).join(''):'<p class="note" style="margin:0">Remplis les stats pour voir quoi améliorer en priorité.</p>';
+  {const bc=bestCores(b,+$(p+'-ct').value||8),m2=Math.max(...bc.map(x=>x[1]),1e-9);$(p+'-bc').innerHTML=bc.length?bc.map(([l,v])=>`<div class="gain"><span>${esc(l)}</span><div class="bb"><i style="width:${Math.max(0,v/m2*100)}%"></i></div><em>+${fmt(v*100,1)} %</em></div>`).join(''):'<p class="note" style="margin:0">Remplis les stats d\'abord.</p>'}
   goalE();cmpE();if(key==='mine')renderHomeBuild()};
  const goalE=()=>{const b=B(),k=$(p+'-gk').value,t=parseBig($(p+'-gt').value),cur=dps(b).boss,out=$(p+'-gr');
   if(!$(p+'-gt').value.trim()){out.textContent='';return}
@@ -676,9 +778,9 @@ function editor(p,key,pub){
  root.addEventListener('input',e=>{const t=e.target,b=B();
   if(t.dataset.ak){setAcc(t);return}
   const k=t.id.slice(p.length+1);
-  if(k==='gt'||k==='gk'){goalE();return}if(k==='cmp'){cmpPick[p]=t.value;cmpE();return}if(k==='file')return;
+  if(k==='gt'||k==='gk'){goalE();return}if(k==='ct'){calcE();return}if(k==='cmp'){cmpPick[p]=t.value;cmpE();return}if(k==='file')return;
   if(k in b){b[k]=t.value;save();calcE()}});
- const setAcc=t=>{const a=B().acs[t.dataset.ak];if(t.dataset.li!=null){a.lines[+t.dataset.li][t.dataset.af]=t.value;if(t.dataset.af==='r'){const c=RANKS.find(x=>x[0]===t.value)?.[1]||'';t.style.color=c;t.style.borderColor=c}}else a[t.dataset.af]=t.value;save();const box=t.closest('.acc');box.classList.toggle('on',!!(a.rar||a.stat||a.lines.some(x=>x.k)));box.style.setProperty('--rc',a.rar?RAR[rIdx(a.rar)][1]:'');box.querySelector('.as').textContent=accSum(a);accCount()};
+ const setAcc=t=>{const a=B().acs[t.dataset.ak];if(t.dataset.li!=null){a.lines[+t.dataset.li][t.dataset.af]=t.value;if(t.dataset.af==='r'){const c=RANKS.find(x=>x[0]===t.value)?.[1]||'';t.style.color=c;t.style.borderColor=c}}else{a[t.dataset.af]=t.value;if(t.dataset.af==='stat'||t.dataset.af==='tier'){const c=coreOf(a.stat);if(t.dataset.af==='stat'&&c&&(!a.tier||coreVal(c,a.tier)==null))a.tier=String(c[3].findIndex(v=>v!=null)+1);a.val=coreTxt(c,a.tier);const box0=t.closest('.acc'),tsel=box0.querySelector('[data-af="tier"]');tsel.querySelectorAll('option[value]').forEach(o=>{if(o.value)o.disabled=!!c&&coreVal(c,o.value)==null});tsel.value=a.tier||'';box0.querySelector('[data-cv]').textContent=a.val;box0.querySelector('[data-cd]').innerHTML=c?esc(c[5])+' <span style="opacity:.8">'+esc(c[6])+'</span>'+(c[7]?'':' <i>(ne change pas le DPS)</i>'):'';calcE()}}save();const box=t.closest('.acc');box.classList.toggle('on',!!(a.rar||a.stat||a.lines.some(x=>x.k)));box.style.setProperty('--rc',a.rar?RAR[rIdx(a.rar)][1]:'');box.querySelector('.as').textContent=accSum(a);accCount()};
  const accCount=()=>{const A=B().acs,n=ACC.filter(([k])=>{const a=A[k];return a.rar||a.stat||a.lines.some(x=>x.k)}).length;$(p+'-acount').textContent=n+' / 7 remplis'};
  root.addEventListener('change',e=>{if(e.target.dataset.ak)setAcc(e.target)});
  $(p+'-go').onclick=()=>pub?publish():saveMine();
@@ -745,21 +847,21 @@ function cleanPub(d){const b=newBuild();if(!d||typeof d!=='object')return b;
  b.skin=String(d.skin??'').slice(0,40);b.pseudo=String(d.pseudo??'').slice(0,30);b.note=String(d.note??'').slice(0,120);
  b.usage=USAGE.some(u=>u[0]===d.usage)?d.usage:'boss';STATS.forEach(([k])=>{const v=Number(d[k]);b[k]=isFinite(v)?v:''});
  b.acs=cleanAcs(d.acs,d.cores);b.cores=[];
- b.t=Number(d.t)||0;b.reports=Number(d.reports)||0;return b}
+ b.dist=['near','mid','far'].includes(d.dist)?d.dist:'mid';b.t=Number(d.t)||0;b.reports=Number(d.reports)||0;b.by=typeof d.by==='string'?d.by:'';return b}
 function renderPlayers(){const f=S.pf;
  $('fW').innerHTML='<option value="">Toutes les armes</option>'+WEAP.map(w=>`<option ${f.w===w?'selected':''}>${w}</option>`).join('');
  $('fR').innerHTML='<option value="">toutes</option>'+RAR.map(r=>`<option ${f.r===r[0]?'selected':''}>${r[0]}</option>`).join('');
  $('fU').innerHTML=[['','toutes'],...USAGE].map(u=>`<button data-fu="${u[0]}" class="${f.u===u[0]?'on':''}">${u[1]}</button>`).join('');
- $('fS').innerHTML=[['fort','Plus fort'],['recent','Plus récents']].map(s=>`<button data-fs="${s[0]}" class="${f.s===s[0]?'on':''}">${s[1]}</button>`).join('');
+ $('fS').innerHTML=[['fort','Plus fort'],['aime','Plus aimés'],['recent','Plus récents']].map(s=>`<button data-fs="${s[0]}" class="${f.s===s[0]?'on':''}">${s[1]}</button>`).join('');
  const mine=dps(S.mine).boss;
  let l=pubs.filter(x=>(!f.w||x.b.weapon===f.w)&&(!f.r||rIdx(x.b.rarity)<=rIdx(f.r))&&(!f.u||x.b.usage===f.u));
- l.sort((a,b)=>f.s==='recent'?b.b.t-a.b.t:dps(b.b).boss-dps(a.b).boss);
+ l.sort((a,b)=>f.s==='recent'?b.b.t-a.b.t:f.s==='aime'?(VOTES.counts[b.id]||0)-(VOTES.counts[a.id]||0)||dps(b.b).boss-dps(a.b).boss:dps(b.b).boss-dps(a.b).boss);needNames(pubs.map(x=>x.b.by));
  $('pCount').textContent=pubState==='ok'?`${pubs.length} build${pubs.length>1?'s':''} publié${pubs.length>1?'s':''}`:'';
  $('pList').innerHTML=pubState==='load'?'<p class="note">Chargement des builds…</p>':pubState==='off'?'<p class="note">Impossible de charger les builds. Vérifie ta connexion.</p>':!l.length?`<p class="note">${pubs.length?'Aucun build ne correspond à ces filtres.':'Aucun build publié pour l\'instant. Sois le premier, depuis l\'onglet Publier.'}</p>`:
-  l.map(x=>{const b=x.b,d=dps(b).boss,r=RAR[rIdx(b.rarity)];return `<div class="pl" data-open-b="${esc(x.id)}" tabindex="0" role="button" aria-label="Voir le détail de ${esc(bName(b))}" style="border-left-color:${r[1]}"><div><h4>${esc(bName(b))} <small><span class="dot" style="background:${r[1]};width:9px;height:9px"></span>${esc(b.rarity)}</small></h4><div class="meta">${esc([b.pseudo||'anonyme',b.t?new Date(b.t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):'',USAGE.find(u=>u[0]===b.usage)[1]].filter(Boolean).join(', '))}</div></div>
+  l.map(x=>{const b=x.b,d=dps(b).boss,r=RAR[rIdx(b.rarity)];return `<div class="pl" data-open-b="${esc(x.id)}" tabindex="0" role="button" aria-label="Voir le détail de ${esc(bName(b))}" style="border-left-color:${r[1]}"><div><h4>${esc(bName(b))} <small><span class="dot" style="background:${r[1]};width:9px;height:9px"></span>${esc(b.rarity)}</small></h4><div class="meta">${authorChip(b)}${esc([b.pseudo&&b.pseudo!==NAMES[b.by]?.name?b.pseudo:'',b.t?new Date(b.t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):'',USAGE.find(u=>u[0]===b.usage)[1]].filter(Boolean).join(', '))}</div></div>
    <div class="v"><b>${big(d)}</b>${mine?`<span class="${d>=mine?'up':'down'}">×${fmt(d/mine,2)}</span>`:''}</div>
-   <div class="acts"><button class="lnk" data-cmp="${esc(x.id)}">Comparer</button><button class="lnk m" data-rep="${esc(x.id)}">${x.rep?'Signalé':'Signaler'}</button></div>
-   ${b.note?`<div class="nt">${esc(b.note)}</div>`:''}</div>`}).join('')}
+   <div class="acts">${voteBtn(x.id)}<button class="lnk" data-cmp="${esc(x.id)}">Comparer</button><button class="lnk m" data-rep="${esc(x.id)}">${x.rep?'Signalé':'Signaler'}</button></div>
+   ${b.note?`<div class="nt">${esc(b.note)}</div>`:''}</div>`}).join('');renderRank()}
 document.addEventListener('click',async e=>{const t=e.target;
  if(t.dataset.fu!=null){S.pf.u=t.dataset.fu;renderPlayers();save()}
  if(t.dataset.fs){S.pf.s=t.dataset.fs;renderPlayers();save()}
@@ -770,7 +872,7 @@ document.addEventListener('click',async e=>{const t=e.target;
 $('fW').onchange=e=>{S.pf.w=e.target.value;renderPlayers();save()};$('fR').onchange=e=>{S.pf.r=e.target.value;renderPlayers();save()};
 function openDetail(id){const x=pubs.find(p=>p.id===id);if(!x)return;const b=x.b,d=dps(b),r=RAR[rIdx(b.rarity)],mine=dps(S.mine).boss;
  const used=ACC.filter(([k])=>{const a=b.acs[k];return a.rar||a.stat||a.lines.some(l=>l.k)});
- $('detBox').innerHTML=`<div class="dhd"><h2 id="dT">${esc(bName(b))}</h2><div class="meta"><span class="dot" style="background:${r[1]}"></span>${esc(b.rarity)} · ${esc(b.pseudo||'anonyme')}${b.t?' · '+esc(new Date(b.t).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})):''} · ${USAGE.find(u=>u[0]===b.usage)[1]}</div>
+ $('detBox').innerHTML=`<div class="dhd"><h2 id="dT">${esc(bName(b))}</h2><div class="meta"><span class="dot" style="background:${r[1]}"></span>${esc(b.rarity)} · ${b.by?authorChip(b):esc(b.pseudo||'anonyme')}${b.t?' · '+esc(new Date(b.t).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})):''} · ${USAGE.find(u=>u[0]===b.usage)[1]}</div>
   <button class="dcl" id="dClose" aria-label="Fermer">×</button>
   <div class="dps" style="margin:16px 0 0"><b>${big(d.boss)}</b><span class="note">DPS boss${mine?` · <span class="${d.boss>=mine?'up':'down'}">×${fmt(d.boss/mine,2)} par rapport à ton build</span>`:''}</span></div></div>
  <div class="dbd">
@@ -782,7 +884,7 @@ function openDetail(id){const x=pubs.find(p=>p.id===id);if(!x)return;const b=x.b
   ${used.length?`<div class="dac">${used.map(([k,l,ic])=>{const a=b.acs[k],rc=a.rar?RAR[rIdx(a.rar)][1]:'';return `<div class="acc on" style="${rc?'--rc:'+rc:''}"><div class="ah"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><b>${l}</b>${a.rar?`<span class="note" style="margin-left:auto">${esc(a.rar)}</span>`:''}</div>
    ${a.lines.filter(x=>x.k).map(x=>{const rk=RANKS.find(y=>y[0]===x.r);return `<div class="ln2"><span>${STATS.find(t=>t[0]===x.k)[1]}</span><span>${x.v!==''?'+'+esc(fmt(+x.v,2))+' %':''} ${rk?`<span class="rkb" style="color:${rk[1]};border-color:${rk[1]}">${rk[0]}</span>`:''}</span></div>`}).join('')}
    ${a.stat?`<div class="ln2" style="color:var(--gold2)"><span>Core : ${esc(a.stat)}${a.tier?' T'+esc(a.tier):''}</span><span>${esc(a.val)}</span></div>`:''}</div>`}).join('')}</div>`:'<p class="note" style="margin:0">Aucun accessoire renseigné.</p>'}
-  <div class="dft"><button class="btn gold" data-cmp="${esc(x.id)}">Comparer avec mon build</button>${ADMIN?`<button class="btn" data-adel="${esc(x.id)}" style="color:var(--mark)">Supprimer (admin)</button>`:''}<button class="btn" id="dClose2">Fermer</button></div>
+  <div class="dft">${voteBtn(x.id)}<button class="btn gold" data-cmp="${esc(x.id)}">Comparer avec mon build</button>${ADMIN?`<button class="btn" data-adel="${esc(x.id)}" style="color:var(--mark)">Supprimer (admin)</button>`:''}<button class="btn" id="dClose2">Fermer</button></div>
  </div>`;
  $('detail').classList.add('on');$('dClose').focus();lastOpen=id}
 let lastOpen=null;const closeDetail=()=>{$('detail').classList.remove('on');const r=lastOpen&&document.querySelector(`[data-open-b="${CSS.escape(lastOpen)}"]`);r?.focus?.()};
@@ -803,8 +905,119 @@ async function initDB(){const db=await window.claude?.use?.('db').catch(()=>null
  try{db.doc('site/announce').onSnapshot(sn=>{if(sn.exists){ANN=cleanAnn(sn.data());renderAnn();if(ADMIN&&!$('anTitle').matches(':focus')&&!$('anItems').matches(':focus'))fillAnnForm()}},()=>{})}catch(e){}
  initAdmin(db);
  const timer=setTimeout(()=>{if(pubState==='load'){pubState='off';renderPlayers()}},10000);
- try{db.collection('builds').onSnapshot(snap=>{clearTimeout(timer);pubs.length=0;snap.docs.forEach(d=>pubs.push({id:d.id,b:cleanPub(d.data()),rep:0}));pubState='ok';renderPlayers();renderAdmin();EDS.mine?.cmp();EDS.pub?.cmp()},()=>{clearTimeout(timer);pubState='off';renderPlayers()})}
+ try{db.collection('builds').onSnapshot(snap=>{clearTimeout(timer);pubs.length=0;snap.docs.forEach(d=>pubs.push({id:d.id,b:cleanPub(d.data()),rep:0}));pubState='ok';renderPlayers();renderAdmin();renderAdmin2();EDS.mine?.cmp();EDS.pub?.cmp()},()=>{clearTimeout(timer);pubState='off';renderPlayers()})}
  catch(e){clearTimeout(timer);pubState='off';renderPlayers()}}
+
+/* ---------- Communauté : votes, profils, classement, codes, avis ---------- */
+const API=()=>window.EVR_API;
+let VOTES={counts:{},mine:new Set()};const NAMES={};let namesBusy=false;
+const toast=m=>{let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.append(t)}t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,3500)};
+async function needNames(ids){const miss=[...new Set(ids.filter(i=>i&&!(i in NAMES)))];if(!miss.length||namesBusy||!API())return;namesBusy=true;
+ try{const r=await API().names(miss);miss.forEach(i=>NAMES[i]=r[i]||{name:'',avatar:''})}catch(e){miss.forEach(i=>NAMES[i]={name:'',avatar:''})}namesBusy=false;renderPlayers();renderAdmin2()}
+const avImg=(n,c='')=>n?.avatar?`<img src="${esc(n.avatar)}" alt="" class="${c}">`:`<span class="av ${c}"></span>`;
+const authorChip=b=>{if(!b.by)return '';const n=NAMES[b.by];return `<button class="au" data-prof="${esc(b.by)}" title="Voir son profil">${avImg(n)}<b>${esc(n?.name||'Joueur')}</b></button> · `};
+const THUMB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2.3l-1.4 6A2 2 0 0 1 17.6 20H7"/></svg>';
+const voteBtn=id=>API()?`<button class="vote${VOTES.mine.has(id)?' on':''}" data-vote="${esc(id)}" aria-pressed="${VOTES.mine.has(id)}" aria-label="J'aime ce build">${THUMB}<span>${VOTES.counts[id]||0}</span></button>`:'';
+async function loadVotes(){if(!API())return;try{VOTES=await API().votes()}catch(e){}renderPlayers();if($('detail').classList.contains('on')&&lastOpen)openDetail(lastOpen);if($('prof').classList.contains('on')&&profOpen)openProfile(profOpen)}
+async function doVote(id,btn){const a=API();if(!a)return;await a.ready;if(!a.me){toast('Connecte-toi avec Discord pour voter.');a.login();return}if(a.banned){toast('Ton compte est banni : tu ne peux pas voter.');return}
+ const on=!VOTES.mine.has(id);on?VOTES.mine.add(id):VOTES.mine.delete(id);VOTES.counts[id]=Math.max(0,(VOTES.counts[id]||0)+(on?1:-1));
+ document.querySelectorAll(`[data-vote="${CSS.escape(id)}"]`).forEach(b=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=VOTES.counts[id]});
+ try{await a.vote(id,on)}catch(e){toast('Vote impossible, réessaie.');loadVotes()}}
+
+function renderRank(){const box=$('jRank');if(!box||box.hidden)return;
+ if(!pubs.length){box.innerHTML='<div class="card"><p class="note" style="margin:0">Le classement apparaîtra quand des builds seront publiés.</p></div>';return}
+ const B=x=>dps(x.b).boss,row=(x,i,val)=>`<div class="rrow" data-open-b="${esc(x.id)}" tabindex="0" role="button"><span class="n">${i+1}</span><div><b>${esc(bName(x.b))}</b><div class="meta">${x.b.by?esc(NAMES[x.b.by]?.name||x.b.pseudo||'Joueur'):esc(x.b.pseudo||'anonyme')} · ${esc(x.b.rarity)}</div></div><div class="v">${val}</div></div>`;
+ const weap=WEAP.map(w=>{const l=pubs.filter(x=>x.b.weapon===w).sort((a,b)=>B(b)-B(a));return[w,l[0],l.length]}).filter(x=>x[1]);
+ const week=pubs.filter(x=>x.b.t>Date.now()-7*864e5).sort((a,b)=>B(b)-B(a)).slice(0,10);
+ const liked=pubs.filter(x=>VOTES.counts[x.id]).sort((a,b)=>(VOTES.counts[b.id]||0)-(VOTES.counts[a.id]||0)).slice(0,10);
+ box.innerHTML=`<div class="rk3">
+  <div class="card"><h3>Meilleur DPS par arme</h3><table class="wtab"><thead><tr><th>Arme</th><th>Build</th><th>Joueur</th><th>DPS boss</th></tr></thead><tbody>${weap.map(([w,x,n])=>`<tr data-open-b="${esc(x.id)}" tabindex="0"><td><b>${esc(w)}</b> <span class="note">(${n})</span></td><td>${esc(bName(x.b))}</td><td>${x.b.by?esc(NAMES[x.b.by]?.name||x.b.pseudo||'Joueur'):esc(x.b.pseudo||'anonyme')}</td><td><b>${big(B(x))}</b></td></tr>`).join('')}</tbody></table></div>
+  <div class="card"><h3>Top de la semaine</h3>${week.length?week.map((x,i)=>row(x,i,`<b>${big(B(x))}</b>`)).join(''):'<p class="note" style="margin:0">Aucun build publié ces 7 derniers jours.</p>'}</div>
+  <div class="card"><h3>Les plus aimés</h3>${liked.length?liked.map((x,i)=>row(x,i,`<b class="up">${VOTES.counts[x.id]} ${THUMB.replace('<svg','<svg width="14" height="14" style="vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:2"')}</b>`)).join(''):'<p class="note" style="margin:0">Aucun vote pour l\'instant. Clique sur le pouce d\'un build pour voter.</p>'}</div>
+ </div>`}
+
+let profOpen=null;
+async function openProfile(uid){profOpen=uid;await needNames([uid]);const n=NAMES[uid]||{},a=API(),mine=a?.me?.id===uid;
+ const l=pubs.filter(x=>x.b.by===uid).sort((x,y)=>dps(y.b).boss-dps(x.b).boss),best=l[0]?dps(l[0].b).boss:0,likes=l.reduce((t,x)=>t+(VOTES.counts[x.id]||0),0);
+ $('profBox').innerHTML=`<div class="dhd"><div class="ph">${avImg(n)}<div><h2 id="pfT">${esc(n.name||'Joueur')}</h2><div class="meta">${mine?'C\'est ton profil':'Joueur Discord'}</div></div></div><button class="dcl" id="pfClose" aria-label="Fermer">×</button></div>
+ <div class="dbd"><div class="res" style="margin:0 0 6px"><div class="stat"><b>${l.length}</b><span>Builds publiés</span></div><div class="stat c"><b>${big(best)}</b><span>Meilleur DPS boss</span></div><div class="stat m"><b>${likes}</b><span>J'aime reçus</span></div></div>
+  <h3>Ses builds</h3>${l.length?l.map(x=>`<div class="arow"><div style="cursor:pointer" data-open-b="${esc(x.id)}" tabindex="0" role="button"><b>${esc(bName(x.b))}</b> <span class="note">${esc(x.b.rarity)}</span><div class="meta">${big(dps(x.b).boss)} · ${VOTES.counts[x.id]||0} j'aime${x.b.t?' · '+esc(new Date(x.b.t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})):''}</div></div>
+   <div class="acts">${mine?`<button class="lnk d" data-mydel="${esc(x.id)}">Supprimer</button>`:''}</div></div>`).join(''):'<p class="note" style="margin:0">Aucun build publié.</p>'}
+  ${mine?'<div class="dft"><button class="btn" id="pfOut">Se déconnecter</button></div>':''}</div>`;
+ $('prof').classList.add('on');$('pfClose').focus()}
+const closeProf=()=>{$('prof').classList.remove('on');profOpen=null};
+window.EVR_openProfile=uid=>openProfile(uid);
+$('prof').addEventListener('click',async e=>{const t=e.target;if(t.id==='prof'||t.id==='pfClose')closeProf();
+ if(t.id==='pfOut'){t.disabled=true;await window.EVR_logout?.()}
+ if(t.dataset.openB)closeProf();
+ if(t.dataset.mydel){const id=t.dataset.mydel;twoStep(t,async()=>{t.disabled=true;try{await API().deleteMyBuild(id);toast('Build supprimé.');setTimeout(()=>profOpen&&openProfile(profOpen),400)}catch(err){t.textContent='Échec';t.disabled=false}})}});
+
+/* codes */
+let CODES=[];
+async function loadCodes(){const a=API();if(!a){$('codeList').innerHTML='<p class="note">Les codes ne sont pas disponibles.</p>';return}try{CODES=await a.codes()}catch(e){CODES=null}renderCodes()}
+function renderCodes(){const a=API(),can=!!a?.perm?.('codes');$('codeAdd').hidden=!can;
+ if(CODES==null){$('codeList').innerHTML='<p class="note">Impossible de charger les codes.</p>';return}
+ $('codeList').innerHTML=CODES.length?CODES.map(c=>`<div class="card cd${c.expired?' exp':''}"><div class="cc">${esc(c.code)}</div>${c.reward?`<div class="rw">${esc(c.reward)}</div>`:''}
+  <div class="cb">${c.expired?'<span class="badge">Expiré</span>':`<button class="btn gold" data-copy="${esc(c.code)}" style="min-height:38px;padding:6px 14px">Copier</button><span class="badge ok">Actif</span>`}
+  ${can?`<button class="lnk" data-cexp="${c.id}" data-v="${c.expired?0:1}" data-code="${esc(c.code)}">${c.expired?'Remettre actif':'Marquer expiré'}</button><button class="lnk d" data-cdel="${c.id}" data-code="${esc(c.code)}">Supprimer</button>`:''}</div></div>`).join(''):'<p class="note">Aucun code pour le moment. Reviens bientôt !</p>'}
+$('cAdd').onclick=async()=>{const c=$('cNew').value.trim(),r=$('cRew').value.trim();if(!c){$('cMsg').textContent='Écris le code.';return}
+ $('cAdd').disabled=true;try{await API().addCode(c,r);$('cNew').value='';$('cRew').value='';$('cMsg').textContent='Code ajouté.';loadCodes()}catch(e){$('cMsg').textContent='Ajout impossible : vérifie tes permissions.'}$('cAdd').disabled=false};
+document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.copy!=null){try{await navigator.clipboard.writeText(t.dataset.copy);t.textContent='Copié !';setTimeout(()=>t.textContent='Copier',1500)}catch(err){toast('Copie impossible : sélectionne le code à la main.')}}
+ if(t.dataset.cexp){try{await API().setExpired(+t.dataset.cexp,t.dataset.v==='1',t.dataset.code);loadCodes()}catch(err){toast('Modification impossible.')}}
+ if(t.dataset.cdel){twoStep(t,async()=>{try{await API().delCode(+t.dataset.cdel,t.dataset.code);loadCodes()}catch(err){toast('Suppression impossible.')}})}
+ if(t.dataset.vote){e.stopPropagation();doVote(t.dataset.vote,t)}
+ if(t.dataset.prof){e.stopPropagation();if($('detail').classList.contains('on'))closeDetail();openProfile(t.dataset.prof)}
+ if(t.dataset.jv){S.jv=t.dataset.jv;showJV();save()}
+},true);
+function showJV(){const r=S.jv==='rank';$('jList').hidden=r;$('jRank').hidden=!r;document.querySelectorAll('[data-jv]').forEach(b=>b.classList.toggle('on',b.dataset.jv===(r?'rank':'list')));renderRank()}
+
+/* avis */
+let fbKind='idee';
+$('fbKind').addEventListener('click',e=>{const b=e.target.closest('[data-fk]');if(!b)return;fbKind=b.dataset.fk;$('fbKind').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+const openFb=async()=>{const a=API();if(!a)return;await a.ready;if(!a.me){toast('Connecte-toi avec Discord pour donner ton avis.');a.login();return}$('fbOut').textContent='';$('fbM').classList.add('on');$('fbMsg').focus()};
+$('fbBtn').onclick=openFb;$('fbCancel').onclick=()=>$('fbM').classList.remove('on');
+$('fbM').addEventListener('click',e=>{if(e.target.id==='fbM')$('fbM').classList.remove('on')});
+$('fbSend').onclick=async()=>{const m=$('fbMsg').value.trim();if(m.length<3){$('fbOut').textContent='Écris au moins quelques mots.';return}
+ $('fbSend').disabled=true;$('fbOut').textContent='Envoi…';try{await API().sendFeedback(fbKind,m);$('fbMsg').value='';$('fbM').classList.remove('on');toast('Merci ! Ton avis a bien été envoyé.')}catch(e){$('fbOut').textContent=API()?.banned?'Ton compte est banni.':'Envoi impossible, réessaie.'}$('fbSend').disabled=false};
+
+/* panel admin : stats, avis, bannis, Discord */
+let FB=[],BANS=[],MEMBERS=[],ADMS=[],fbFilter='new';
+async function loadAdmin2(){const a=API();if(!a||!ADMIN)return;
+ const [st,fb,bn,mm,ad]=await Promise.all([a.stats().catch(()=>null),a.perm('feedback')?a.feedback().catch(()=>[]):[],a.perm('ban')?a.bans().catch(()=>[]):[],a.perm('ban')?a.members().catch(()=>[]):[],a.admins().catch(()=>[])]);
+ FB=fb||[];BANS=bn||[];MEMBERS=mm||[];ADMS=ad||[];
+ if(st){const T=[['Membres',st.members,`+${st.members_week} cette semaine`],['Builds publiés',st.builds,`+${st.builds_week} cette semaine`],['J\'aime donnés',st.votes,''],['Codes actifs',st.codes,''],['Avis à lire',st.feedback_new,''],['Joueurs bannis',st.banned,'']];
+  $('stTiles').innerHTML=T.map(([l,v,s2])=>`<div class="stat"><b>${fmt(+v||0)}</b><span>${l}${s2?`<br><span class="up">${s2}</span>`:''}</span></div>`).join('')}
+ if(a.isOwner){try{$('dcUrl').value=await a.webhook()}catch(e){}}
+ needNames([...FB.map(f=>f.user_id),...BANS.map(b=>b.user_id),...BANS.map(b=>b.by)]);renderAdmin2()}
+function renderAdmin2(){if(!ADMIN)return;
+ const w=WEAP.map(x=>[x,pubs.filter(p=>p.b.weapon===x).length]).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...w.map(x=>x[1]));
+ $('stWeap').innerHTML=pubs.length?w.map(([x,n])=>`<div class="wbar"><span>${x}</span><div class="bb"><i style="width:${n/mx*100}%"></i></div><em>${n}</em></div>`).join(''):'<p class="note" style="margin:0">Aucun build publié.</p>';
+ const nw=FB.filter(f=>f.status==='new').length;$('fbBadge').textContent=nw;$('fbBadge').className='badge'+(nw?'':' ok');
+ $('fbF').innerHTML=[['new','À lire'],['done','Traités'],['all','Tous']].map(f=>`<button data-fbf="${f[0]}" class="${fbFilter===f[0]?'on':''}">${f[1]}</button>`).join('');
+ const fl=FB.filter(f=>fbFilter==='all'||f.status===fbFilter),K={bug:'Bug',idee:'Idée',autre:'Autre'};
+ $('fbList').innerHTML=fl.length?fl.map(f=>`<div class="fbr${f.status==='done'?' done':''}"><span class="fbk ${esc(f.kind)}">${K[f.kind]||'Autre'}</span> <span class="note">${esc(NAMES[f.user_id]?.name||'Joueur')} · ${esc(new Date(f.t).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</span><p>${esc(f.message)}</p>
+  <div class="acts" style="justify-content:flex-start;display:flex;gap:4px"><button class="lnk" data-fbs="${f.id}" data-v="${f.status==='done'?'new':'done'}">${f.status==='done'?'Remettre à lire':'Marquer traité'}</button><button class="lnk d" data-fbd="${f.id}">Supprimer</button></div></div>`).join(''):`<p class="note" style="margin:0">${fbFilter==='new'?'Aucun avis à lire.':'Aucun avis.'}</p>`;
+ const admIds=new Set(ADMS.map(a=>a.user_id)),banIds=new Set(BANS.map(b=>b.user_id)),q=($('banQ').value||'').toLowerCase();
+ const found=q?MEMBERS.filter(m=>(m.name||'').toLowerCase().includes(q)&&!banIds.has(m.id)).slice(0,8):[];
+ $('banFind').innerHTML=found.map(m=>`<div class="tm">${avImg({avatar:/^https:\/\//.test(m.avatar||'')?m.avatar:''})}<b>${esc(m.name||'Sans nom')}</b>${admIds.has(m.id)?'<span class="note">Admin</span>':`<input type="text" data-banr="${esc(m.id)}" placeholder="Raison (facultatif)" maxlength="120" style="max-width:180px;min-height:38px;padding:6px 10px"><button class="lnk d" data-ban="${esc(m.id)}" data-name="${esc(m.name||'')}">Bannir</button>`}</div>`).join('')||(q?'<p class="note">Aucun joueur trouvé.</p>':'');
+ $('banList').innerHTML=BANS.length?BANS.map(b=>`<div class="tm">${avImg(NAMES[b.user_id])}<b>${esc(NAMES[b.user_id]?.name||'Joueur')}<div class="note" style="font-weight:400">${esc(b.reason||'Sans raison')} · par ${esc(NAMES[b.by]?.name||'un admin')}</div></b><button class="lnk" data-unban="${esc(b.user_id)}" data-name="${esc(NAMES[b.user_id]?.name||'')}">Débannir</button></div>`).join(''):'<p class="note" style="margin:0">Aucun joueur banni.</p>'}
+$('banQ').addEventListener('input',renderAdmin2);
+document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;const a=API();
+ if(t.dataset.fbf){fbFilter=t.dataset.fbf;renderAdmin2()}
+ if(t.dataset.fbs){try{await a.setFeedback(+t.dataset.fbs,t.dataset.v);loadAdmin2()}catch(err){toast('Action impossible.')}}
+ if(t.dataset.fbd){twoStep(t,async()=>{try{await a.delFeedback(+t.dataset.fbd);loadAdmin2()}catch(err){toast('Suppression impossible.')}})}
+ if(t.dataset.ban){const id=t.dataset.ban,r=document.querySelector(`[data-banr="${CSS.escape(id)}"]`)?.value.trim()||'';twoStep(t,async()=>{try{await a.ban(id,r,t.dataset.name);$('banQ').value='';toast('Joueur banni.');loadAdmin2()}catch(err){toast('Bannissement impossible.')}})}
+ if(t.dataset.unban){twoStep(t,async()=>{try{await a.unban(t.dataset.unban,t.dataset.name);toast('Joueur débanni.');loadAdmin2()}catch(err){toast('Action impossible.')}})}
+});
+$('dcSave').onclick=async()=>{const u=$('dcUrl').value.trim();if(u&&!/^https:\/\/(ptb\.|canary\.)?(discord|discordapp)\.com\/api\/webhooks\//.test(u)){$('dcMsg').textContent='Ce n\'est pas une adresse de webhook Discord.';return}
+ try{await API().setWebhook(u);$('dcMsg').textContent=u?'Enregistré. Clique sur « Tester » pour vérifier.':'Annonces Discord coupées.'}catch(e){$('dcMsg').textContent='Enregistrement impossible.'}};
+$('dcTest').onclick=async()=>{try{await API().testWebhook();$('dcMsg').textContent='Message d\'essai envoyé : regarde ton salon Discord.'}catch(e){$('dcMsg').textContent='Test impossible.'}};
+$('dcOff').onclick=async()=>{$('dcUrl').value='';$('dcSave').click()};
+
+async function initCommunity(){const a=API();if(!a){$('codeList').innerHTML='<p class="note">Les codes ne sont pas disponibles.</p>';return}
+ await a.ready;$('fbBtn').hidden=false;loadVotes();loadCodes();a.on('votes',loadVotes);a.on('codes',loadCodes);
+ if(S.jv)showJV();}
 
 /* ---------- Admin ---------- */
 const ANN0={ver:'1.0.0',date:'19 décembre 2026',title:'Première version du site',items:['Calcule tes gains de raid par tour, par session et par heure.','Mon build : DPS boss, priorités, objectif et comparaison.','Publie tes builds et compare-les à ceux des joueurs.','Remplissage automatique depuis une capture de ta carte d\'arme.']};
@@ -843,12 +1056,13 @@ async function initAdmin(db){const u=await window.claude?.use?.('user').catch(()
  $('admWho').textContent=`Connecté${nm?' en tant que '+nm:''} · ${own?'Propriétaire':'Admin'}. Seuls le propriétaire et les admins voient cet onglet.`;
  fillAnnForm();
  try{db.collection('adminlog').orderBy('t','desc').limit(60).onSnapshot(sn=>{logs=sn.docs.map(d=>{const x=d.data();return{by:String(x.by||''),what:String(x.what||''),t:Number(x.t)||0}});renderAdmin()},()=>{})}catch(e){}
- renderAdmin()}
-const start=d=>{load(d);if(!TABS.some(t=>t[0]===S.tab)&&S.tab!=='admin')S.tab='accueil';S.mine=Object.assign(newBuild(),S.mine||{});S.draft=Object.assign(newBuild(),S.draft||{});[S.mine,S.draft].forEach(b=>{b.acs=cleanAcs(b.acs,b.cores);b.cores=[]});
- EDS.mine=editor('mine','mine',false);EDS.pub=editor('pub','draft',true);all();EDS.mine.fill();EDS.pub.fill();renderPlayers();renderAnn();initDB()};
+ renderAdmin();loadAdmin2()}
+const start=d=>{load(d);if(S.tab==='historique')S.tab='raid';if(!TABS.some(t=>t[0]===S.tab)&&S.tab!=='admin')S.tab='accueil';S.mine=Object.assign(newBuild(),S.mine||{});S.draft=Object.assign(newBuild(),S.draft||{});[S.mine,S.draft].forEach(b=>{b.acs=cleanAcs(b.acs,b.cores);b.cores=[]});
+ EDS.mine=editor('mine','mine',false);EDS.pub=editor('pub','draft',true);all();EDS.mine.fill();EDS.pub.fill();renderPlayers();renderAnn();initDB();initCommunity()};
 const h=window.claude?.hot;h?.snapshot?.(()=>JSON.parse(JSON.stringify(S||{})));
 h?.ready?h.ready(start):start(h?.data??{});
 }
 </script>
+<script src="i18n.js"></script>
 </body>
 </html>

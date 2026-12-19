@@ -1,0 +1,264 @@
+/* EvilReborn ZCD — version anglaise.
+   Le bouton FR / EN en haut du site choisit la langue ; le choix est gardé dans le navigateur.
+   Pour corriger une traduction : modifie la ligne "texte français": "English text" dans DICT. */
+(function () {
+  "use strict";
+  let lang = "fr";
+  try { lang = localStorage.getItem("evr.lang") || ((navigator.language || "").toLowerCase().startsWith("fr") ? "fr" : "en"); } catch (e) {}
+
+  const DICT = {
+    // Navigation et en-tête
+    "Accueil": "Home", "Mon build": "My build", "Publier": "Publish", "Joueurs": "Players", "Codes": "Codes", "Raid": "Raid", "Réglages": "Settings", "Admin": "Admin",
+    "Avis": "Feedback", "Connexion Discord": "Discord login", "Sans 2x Raid": "No 2x Raid", "Donner mon avis": "Give feedback", "Se déconnecter": "Log out",
+    // Bienvenue
+    "Bienvenue sur EvilReborn ZCD": "Welcome to EvilReborn ZCD", "Deux réglages et c'est parti. Tout se modifie ensuite dans Réglages.": "Two settings and you're good to go. You can change everything later in Settings.",
+    "Gamepasses": "Gamepasses", "Forge et drops": "Forge and drops", "Mobs": "Mobs", "Or gagné": "Gold earned", "Expérience": "Experience", "Raids": "Raids",
+    "Charger des raids d'exemple": "Load sample raids", "Lecture seule : rien n'est envoyé au jeu.": "Read-only: nothing is sent to the game.", "Continuer": "Continue", "Logo EvilReborn ZCD": "EvilReborn ZCD logo",
+    // Accueil
+    "Builds, DPS et gains de raid pour Zombie Castle Defense.": "Builds, DPS and raid earnings for Zombie Castle Defense.", "Prêt à farmer": "Ready to farm",
+    "Règle ton premier raid dans le calculateur.": "Set up your first raid in the calculator.", "Marques de raid / heure": "Raid Marks / hour", "Noyaux / heure": "Cores / hour",
+    "Ouvrir le calculateur": "Open the calculator", "Annonces": "Announcements", "Première version du site": "First version of the site",
+    "Calcule tes gains de raid par tour, par session et par heure.": "Work out your raid earnings per run, per session and per hour.",
+    "Mon build : DPS boss, priorités, objectif et comparaison.": "My build: boss DPS, priorities, goal and comparison.",
+    "Publie tes builds et compare-les à ceux des joueurs.": "Publish your builds and compare them with other players'.",
+    "Remplissage automatique depuis une capture de ta carte d'arme.": "Auto-fill from a screenshot of your weapon card.",
+    "Aucun build enregistré": "No build saved", "Saisir mon arme": "Enter my weapon", "Modifier": "Edit", "Mes raids enregistrés": "My saved raids", "Aucun raid pour l'instant.": "No raid yet.",
+    "Les raids d'exemple ont des valeurs inventées : remplace-les par ce que tu vois en jeu.": "The sample raids use made-up values: replace them with what you see in game.",
+    "Ce qui rapporte le plus": "What helps the most",
+    // Mon build / Publier
+    "Ton arme actuelle. C'est elle qui s'affiche dans Accueil et sert à toutes les comparaisons. Mets-la à jour à chaque changement.": "Your current weapon. It shows on Home and is used for every comparison. Update it whenever it changes.",
+    "Publie ton build ou celui d'un autre joueur, quelqu'un de ton clan par exemple, à partir de sa capture. Ton build à toi ne change pas.": "Publish your build or another player's, someone from your clan for example. Your own build doesn't change.",
+    "Publier un build": "Publish a build", "Ton arme": "Your weapon", "Remplir avec une capture": "Fill from a screenshot", "Glisse, colle (Ctrl+V) ou clique. Tout se remplit tout seul.": "Drag, paste (Ctrl+V) or click. Everything fills in by itself.",
+    "ou remplis à la main": "or fill in by hand", "Arme": "Weapon", "Skin": "Skin", "facultatif": "optional", "Rareté": "Rarity", "ex. Galaxy": "e.g. Galaxy",
+    "Stats de l'arme": "Weapon stats", "Ces 8 stats servent au calcul du DPS. Recopie-les depuis ta carte d'arme.": "These 8 stats are used for the DPS. Copy them from your weapon card.",
+    "Dégâts": "Damage", "Dégâts par balle": "Damage per bullet", "Cadence de tir": "Fire rate", "Tirs par minute": "Shots per minute", "Taille du chargeur": "Magazine size", "Balles par chargeur": "Bullets per magazine",
+    "Vitesse de rechargement": "Reload speed", "Durée du rechargement": "Reload time", "Chance de critique": "Crit chance", "Max 100 %": "Max 100%", "Dégâts critiques": "Crit damage", "Ex. 10,78": "e.g. 10.78",
+    "Double tir": "Double shot", "Balles en plus": "Extra bullets", "Tueur de géants": "Giant slayer", "Bonus contre les boss": "Bonus against bosses", "Précision": "Accuracy", "Rebond": "Bounce",
+    "Perforation": "Pierce", "Chance de drop": "Drop chance", "Gain d'or": "Gold gain", "Autres stats": "Other stats", "n'entrent pas dans le DPS": "not used for DPS",
+    "Distance au boss": "Distance to boss", "pour Tir lointain et Combat rapproché": "for Long shot and Close combat", "Près du boss (20 studs ou moins)": "Close to the boss (20 studs or less)",
+    "Distance moyenne": "Medium distance", "Loin du boss (50 studs ou plus)": "Far from the boss (50 studs or more)",
+    "Accessoires": "Attachments", "Touche un accessoire pour le remplir : rareté, 3 stats avec leur rank, et son core.": "Tap an attachment to fill it in: rarity, 3 stats with their rank, and its core.",
+    "Vue": "Sight", "Laser": "Laser", "Silencieux": "Suppressor", "Poignée avant": "Foregrip", "Magazine": "Magazine", "Adhérence arrière": "Rear grip", "Stock": "Stock", "Vide": "Empty",
+    "Aucun": "None", "Stats": "Stats", "stat · valeur · rank": "stat · value · rank", "Stat 1": "Stat 1", "Stat 2": "Stat 2", "Stat 3": "Stat 3", "Core": "Core", "choisis le core et son tier": "pick the core and its tier",
+    "Aucun core": "No core", "(ne change pas le DPS)": "(doesn't change DPS)", "Qui et pourquoi": "Who and why", "Pseudo": "Name", "Usage": "Use", "Note": "Note",
+    "Boss": "Boss", "Farm": "Farm", "Hybride": "Hybrid", "DPS boss": "Boss DPS", "DPS normal": "Normal DPS", "Temps de tir": "Firing time", "Enregistrer mon build": "Save my build", "Publier ce build": "Publish this build",
+    "Priorités": "Priorities", "Objectif": "Goal", "Comparer": "Compare", "Ce que rapporte +10 % sur chaque stat :": "What +10% on each stat gives you:",
+    "Meilleur core à ajouter": "Best core to add", "Seuls les cores qui changent le DPS contre un boss sont listés.": "Only cores that change DPS against a boss are listed.",
+    "Remplis les stats pour voir quoi améliorer en priorité.": "Fill in the stats to see what to improve first.", "Remplis les stats d'abord.": "Fill in the stats first.",
+    "Quel DPS boss vises-tu ? Écris par ex. 5 B ou 1,2 T.": "What boss DPS are you aiming for? Type e.g. 5 B or 1.2 T.", "DPS visé": "Target DPS", "DPS boss visé": "Target boss DPS", "Stat à monter": "Stat to raise",
+    "Écris un nombre, par exemple 5 B ou 1,2 T.": "Type a number, for example 5 B or 1.2 T.", "Remplis d'abord les stats.": "Fill in the stats first.",
+    "Comparer avec": "Compare with", "Ce build": "This build", "Écart": "Difference", "Détail du calcul": "Calculation details", "Un critique": "One crit", "Critique moyen": "Average crit",
+    "Projectiles / s": "Projectiles / s", "Tir par chargeur": "Firing per magazine", "Rechargement": "Reloading", "Tier du core": "Core tier",
+    "Build enregistré.": "Build saved.", "Remplis au moins les dégâts et la cadence.": "Fill in at least damage and fire rate.", "Build publié dans Joueurs.": "Build published in Players.",
+    "Connecte-toi avec Discord pour publier.": "Log in with Discord to publish.", "Publication impossible. Réessaie.": "Couldn't publish. Try again.",
+    "Rien n'a pu être lu sur cette capture. Essaie une image plus nette.": "Nothing could be read on this screenshot. Try a sharper image.",
+    "La lecture des captures n'est pas disponible ici : remplis les stats à la main.": "Screenshot reading isn't available here: fill in the stats by hand.",
+    // Cores
+    "Brûler": "Burn", "Chance de largage": "Drop chance", "Vitalité": "Vitality", "Poison": "Poison", "Vitesse lors de l'élimination": "Speed on kill", "Tir lointain": "Long shot", "Chance": "Luck",
+    "Givre": "Frost", "Vol de vie lors de l'élimination": "Lifesteal on kill", "Économiseur de munitions": "Ammo saver", "Combat rapproché": "Close combat", "Explosion à la mort": "Death explosion",
+    "Exécuter": "Execute", "Meilleur lancer": "Better roll", "Combo": "Combo", "Esquive": "Dodge",
+    "Tes tirs enflamment les ennemis : le feu les blesse une fois par seconde pendant 3 secondes.": "Your hits set enemies on fire. The fire hurts them once per second for 3 seconds.",
+    "Utilise les dégâts de ton tir, donc les critiques et le Tueur de géants comptent. Un ennemi qui brûle ne peut être rallumé qu'une fois le feu éteint.": "Uses the damage of your hit, so crits and Giant Slayer count. A burning enemy can only be set on fire again when the fire is out.",
+    "Les ennemis lâchent plus souvent des objets pour toi.": "Enemies drop items more often for you.",
+    "Seulement les objets, pas les accessoires ni l'or. S'ajoute à la chance de drop de tes accessoires.": "Only item drops, not attachments or gold. Adds to the drop chance of your attachments.",
+    "Tu as plus de vie maximum.": "You have more max health.", "Marche en raid et dans les niveaux normaux.": "Works in raids and in normal levels.",
+    "Tes tirs empoisonnent les ennemis. Le poison s'accumule tant que tu continues à tirer.": "Your hits poison enemies. The poison stacks up while you keep hitting.",
+    "Se cumule jusqu'à 25 fois. Brûler et Poison marchent ensemble sur la même arme.": "Stacks up to 25 times. Burn and Poison work together on the same gun.",
+    "Chaque élimination te fait courir plus vite un moment.": "Every kill makes you run faster for a moment.", "Une nouvelle élimination relance le temps.": "A new kill starts the timer again.",
+    "Plus de dégâts aux ennemis éloignés de toi.": "More damage to enemies that are far away from you.", "Compte à partir de 50 studs. Marche aussi sur les boss.": "Counts from 50 studs away. Also works on bosses.",
+    "Ajoute à ta chance.": "Adds to your luck.", "Marche partout tant que l'arme est équipée, même au lobby. Pas à la station d'accessoires.": "Works everywhere while the gun is equipped, also in the lobby. Not at the attachment station.",
+    "Tes tirs ralentissent les ennemis et les gèlent un moment.": "Your hits slow enemies down and freeze them for a moment.",
+    "Un ennemi peut geler au plus toutes les 3 secondes. Très bien contre les ennemis rapides.": "An enemy can freeze at most every 3 seconds. Great against fast enemies.",
+    "Chaque élimination te soigne un peu.": "Every kill heals you a bit.", "Soigne une part de ta vie maximum.": "Heals a part of your max health.",
+    "Certains de tes tirs n'utilisent pas de balle.": "Some of your shots use no bullet.", "Moins de rechargements dans les longs combats.": "Fewer reloads in long fights.",
+    "Plus de dégâts aux ennemis proches de toi.": "More damage to enemies close to you.", "Compte jusqu'à 20 studs. Ne marche pas sur les boss volants.": "Counts up to 20 studs away. Does not work on flying bosses.",
+    "Les ennemis que tu tues explosent et blessent ceux autour.": "Enemies you kill explode and hurt the enemies around them.",
+    "L'explosion utilise la vie maximum de l'ennemi mort. Fort contre les grosses vagues.": "The blast uses the max health of the dead enemy. Strong against big waves.",
+    "Les ennemis avec très peu de vie meurent d'un coup quand tu les touches.": "Enemies with very little health left die at once when you hit them.", "Ne marche pas sur les boss.": "Does not work on bosses.",
+    "Ta roulade revient plus vite et va plus vite et plus loin.": "Your roll comes back sooner and goes faster and farther.", "Aide à sortir des attaques.": "Helps you get out of attacks.",
+    "Continue de toucher le même ennemi et tes dégâts augmentent.": "Keep hitting the same enemy and your damage grows.",
+    "Bonus complet après 5 secondes. Une courte pause ou une nouvelle cible le remet à zéro.": "Full bonus after 5 seconds. A short break or a new target starts it over.",
+    "Une chance qu'un coup ne te fasse aucun dégât.": "A chance that a hit does no damage to you.", "Fort contre les boss qui frappent fort.": "Strong against bosses that hit hard.",
+    // Joueurs
+    "Builds des joueurs": "Players' builds", "Builds": "Builds", "Classement": "Leaderboard", "Toutes les armes": "All weapons", "Rareté max": "Max rarity", "toutes": "all",
+    "Plus fort": "Strongest", "Plus aimés": "Most liked", "Plus récents": "Newest", "Signaler": "Report", "Signalé": "Reported", "Signalement impossible": "Couldn't report",
+    "Aucun build ne correspond à ces filtres.": "No build matches these filters.", "Aucun build publié pour l'instant. Sois le premier, depuis l'onglet Publier.": "No build published yet. Be the first, from the Publish tab.",
+    "Impossible de charger les builds. Vérifie ta connexion.": "Couldn't load the builds. Check your connection.", "Chargement des builds…": "Loading builds…",
+    "Stats de l'arme ": "Weapon stats", "Aucun accessoire renseigné.": "No attachment filled in.", "Comparer avec mon build": "Compare with my build", "Fermer": "Close", "Supprimer (admin)": "Delete (admin)",
+    "J'aime ce build": "Like this build", "Voir son profil": "View profile", "Joueur": "Player", "Meilleur DPS par arme": "Best DPS per weapon", "Build": "Build", "Top de la semaine": "Top of the week",
+    "Les plus aimés": "Most liked", "Aucun build publié ces 7 derniers jours.": "No build published in the last 7 days.", "Aucun vote pour l'instant. Clique sur le pouce d'un build pour voter.": "No votes yet. Click a build's thumb to vote.",
+    "Le classement apparaîtra quand des builds seront publiés.": "The leaderboard will appear once builds are published.",
+    "Joueur Discord": "Discord player", "C'est ton profil": "This is your profile", "Builds publiés": "Published builds", "Meilleur DPS boss": "Best boss DPS", "J'aime reçus": "Likes received",
+    "Ses builds": "Their builds", "Aucun build publié.": "No build published.", "Build supprimé.": "Build deleted.",
+    "Connecte-toi avec Discord pour voter.": "Log in with Discord to vote.", "Ton compte est banni : tu ne peux pas voter.": "Your account is banned: you can't vote.", "Vote impossible, réessaie.": "Couldn't vote, try again.",
+    // Codes
+    "Codes du jeu": "Game codes", "Entre-les dans le jeu pour récupérer les récompenses. « Copier » met le code dans ton presse-papiers.": "Enter them in the game to get the rewards. \"Copy\" puts the code on your clipboard.",
+    "Ajouter un code": "Add a code", "Code": "Code", "Récompense": "Reward", "Ajouter": "Add", "Copier": "Copy", "Copié !": "Copied!", "Actif": "Active", "Expiré": "Expired",
+    "Marquer expiré": "Mark expired", "Remettre actif": "Mark active", "Aucun code pour le moment. Reviens bientôt !": "No codes right now. Check back soon!", "Chargement des codes…": "Loading codes…",
+    "Écris le code.": "Type the code.", "Code ajouté.": "Code added.", "Ajout impossible : vérifie tes permissions.": "Couldn't add: check your permissions.",
+    "Copie impossible : sélectionne le code à la main.": "Couldn't copy: select the code by hand.", "Les codes ne sont pas disponibles.": "Codes aren't available.", "Impossible de charger les codes.": "Couldn't load the codes.",
+    // Raid
+    "Calculateur de raid": "Raid calculator", "Choisis un raid ou crée le tien, puis règle le nombre de tours.": "Pick a raid or create your own, then set the number of runs.",
+    "Le raid": "The raid", "Nom": "Name", "ex. P T5": "e.g. P T5", "Marques de raid par tour": "Raid Marks per run", "Noyaux par tour": "Cores per run", "Ces gains sont…": "These earnings are…",
+    "ceux de l'écran de fin (déjà doublés si j'ai 2x Raid)": "the ones on the end screen (already doubled if I have 2x Raid)", "les gains de base, sans gamepass": "the base earnings, without gamepass",
+    "Durée d'un tour (min)": "Run length (min)", "et secondes": "and seconds", "Enregistrer ce raid": "Save this raid", "Nouveau": "New", "Supprimer": "Delete", "Enregistré": "Saved",
+    "La session": "The session", "Nombre de tours": "Number of runs", "Bonus en plus (×)": "Extra bonus (×)", "Multiplicateur appliqué :": "Multiplier applied:",
+    "Marques de raid": "Raid Marks", "Noyaux": "Cores", "Durée totale": "Total time", "Marques / heure": "Marks / hour", "Ajouter à l'historique": "Add to history", "Ajouté à l'historique": "Added to history",
+    "Aucun raid enregistré : remplis le formulaire puis « Enregistrer ce raid ».": "No saved raid: fill in the form then \"Save this raid\".",
+    "Combien de tours de": "How many runs of", "pour atteindre ton total ?": "to reach your total?", "ton raid": "your raid", "J'en ai": "I have", "Il m'en faut": "I need",
+    "Pour tout avoir": "To get everything", "Mettre ce nombre de tours dans le calculateur": "Put this number of runs in the calculator", "Indique un total visé.": "Enter a target total.",
+    "Objectif atteint.": "Goal reached.", "Rien à farmer : tout est atteint.": "Nothing to farm: everything is reached.", "Ce raid ne permet pas d'atteindre les deux objectifs.": "This raid can't reach both goals.",
+    "Il manque": "Missing", "Marques de raid :": "Raid Marks:", "Noyaux :": "Cores:", "Dégâts :": "Damage:", ", environ": ", about", "2x Raid déjà compté à l'écran": "2x Raid already counted on screen",
+    "Historique": "History", "Marques au total": "Total Marks", "Noyaux au total": "Total Cores", "Tours joués": "Runs played", "Date": "Date", "Tours": "Runs", "Durée": "Time",
+    "Aucune session. Dans l'onglet Raid, « Ajouter à l'historique » enregistre ta session.": "No session yet. In the Raid tab, \"Add to history\" saves your session.", "Supprimer cette session": "Delete this session",
+    // Réglages
+    "Revoir l'écran de bienvenue": "Show the welcome screen again", "Ouvrir": "Open", "Effacer l'historique": "Clear history", "Effacer": "Clear", "Tout remettre à zéro": "Reset everything",
+    "Raids, historique et gamepasses": "Raids, history and gamepasses", "Réinitialiser": "Reset", "Confirmer ?": "Confirm?",
+    "Lecture seule : rien n'est envoyé au jeu. Ton build et tes raids restent dans ce navigateur ; seuls les builds que tu publies sont partagés.": "Read-only: nothing is sent to the game. Your build and raids stay in this browser; only the builds you publish are shared.",
+    // Avis
+    "Donne ton avis": "Give your feedback", "Un bug, une idée ou ton ressenti : ton message arrive directement à l'équipe du site.": "A bug, an idea or how you feel: your message goes straight to the site team.",
+    "Bug": "Bug", "Idée": "Idea", "Autre": "Other", "Ton message": "Your message", "Explique en quelques mots…": "Explain in a few words…", "Annuler": "Cancel", "Envoyer": "Send", "Envoi…": "Sending…",
+    "Écris au moins quelques mots.": "Write at least a few words.", "Merci ! Ton avis a bien été envoyé.": "Thanks! Your feedback was sent.", "Envoi impossible, réessaie.": "Couldn't send, try again.",
+    "Connecte-toi avec Discord pour donner ton avis.": "Log in with Discord to give feedback.", "Ton compte est banni.": "Your account is banned.",
+    // Admin
+    "Panel admin": "Admin panel", "Tu as toutes les permissions.": "You have every permission.", "Tes permissions :": "Your permissions:", "Builds signalés": "Reported builds", "Actions d'admin": "Admin actions",
+    "Aucun build signalé. Tout est propre.": "No reported build. All clean.", "Voir": "View", "Garder": "Keep", "Annonces de l'accueil": "Home announcements", "Version": "Version", "Titre": "Title",
+    "Nouveautés": "What's new", "une par ligne": "one per line", "Publier l'annonce": "Publish announcement", "Annonce publiée sur l'accueil.": "Announcement published on Home.", "Enregistrement…": "Saving…",
+    "Tous les builds": "All builds", "Chercher un pseudo, une arme…": "Search a name, a weapon…", "Chercher un build": "Search a build", "Statistiques": "Statistics", "Builds par arme": "Builds per weapon",
+    "Membres": "Members", "J'aime donnés": "Likes given", "Codes actifs": "Active codes", "Avis à lire": "Feedback to read", "Joueurs bannis": "Banned players",
+    "Avis des joueurs": "Player feedback", "À lire": "To read", "Traités": "Handled", "Tous": "All", "Marquer traité": "Mark handled", "Remettre à lire": "Mark unread", "Aucun avis à lire.": "No feedback to read.", "Aucun avis.": "No feedback.",
+    "Un joueur banni ne peut plus publier, voter, signaler ni donner son avis. Les admins ne peuvent pas être bannis.": "A banned player can no longer publish, vote, report or give feedback. Admins can't be banned.",
+    "Chercher un joueur à bannir…": "Search a player to ban…", "Chercher un joueur": "Search a player", "Bannis": "Banned", "Bannir": "Ban", "Débannir": "Unban", "Raison (facultatif)": "Reason (optional)",
+    "Aucun joueur trouvé.": "No player found.", "Aucun joueur banni.": "No banned player.", "Joueur banni.": "Player banned.", "Joueur débanni.": "Player unbanned.", "Sans raison": "No reason", "Sans nom": "No name",
+    "Annonces sur Discord": "Discord announcements", "Le site poste un message dans un salon de ton serveur à chaque nouveau build et à chaque annonce publiée.": "The site posts a message in a channel of your server for every new build and every announcement.",
+    "Sur Discord, ouvre les": "On Discord, open", "Paramètres du salon": "Channel settings", "Intégrations": "Integrations", "Webhooks": "Webhooks", "Clique sur": "Click", "Nouveau webhook": "New webhook",
+    ", puis sur": ", then", "Copier l'URL du webhook": "Copy webhook URL", "Colle-la ici et clique sur": "Paste it here and click", "Enregistrer": "Save", "Tester": "Test", "Couper": "Turn off",
+    "Ce n'est pas une adresse de webhook Discord.": "That's not a Discord webhook address.", "Enregistré. Clique sur « Tester » pour vérifier.": "Saved. Click \"Test\" to check.", "Annonces Discord coupées.": "Discord announcements turned off.",
+    "Message d'essai envoyé : regarde ton salon Discord.": "Test message sent: check your Discord channel.", "Test impossible.": "Test failed.", "Enregistrement impossible.": "Couldn't save.",
+    "Équipe": "Team", "Propriétaire": "Owner", "Toutes les permissions.": "Every permission.", "Retirer": "Remove", "Nommer admin": "Make admin", "Choisis ses permissions :": "Pick their permissions:", "Confirmer": "Confirm", "Échec": "Failed",
+    "Supprimer des builds": "Delete builds", "Gérer les signalements": "Handle reports", "Modifier les annonces": "Edit announcements", "Voir le journal": "View the log", "Gérer les codes": "Manage codes", "Lire les avis": "Read feedback", "Bannir des joueurs": "Ban players",
+    "Coche ou décoche une permission : elle s'applique tout de suite. Pour nommer un nouvel admin, choisis un membre qui s'est déjà connecté avec Discord :": "Tick or untick a permission: it applies right away. To make someone admin, pick a member who already logged in with Discord:",
+    "Seul le propriétaire peut nommer des admins et changer leurs permissions.": "Only the owner can make admins and change their permissions.", "Chercher un pseudo Discord…": "Search a Discord name…", "Chercher un membre": "Search a member",
+    "Personne d'autre ne s'est encore connecté. Demande à ton futur admin de cliquer sur « Connexion Discord ».": "Nobody else has logged in yet. Ask your future admin to click \"Discord login\".",
+    "Journal des actions": "Action log", "Aucune action pour l'instant.": "No action yet.", "Un admin": "An admin", "Action impossible.": "Action failed.", "Suppression impossible.": "Couldn't delete.",
+    "Bannissement impossible.": "Couldn't ban.", "Modification impossible.": "Couldn't change.", "Chargement…": "Loading…", "Pas de connexion.": "No connection.",
+    ". Tes builds publiés sont liés à ton compte Discord.": ". Your published builds are linked to your Discord account.", "Connecté en tant que": "Logged in as",
+    "Pour publier un build,": "To publish a build,", "connecte-toi avec Discord": "log in with Discord", ". Tout le reste du site marche sans compte.": ". Everything else works without an account.",
+    "Ton compte est banni : tu ne peux plus publier de build.": "Your account is banned: you can no longer publish builds.", "Trop de demandes, réessaie dans un moment.": "Too many requests, try again in a moment.",
+  };
+
+  // Phrases avec des nombres ou des noms
+  const PAT = [
+    [/^(\d+) builds? publiés?$/, (m) => `${m[1]} build${m[1] === "1" ? "" : "s"} published`],
+    [/^\+(\d+) cette semaine$/, (m) => `+${m[1]} this week`],
+    [/^(\d+) \/ 7 remplis$/, (m) => `${m[1]} / 7 filled`],
+    [/^(.+) Marques et (.+) Noyaux par tour de (.+?)(, avec 2x Raid)?\.$/, (m) => `${m[1]} Marks and ${m[2]} Cores per run of ${m[3]}${m[4] ? ", with 2x Raid" : ""}.`],
+    [/^(.+) Marques\/h · (.+) Noyaux\/h$/, (m) => `${m[1]} Marks/h · ${m[2]} Cores/h`],
+    [/^(.+) Marques de raid\/h · (.+) Noyaux\/h$/, (m) => `${m[1]} Raid Marks/h · ${m[2]} Cores/h`],
+    [/^(\d[\d\s,.]*) tours?$/, (m) => `${m[1]} run${m[1] === "1" ? "" : "s"}`],
+    [/^(\d+) tours?, environ$/, (m) => `${m[1]} runs, about`],
+    [/^(\d+) signalements?$/, (m) => `${m[1]} report${m[1] === "1" ? "" : "s"}`],
+    [/^\(actuellement (.+)\)$/, (m) => `(currently ${m[1]})`],
+    [/^Il manque (.+) (Noyaux|Marques de raid), mais ce raid n'en donne pas\.$/, (m) => `${m[1]} ${m[2] === "Noyaux" ? "Cores" : "Raid Marks"} missing, but this raid doesn't give any.`],
+    [/^(Noyaux|Marques de raid) :$/, (m) => (m[1] === "Noyaux" ? "Cores:" : "Raid Marks:")],
+    [/^Connecté en tant que (.+) · (Propriétaire|Admin)\. Seuls le propriétaire et les admins voient cet onglet\.$/, (m) => `Logged in as ${m[1]} · ${m[2] === "Admin" ? "Admin" : "Owner"}. Only the owner and admins can see this tab.`],
+    [/^Connecté · (Propriétaire|Admin)\. Seuls le propriétaire et les admins voient cet onglet\.$/, (m) => `Logged in · ${m[1] === "Admin" ? "Admin" : "Owner"}. Only the owner and admins can see this tab.`],
+    [/^Tes permissions : (.+)\.$/, (m) => `Your permissions: ${m[1].split(", ").map(trx).join(", ")}.`],
+    [/^×(.+) par rapport à ton build$/, (m) => `×${m[1]} vs your build`],
+    [/^(.+) j'aime(.*)$/, (m) => `${m[1]} like${/^1\b/.test(m[1].split(" · ").pop()) ? "" : "s"}${m[2]}`],
+    [/^Core : (.+)$/, (m) => `Core: ${trx(m[1].replace(/ T\d$/, ""))}${(m[1].match(/ T\d$/) || [""])[0]}`],
+    [/^(.+?) ([+-]?\d+ %)$/, (m) => (DICT[m[1]] ? `${DICT[m[1]]} ${m[2]}` : null)],
+    [/^(.+) · par (.+)$/, (m) => `${trx(m[1])} · by ${m[2]}`],
+    [/^Avec tes cores : $/, () => "With your cores: "],
+    [/^de DPS boss \(sans cores : (.+)\)\.$/, (m) => `boss DPS (without cores: ${m[1]}).`],
+    [/^Rempli automatiquement : (.+)\. Les champs en vert viennent de la capture : vérifie-les avant d'enregistrer\.$/, (m) => `Filled in automatically: ${m[1].replace("arme", "weapon").replace("rareté", "rarity").replace(/stats?/, "stats").replace(/accessoires?/, "attachments")}. Green fields come from the screenshot: check them before saving.`],
+    [/^Lecture de (la capture|\d+ captures)… \(jusqu'à une minute\)$/, () => "Reading the screenshot… (up to a minute)"],
+    [/^Impossible d'atteindre (.+) avec (.+) seule\.$/, (m) => `Can't reach ${m[1]} with ${trx(m[2].charAt(0).toUpperCase() + m[2].slice(1))} alone.`],
+    [/^· (.+) de jeu$/, (m) => `· ${m[1]} of play`],
+    [/^Il manque (.+)$/, (m) => `Missing ${m[1]}`],
+    [/^(Rareté|Tier|Core) (.+)$/, (m) => (DICT[m[2]] ? `${trx(m[1])} ${DICT[m[2]]}` : null)],
+    [/^(Rank stat|Stat|Valeur en % stat) (\d) (.+)$/, (m) => `${m[1] === "Valeur en % stat" ? "Value in % stat" : m[1]} ${m[2]} ${trx(m[3])}`],
+    [/^Voir le détail de (.+)$/, (m) => `View details of ${m[1]}`],
+    [/^Raid (.+)$/, (m) => `Raid ${m[1]}`],
+  ];
+
+  const MONTHS = { "janv.": "Jan", "févr.": "Feb", "mars": "Mar", "avr.": "Apr", "mai": "May", "juin": "Jun", "juil.": "Jul", "août": "Aug", "sept.": "Sep", "oct.": "Oct", "nov.": "Nov", "déc.": "Dec",
+    "janvier": "January", "février": "February", "avril": "April", "juillet": "July", "septembre": "September", "octobre": "October", "novembre": "November", "décembre": "December" };
+  const MRE = new RegExp("(\\d{1,2}) (" + Object.keys(MONTHS).map((k) => k.replace(".", "\\.")).join("|") + ")(?=\\s|,|$|\\.)", "g");
+
+  function nums(t) {
+    // 1 234,5 → 1,234.5 (seulement entre chiffres)
+    return t.replace(/(\d),(\d)/g, "$1.$2").replace(/(\d)[\u202f\u00a0 ](?=\d{3}\b)/g, "$1,");
+  }
+  function trx(t) { const r = tr(t); return r == null ? t : r; }
+  function tr(t) {
+    if (t in DICT) return DICT[t];
+    for (const [re, fn] of PAT) { const m = t.match(re); if (m) { const r = fn(m); if (r != null) return r; } }
+    return null;
+  }
+  function translateText(raw) {
+    const lead = raw.match(/^\s*/)[0], trail = raw.match(/\s*$/)[0], core = raw.trim().replace(/\s+/g, " ");
+    if (!core) return raw;
+    let out = tr(core);
+    if (out == null) {
+      if (!/\d/.test(core)) return raw;
+      out = core;
+    }
+    out = out.replace(MRE, (s, d, mo) => `${MONTHS[mo]} ${d}`);
+    out = out.replace(/\bHybride\b/g, "Hybrid");
+    if (/\d/.test(out)) out = nums(out);
+    return lead + out + trail;
+  }
+
+  const done = new WeakMap();
+  const SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, CODE: 1 };
+  function walk(root) {
+    if (root.nodeType === 3) return doText(root);
+    if (root.nodeType !== 1 || SKIP[root.tagName]) return;
+    if (root.matches?.("[data-noi18n], .cc")) return;
+    doAttrs(root);
+    root.querySelectorAll?.("[placeholder],[aria-label],[title]").forEach(doAttrs);
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let n; while ((n = tw.nextNode())) doText(n);
+  }
+  function doText(n) {
+    const p = n.parentElement; if (!p || SKIP[p.tagName] || p.closest("[data-noi18n], .cc")) return;
+    if (done.get(n) === n.nodeValue) return;
+    const v = translateText(n.nodeValue);
+    if (v !== n.nodeValue) n.nodeValue = v;
+    done.set(n, n.nodeValue);
+  }
+  function doAttrs(el) {
+    for (const a of ["placeholder", "aria-label", "title"]) {
+      const v = el.getAttribute?.(a); if (!v) continue;
+      const key = "i18n" + a; if (el[key] === v) continue;
+      const t = translateText(v); if (t !== v) el.setAttribute(a, t); el[key] = el.getAttribute(a);
+    }
+  }
+
+  function addToggle() {
+    const bar = document.querySelector("header .bar"); if (!bar || document.getElementById("langBtn")) return;
+    const b = document.createElement("button");
+    b.id = "langBtn"; b.type = "button"; b.className = "btn auth"; b.setAttribute("data-noi18n", "");
+    b.textContent = lang === "en" ? "FR" : "EN";
+    b.title = lang === "en" ? "Passer en français" : "Switch to English";
+    b.onclick = () => { try { localStorage.setItem("evr.lang", lang === "en" ? "fr" : "en"); } catch (e) {} location.reload(); };
+    const sp = bar.querySelector(".sp"); sp ? sp.after(b) : bar.append(b);
+  }
+
+  function start() {
+    addToggle();
+    if (lang !== "en") return;
+    document.documentElement.lang = "en";
+    walk(document.body);
+    new MutationObserver((ms) => {
+      for (const m of ms) {
+        if (m.type === "characterData") doText(m.target);
+        else if (m.type === "attributes") doAttrs(m.target);
+        else m.addedNodes.forEach(walk);
+      }
+    }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["placeholder", "aria-label", "title"] });
+  }
+  window.EVR_LANG = lang;
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
