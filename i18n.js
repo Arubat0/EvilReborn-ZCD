@@ -144,7 +144,22 @@
     "Bannissement impossible.": "Couldn't ban.", "Modification impossible.": "Couldn't change.", "Chargement…": "Loading…", "Pas de connexion.": "No connection.",
     ". Tes builds publiés sont liés à ton compte Discord.": ". Your published builds are linked to your Discord account.", "Connecté en tant que": "Logged in as",
     "Pour publier un build,": "To publish a build,", "connecte-toi avec Discord": "log in with Discord", ". Tout le reste du site marche sans compte.": ". Everything else works without an account.",
-    "Ton compte est banni : tu ne peux plus publier de build.": "Your account is banned: you can no longer publish builds.", "Les codes ajoutés ici apparaissent tout de suite dans l'onglet Codes pour tous les joueurs.": "Codes added here show up right away in the Codes tab for every player.", "Ajouter le code": "Add code", "ex. ZOMBIE2026": "e.g. ZOMBIE2026", "ex. 500 gemmes": "e.g. 500 gems", "Ce code existe déjà.": "This code already exists.", "Ajout…": "Adding…", "Aucun code pour l'instant. Ajoute le premier ci-dessus.": "No code yet. Add the first one above.", "Trop de demandes, réessaie dans un moment.": "Too many requests, try again in a moment.",
+    "Ton compte est banni : tu ne peux plus publier de build.": "Your account is banned: you can no longer publish builds.", "Les codes ajoutés ici apparaissent tout de suite dans l'onglet Codes pour tous les joueurs.": "Codes added here show up right away in the Codes tab for every player.", "Ajouter le code": "Add code", "ex. ZOMBIE2026": "e.g. ZOMBIE2026", "ex. 500 gemmes": "e.g. 500 gems", "Ce code existe déjà.": "This code already exists.", "Ajout…": "Adding…", "Aucun code pour l'instant. Ajoute le premier ci-dessus.": "No code yet. Add the first one above.", "Connexion": "Log in", "Continuer avec Discord": "Continue with Discord", "ou avec ton e-mail": "or with your email", "Se connecter": "Log in", "Créer un compte": "Sign up", "E-mail": "Email", "Mot de passe": "Password",
+    "Mot de passe oublié ?": "Forgot password?", "Retour à la connexion": "Back to login", "Créer mon compte": "Create my account", "Recevoir le lien": "Send me the link", "Nouveau mot de passe": "New password",
+    "Au moins 8 caractères.": "At least 8 characters.", "Enregistrer le mot de passe": "Save password", "Choisis ton nouveau mot de passe.": "Choose your new password.",
+    "Connecte-toi pour publier tes builds, voter et donner ton avis.": "Log in to publish your builds, vote and give feedback.",
+    "Mot de passe : au moins 8 caractères. Un e-mail de confirmation va t'être envoyé.": "Password: at least 8 characters. A confirmation email will be sent to you.",
+    "Entre ton e-mail : tu vas recevoir un lien pour choisir un nouveau mot de passe.": "Enter your email: you'll get a link to choose a new password.",
+    "E-mail ou mot de passe incorrect.": "Wrong email or password.", "Confirme d'abord ton e-mail : clique sur le lien reçu par e-mail.": "Confirm your email first: click the link you received.",
+    "Un compte existe déjà avec cet e-mail. Connecte-toi.": "An account already exists with this email. Log in.", "Trop d'essais. Attends quelques minutes et réessaie.": "Too many tries. Wait a few minutes and try again.",
+    "Mot de passe trop faible : au moins 8 caractères.": "Password too weak: at least 8 characters.", "La connexion par e-mail est désactivée pour le moment.": "Email login is turned off for now.",
+    "Cette adresse e-mail n'est pas valide.": "This email address isn't valid.", "Ça n'a pas marché. Réessaie.": "That didn't work. Try again.", "Entre une adresse e-mail valide.": "Enter a valid email address.",
+    "Mot de passe : au moins 8 caractères.": "Password: at least 8 characters.", "Entre ton mot de passe.": "Enter your password.", "Choisis un pseudo de 3 à 24 caractères.": "Pick a name of 3 to 24 characters.",
+    "Connecté !": "Logged in!", "Compte créé !": "Account created!", "Compte créé ! Ouvre l'e-mail de confirmation que tu viens de recevoir, puis reviens te connecter.": "Account created! Open the confirmation email you just got, then come back to log in.",
+    "Si un compte existe avec cet e-mail, un lien vient de t'être envoyé.": "If an account exists with this email, a link has just been sent.", "Mot de passe changé. Tu es connecté.": "Password changed. You're logged in.",
+    "Connecte-toi pour publier.": "Log in to publish.", "Connecte-toi pour voter.": "Log in to vote.", "Connecte-toi pour donner ton avis.": "Log in to give feedback.",
+    "connecte-toi": "log in", "avec Discord ou ton e-mail. Tout le reste du site marche sans compte.": "with Discord or your email. Everything else works without an account.",
+    "Préparation de la lecture… (la première fois, quelques secondes)": "Getting the reader ready… (a few seconds the first time)", "Les stats manquantes sont à remplir à la main.": "Fill in the missing stats by hand.", "Rien n'a pu être lu sur cette capture. Essaie une image plus nette, avec seulement la carte d'arme.": "Nothing could be read on this screenshot. Try a sharper image showing only the weapon card.", "La capture n'a pas pu être lue. Vérifie ta connexion, puis réessaie ou remplis à la main.": "The screenshot couldn't be read. Check your connection, then try again or fill in by hand.", "Trop de demandes, réessaie dans un moment.": "Too many requests, try again in a moment.",
   };
 
   // Phrases avec des nombres ou des noms
@@ -181,6 +196,8 @@
     [/^Voir le détail de (.+)$/, (m) => `View details of ${m[1]}`],
     [/^(\d+) actifs?$/, (m) => `${m[1]} active`],
     [/^Code (.+) ajouté\.$/, (m) => `Code ${m[1]} added.`],
+    [/^Lecture de la capture… (\d+) %$/, (m) => `Reading the screenshot… ${m[1]}%`],
+    [/^(Rempli automatiquement : .+\.) Les stats manquantes sont à remplir à la main\.$/, (m) => trx(m[1]) + " Fill in the missing stats by hand."],
     [/^Raid (.+)$/, (m) => `Raid ${m[1]}`],
   ];
 

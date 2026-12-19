@@ -362,7 +362,6 @@ details.acc summary::after{content:"";width:8px;height:8px;border-right:2px soli
 .auth{min-height:38px;padding:6px 12px;font-size:14px;display:inline-flex;align-items:center;gap:8px;margin-left:8px}.auth img{width:22px;height:22px;border-radius:50%}
 .auth.dc{background:#5865f2;border-color:#5865f2;color:#fff}
 .pubauth{background:rgba(88,101,242,.12);border:1px solid rgba(88,101,242,.45);border-radius:12px;padding:12px 14px;margin:10px 0 0}
-.drop,.or{display:none!important}
 .tm{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.tm:last-child{border:0}.tm img,.tm .av{width:32px;height:32px;border-radius:50%;background:var(--card2);flex:none}.tm b{flex:1}
 .np-builds_delete [data-adel],.np-reports [data-aok]{display:none!important}
 .np-feedback #fbCard,.np-ban #banCard,.np-codes #codeCard{display:none!important}
@@ -511,6 +510,7 @@ nav button.on{color:var(--gold2);text-shadow:0 0 10px rgba(143,224,74,.5)}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script src="gh.js"></script>
+<script src="ocr.js"></script>
 <script>
 {
 const I={
@@ -805,10 +805,23 @@ function compList(key){const l=[];
  S.myBuilds.forEach((b,i)=>l.push({id:'my'+b.t,label:`${bName(b)}, ${new Date(b.t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}`,b}));
  pubs.forEach(x=>l.push({id:'p'+x.id,label:`${bName(x.b)} (${x.b.pseudo||'anonyme'})`,b:x.b}));return l}
 
+async function ocrShot(p,key,files,fill){const st=$(p+'-st');files=files.slice(0,4);
+ st.textContent='Préparation de la lecture… (la première fois, quelques secondes)';
+ try{const r=await window.EVR_OCR(files,(pct,ph)=>{st.textContent=ph==='load'?'Préparation de la lecture… (la première fois, quelques secondes)':`Lecture de la capture… ${pct} %`});
+  const b=S[key],got=[];let n=0;
+  if(WEAP.includes(r.weapon)){b.weapon=r.weapon;got.push('weapon')}
+  if(r.skin){b.skin=String(r.skin).slice(0,40);got.push('skin')}
+  if(RAR.some(x=>x[0]===r.rarity)){b.rarity=r.rarity;got.push('rarity')}
+  STATS.forEach(([k])=>{const v=Number(r[k]);if(r[k]!=null&&isFinite(v)){b[k]=v;n++;got.push(k)}});
+  save();fill();
+  got.forEach(k=>{const e=$(p+'-'+k);if(!e)return;e.classList.add('auto');setTimeout(()=>e.classList.remove('auto'),6000)});
+  const parts=[];if(got.includes('weapon'))parts.push('arme');if(got.includes('rarity'))parts.push('rareté');if(n)parts.push(n+' stat'+(n>1?'s':''));
+  st.textContent=parts.length?`Rempli automatiquement : ${parts.join(', ')}. Les champs en vert viennent de la capture : vérifie-les avant d'enregistrer.`+(n<8?' Les stats manquantes sont à remplir à la main.':''):'Rien n\'a pu être lu sur cette capture. Essaie une image plus nette, avec seulement la carte d\'arme.';
+ }catch(e){st.textContent='La capture n\'a pas pu être lue. Vérifie ta connexion, puis réessaie ou remplis à la main.'}}
 async function readShot(p,key,files,fill){const st=$(p+'-st');files=[...files].filter(f=>/^image\//.test(f.type));if(!files.length)return;
  const sample=await window.claude?.use?.('sample').catch(()=>null);
  const lim=sample&&await sample.limits().catch(()=>null);
- if(!sample||!lim?.images){st.textContent='La lecture des captures n\'est pas disponible ici : remplis les stats à la main.';return}
+ if(!sample||!lim?.images){if(window.EVR_OCR)return ocrShot(p,key,files,fill);st.textContent='La lecture des captures n\'est pas disponible ici : remplis les stats à la main.';return}
  files=files.slice(0,lim.images.maxCount||4);
  st.textContent=`Lecture de ${files.length>1?files.length+' captures':'la capture'}… (jusqu'à une minute)`;
  const P=`Ces ${files.length} image(s) sont des captures du jeu Roblox Zombie Castle Defense : la carte d'une arme, et parfois les fiches de ses accessoires. Lis TOUT ce qui est affiché et réponds uniquement avec un objet JSON de cette forme :
@@ -843,7 +856,7 @@ async function publish(){const b=S.draft,msg=$('pub-msg');
  const doc={...JSON.parse(JSON.stringify(b)),boss:dps(b).boss,t:Date.now(),reports:0,by:ME||''};
  msg.textContent='Publication…';$('pub-go').disabled=true;
  try{await DB.doc('builds/'+id).set(doc);msg.textContent='Build publié dans Joueurs.';S.draft=newBuild();save();EDS.pub.fill()}
- catch(e){msg.textContent=e?.code==='auth'?'Connecte-toi avec Discord pour publier.':'Publication impossible. Réessaie.'}
+ catch(e){msg.textContent=e?.code==='auth'?'Connecte-toi pour publier.':'Publication impossible. Réessaie.'}
  finally{$('pub-go').disabled=false}}
 
 function cleanAcs(x,old){const o=newAcs();if(x&&typeof x==='object')ACC.forEach(([k])=>{const a=x[k];if(a&&typeof a==='object'){o[k]={rar:RAR.some(r=>r[0]===a.rar)?a.rar:'',stat:String(a.stat??'').slice(0,40),tier:(parseInt(a.tier)>=1&&parseInt(a.tier)<=10)?String(parseInt(a.tier)):'',val:String(a.val??'').slice(0,20),lines:[0,1,2].map(i=>{const x=Array.isArray(a.lines)?a.lines[i]:null;return{k:STATS.some(t=>t[0]===x?.k)?x.k:'',v:x?.v==null||x.v===''||!isFinite(Number(x.v))?'':String(Number(x.v)),r:RANKS.some(t=>t[0]===x?.r)?x.r:''}})}}});
@@ -925,7 +938,7 @@ const authorChip=b=>{if(!b.by)return '';const n=NAMES[b.by];return `<button clas
 const THUMB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2.3l-1.4 6A2 2 0 0 1 17.6 20H7"/></svg>';
 const voteBtn=id=>API()?`<button class="vote${VOTES.mine.has(id)?' on':''}" data-vote="${esc(id)}" aria-pressed="${VOTES.mine.has(id)}" aria-label="J'aime ce build">${THUMB}<span>${VOTES.counts[id]||0}</span></button>`:'';
 async function loadVotes(){if(!API())return;try{VOTES=await API().votes()}catch(e){}renderPlayers();if($('detail').classList.contains('on')&&lastOpen)openDetail(lastOpen);if($('prof').classList.contains('on')&&profOpen)openProfile(profOpen)}
-async function doVote(id,btn){const a=API();if(!a)return;await a.ready;if(!a.me){toast('Connecte-toi avec Discord pour voter.');a.login();return}if(a.banned){toast('Ton compte est banni : tu ne peux pas voter.');return}
+async function doVote(id,btn){const a=API();if(!a)return;await a.ready;if(!a.me){toast('Connecte-toi pour voter.');a.login();return}if(a.banned){toast('Ton compte est banni : tu ne peux pas voter.');return}
  const on=!VOTES.mine.has(id);on?VOTES.mine.add(id):VOTES.mine.delete(id);VOTES.counts[id]=Math.max(0,(VOTES.counts[id]||0)+(on?1:-1));
  document.querySelectorAll(`[data-vote="${CSS.escape(id)}"]`).forEach(b=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=VOTES.counts[id]});
  try{await a.vote(id,on)}catch(e){toast('Vote impossible, réessaie.');loadVotes()}}
@@ -988,7 +1001,7 @@ function showJV(){const r=S.jv==='rank';$('jList').hidden=r;$('jRank').hidden=!r
 /* avis */
 let fbKind='idee';
 $('fbKind').addEventListener('click',e=>{const b=e.target.closest('[data-fk]');if(!b)return;fbKind=b.dataset.fk;$('fbKind').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
-const openFb=async()=>{const a=API();if(!a)return;await a.ready;if(!a.me){toast('Connecte-toi avec Discord pour donner ton avis.');a.login();return}$('fbOut').textContent='';$('fbM').classList.add('on');$('fbMsg').focus()};
+const openFb=async()=>{const a=API();if(!a)return;await a.ready;if(!a.me){toast('Connecte-toi pour donner ton avis.');a.login();return}$('fbOut').textContent='';$('fbM').classList.add('on');$('fbMsg').focus()};
 $('fbBtn').onclick=openFb;$('fbCancel').onclick=()=>$('fbM').classList.remove('on');
 $('fbM').addEventListener('click',e=>{if(e.target.id==='fbM')$('fbM').classList.remove('on')});
 $('fbSend').onclick=async()=>{const m=$('fbMsg').value.trim();if(m.length<3){$('fbOut').textContent='Écris au moins quelques mots.';return}
