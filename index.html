@@ -339,6 +339,13 @@ details.acc summary::after{content:"";width:8px;height:8px;border-right:2px soli
 .pubauth{background:rgba(88,101,242,.12);border:1px solid rgba(88,101,242,.45);border-radius:12px;padding:12px 14px;margin:10px 0 0}
 .drop,.or{display:none!important}
 .tm{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.tm:last-child{border:0}.tm img,.tm .av{width:32px;height:32px;border-radius:50%;background:var(--card2);flex:none}.tm b{flex:1}
+.np-builds_delete [data-adel],.np-reports [data-aok]{display:none!important}
+.np-announce #annCard,.np-log #logCard{display:none!important}
+.pchk{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 2px 42px}
+.pchk label{display:flex;align-items:center;gap:6px;margin:0;color:var(--ink);font-size:14px;cursor:pointer;min-height:32px}
+.pchk input{width:18px;height:18px;accent-color:#c92e27}
+.pchk.ro label{cursor:default;opacity:.8}
+.tmw{padding:6px 0 10px;border-bottom:1px solid var(--line)}.tmw:last-child{border:0}.tmw .tm{border:0;padding:4px 0}
 .adm h3{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
 .arow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .arow:last-child{border-bottom:0}.arow .meta{font-size:13px;color:var(--mute)}
@@ -352,7 +359,8 @@ textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-rad
 </style>
 <section data-v="admin" class="adm">
   <h2>Panel admin</h2>
-  <p class="note" id="admWho" style="margin:0 0 14px"></p>
+  <p class="note" id="admWho" style="margin:0 0 6px"></p>
+  <p class="note" id="admPerms" style="margin:0 0 14px"></p>
   <div class="res" style="margin-bottom:14px">
     <div class="stat"><b id="admN">0</b><span>Builds publiés</span></div>
     <div class="stat m"><b id="admR">0</b><span>Builds signalés</span></div>
@@ -360,7 +368,7 @@ textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-rad
   </div>
   <div class="grid g2">
     <div class="card"><h3>Builds signalés <span class="badge" id="admRb">0</span></h3><div id="admRep"></div></div>
-    <div class="card"><h3>Annonces de l'accueil</h3>
+    <div class="card" id="annCard"><h3>Annonces de l'accueil</h3>
       <div class="grid" style="gap:10px">
         <div class="row"><div><label for="anVer">Version</label><input id="anVer" type="text" maxlength="20"></div><div><label for="anDate">Date</label><input id="anDate" type="text" maxlength="40"></div></div>
         <div><label for="anTitle">Titre</label><input id="anTitle" type="text" maxlength="80"></div>
@@ -371,7 +379,7 @@ textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-rad
   <div class="card" style="margin-top:14px"><h3>Tous les builds <input id="admQ" type="search" placeholder="Chercher un pseudo, une arme…" style="max-width:280px" aria-label="Chercher un build"></h3><div id="admAll"></div></div>
   <div class="grid g2" style="margin-top:14px">
     <div class="card"><h3>Équipe</h3><div id="admTeam"><p class="note">Chargement…</p></div></div>
-    <div class="card"><h3>Journal des actions</h3><div class="lg" id="admLog"><p class="note">Aucune action pour l'instant.</p></div></div>
+    <div class="card" id="logCard"><h3>Journal des actions</h3><div class="lg" id="admLog"><p class="note">Aucune action pour l'instant.</p></div></div>
   </div>
 </section>
 

@@ -15,7 +15,14 @@
   }
 
   const sb = window.supabase.createClient(CFG.url, CFG.anonKey, { auth: { persistSession: true, detectSessionInUrl: true } });
-  let session = null, me = null, isAdmin = false, isOwner = false;
+  let session = null, me = null, isAdmin = false, isOwner = false, perms = [];
+  const PERMS = [
+    ["builds_delete", "Supprimer des builds"],
+    ["reports", "Gérer les signalements"],
+    ["announce", "Modifier les annonces"],
+    ["log", "Voir le journal"],
+  ];
+  const permLabel = (p) => PERMS.find((x) => x[0] === p)?.[1] || p;
 
   const ready = (async () => {
     try { const { data } = await sb.auth.getSession(); session = data.session; } catch (e) { session = null; }
@@ -24,9 +31,17 @@
       me = { id: u.id, name: m.custom_claims?.global_name || m.full_name || m.name || "Joueur", avatar: m.avatar_url || "" };
       try { isAdmin = !!(await sb.rpc("is_admin")).data; } catch (e) {}
       try { isOwner = !!(await sb.rpc("is_owner")).data; } catch (e) {}
+      if (isAdmin) { try { perms = (await sb.rpc("my_perms")).data || []; } catch (e) { perms = []; } }
     }
+    applyPerms();
     renderAuth();
   })();
+
+  function applyPerms() {
+    PERMS.forEach(([p]) => document.documentElement.classList.toggle("np-" + p, !perms.includes(p)));
+    const el = $("admPerms");
+    if (el && isAdmin) el.textContent = isOwner ? "Tu as toutes les permissions." : "Tes permissions : " + (perms.length ? perms.map(permLabel).join(", ") : "aucune") + ".";
+  }
 
   /* ---------- Bouton de connexion ---------- */
   function renderAuth() {
@@ -71,7 +86,7 @@
     L.announce.forEach((f) => f.ok({ exists: !!data, data: () => data?.value || {} }));
   }
   async function emitLog() {
-    if (!isAdmin) return;
+    if (!isAdmin || !perms.includes("log")) return;
     const { data } = await sb.from("adminlog").select("id,by,what,t").order("t", { ascending: false }).limit(60);
     const rows = (data || []).map((r) => ({ id: String(r.id), d: { by: r.by, what: r.what, t: Date.parse(r.t) } }));
     L.log.forEach((f) => f.ok(snap(rows)));
@@ -150,42 +165,61 @@
   window.claude = { use: async (n) => (n === "db" ? db : n === "user" ? user : null) };
 
   /* ---------- Équipe (panel admin) ---------- */
+  const DEF = PERMS.map((p) => p[0]);
+  const chk = (uid, list, ro) => `<div class="pchk${ro ? " ro" : ""}">${PERMS.map(([p, l]) => `<label><input type="checkbox" data-perm="${p}" data-uid="${esc(uid)}"${list.includes(p) ? " checked" : ""}${ro ? " disabled" : ""}> ${l}</label>`).join("")}</div>`;
   async function renderTeam() {
     const box = $("admTeam"); if (!box || !isAdmin) return;
     const [a, p] = await Promise.all([
-      sb.from("admins").select("user_id,role,created_at"),
+      sb.from("admins").select("user_id,role,perms,created_at"),
       sb.from("profiles").select("id,name,avatar,created_at").order("created_at", { ascending: false }).limit(200),
     ]);
     const admins = a.data || [], profs = p.data || [], byId = Object.fromEntries(profs.map((x) => [x.id, x]));
     const av = (x) => (x?.avatar && /^https:\/\//.test(x.avatar) ? `<img src="${esc(x.avatar)}" alt="">` : `<span class="av"></span>`);
-    const adm = admins.sort((x, y) => (x.role === "owner" ? -1 : 1)).map((x) => {
-      const pr = byId[x.user_id];
-      return `<div class="tm">${av(pr)}<b>${esc(pr?.name || "Inconnu")}</b><span class="badge ok">${x.role === "owner" ? "Propriétaire" : "Admin"}</span>${isOwner && x.role !== "owner" ? `<button class="lnk d" data-rmadm="${esc(x.user_id)}">Retirer</button>` : ""}</div>`;
+    const adm = admins.sort((x) => (x.role === "owner" ? -1 : 1)).map((x) => {
+      const pr = byId[x.user_id], own = x.role === "owner";
+      return `<div class="tmw"><div class="tm">${av(pr)}<b>${esc(pr?.name || "Inconnu")}</b><span class="badge ok">${own ? "Propriétaire" : "Admin"}</span>${isOwner && !own ? `<button class="lnk d" data-rmadm="${esc(x.user_id)}">Retirer</button>` : ""}</div>
+        ${own ? `<p class="note" style="margin:0 0 0 42px">Toutes les permissions.</p>` : chk(x.user_id, Array.isArray(x.perms) ? x.perms : [], !isOwner)}</div>`;
     }).join("");
     const ids = new Set(admins.map((x) => x.user_id));
     const mem = profs.filter((x) => !ids.has(x.id));
     box.innerHTML = `${adm}
-      <p class="note" style="margin:14px 0 4px">${isOwner ? "Membres qui se sont déjà connectés avec Discord. Nomme-les admin en un clic :" : "Seul le propriétaire peut nommer ou retirer des admins."}</p>
+      <p class="note" style="margin:14px 0 4px">${isOwner ? "Coche ou décoche une permission : elle s'applique tout de suite. Pour nommer un nouvel admin, choisis un membre qui s'est déjà connecté avec Discord :" : "Seul le propriétaire peut nommer des admins et changer leurs permissions."}</p>
       ${isOwner ? `<input type="search" id="memQ" placeholder="Chercher un pseudo Discord…" aria-label="Chercher un membre" style="margin:6px 0">` : ""}
-      <div id="memList">${isOwner ? mem.map((x) => `<div class="tm" data-name="${esc((x.name || "").toLowerCase())}">${av(x)}<b>${esc(x.name || "Sans nom")}</b><button class="lnk" data-addadm="${esc(x.id)}">Nommer admin</button></div>`).join("") || '<p class="note">Personne d\'autre ne s\'est encore connecté. Demande à ton futur admin de cliquer sur « Connexion Discord ».</p>' : ""}</div>`;
+      <div id="memList">${isOwner ? mem.map((x) => `<div class="tmw" data-name="${esc((x.name || "").toLowerCase())}"><div class="tm">${av(x)}<b>${esc(x.name || "Sans nom")}</b><button class="lnk" data-pick="${esc(x.id)}">Nommer admin</button></div>
+        <div class="newperm" data-for="${esc(x.id)}" hidden><p class="note" style="margin:4px 0 0 42px">Choisis ses permissions :</p>${chk("new-" + x.id, DEF, false)}
+        <div style="margin:6px 0 0 42px;display:flex;gap:8px"><button class="btn gold" data-addadm="${esc(x.id)}" style="min-height:38px;padding:6px 14px">Confirmer</button><button class="btn" data-cancel="${esc(x.id)}" style="min-height:38px;padding:6px 14px">Annuler</button></div></div></div>`).join("") || '<p class="note">Personne d\'autre ne s\'est encore connecté. Demande à ton futur admin de cliquer sur « Connexion Discord ».</p>' : ""}</div>`;
     const q = $("memQ");
-    if (q) q.oninput = () => box.querySelectorAll("#memList .tm").forEach((r) => (r.hidden = !r.dataset.name.includes(q.value.toLowerCase())));
+    if (q) q.oninput = () => box.querySelectorAll("#memList .tmw").forEach((r) => (r.hidden = !r.dataset.name.includes(q.value.toLowerCase())));
   }
   async function logTeam(what) { try { await sb.from("adminlog").insert({ what }); emitLog(); } catch (e) {} }
+  const nameOf = (el) => el.closest(".tmw")?.querySelector("b")?.textContent || "";
+  document.addEventListener("change", async (e) => {
+    const t = e.target;
+    if (!t.dataset?.perm || !t.dataset.uid || t.dataset.uid.startsWith("new-") || !isOwner) return;
+    const wrap = t.closest(".pchk"), list = [...wrap.querySelectorAll("input:checked")].map((x) => x.dataset.perm);
+    wrap.querySelectorAll("input").forEach((x) => (x.disabled = true));
+    const { error } = await sb.from("admins").update({ perms: list }).eq("user_id", t.dataset.uid);
+    wrap.querySelectorAll("input").forEach((x) => (x.disabled = false));
+    if (error) { t.checked = !t.checked; return; }
+    logTeam(`a ${t.checked ? "donné" : "retiré"} la permission « ${permLabel(t.dataset.perm)} » à ${nameOf(t)}`);
+  });
   document.addEventListener("click", async (e) => {
     const t = e.target;
+    if (t.dataset?.pick) { const f = document.querySelector(`.newperm[data-for="${CSS.escape(t.dataset.pick)}"]`); if (f) { f.hidden = false; t.hidden = true; } }
+    if (t.dataset?.cancel) { const f = document.querySelector(`.newperm[data-for="${CSS.escape(t.dataset.cancel)}"]`); if (f) { f.hidden = true; f.closest(".tmw").querySelector("[data-pick]").hidden = false; } }
     if (t.dataset?.addadm) {
-      if (t.dataset.c !== "1") { t.dataset.c = "1"; t.textContent = "Confirmer ?"; return; }
+      const id = t.dataset.addadm, f = t.closest(".newperm");
+      const list = [...f.querySelectorAll("input:checked")].map((x) => x.dataset.perm);
       t.disabled = true;
-      const name = t.closest(".tm")?.querySelector("b")?.textContent || "";
-      const { error } = await sb.from("admins").insert({ user_id: t.dataset.addadm, role: "admin", added_by: me?.id });
-      if (error) { t.textContent = "Échec"; return; }
-      logTeam(`a nommé ${name} admin`); renderTeam();
+      const name = nameOf(t);
+      const { error } = await sb.from("admins").insert({ user_id: id, role: "admin", perms: list, added_by: me?.id });
+      if (error) { t.textContent = "Échec"; t.disabled = false; return; }
+      logTeam(`a nommé ${name} admin (${list.length ? list.map(permLabel).join(", ") : "aucune permission"})`); renderTeam();
     }
     if (t.dataset?.rmadm) {
       if (t.dataset.c !== "1") { t.dataset.c = "1"; t.textContent = "Confirmer ?"; return; }
       t.disabled = true;
-      const name = t.closest(".tm")?.querySelector("b")?.textContent || "";
+      const name = nameOf(t);
       const { error } = await sb.from("admins").delete().eq("user_id", t.dataset.rmadm);
       if (error) { t.textContent = "Échec"; return; }
       logTeam(`a retiré ${name} des admins`); renderTeam();
