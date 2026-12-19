@@ -290,6 +290,20 @@
     "Ici, dans Mon compte. Le pseudo choisi remplace ton nom Discord partout sur le site.": "Right here, in My account. The name you choose replaces your Discord name across the site.",
     "Les codes expirent vite. Préviens-nous avec le bouton Avis en haut du site.": "Codes expire fast. Let us know with the Feedback button at the top of the site.",
     "Non, c'est un site de fans, sans lien avec les créateurs du jeu. Rien n'est envoyé au jeu.": "No, it's a fan site with no link to the game's creators. Nothing is sent to the game.",
+    "Horreur": "Horror",
+    "Fantastique": "Fantasy",
+    "Nature": "Nature",
+    "Classique": "Classic",
+    "Vampire": "Vampire",
+    "Lave": "Lava",
+    "Sakura": "Sakura",
+    "Néon": "Neon",
+    "Émeraude": "Emerald",
+    "Océan": "Ocean",
+    "Ombre": "Shadow",
+    "Mise à jour 9 : couleurs du site": "Update 9: site colours",
+    "7 nouvelles couleurs : Vampire, Lave, Sakura, Néon, Émeraude, Océan et Ombre.": "7 new colours: Vampire, Lava, Sakura, Neon, Emerald, Ocean and Shadow.",
+    "Les 11 couleurs sont rangées par style : Horreur, Fantastique, Nature et Classique.": "The 11 colours are grouped by style: Horror, Fantasy, Nature and Classic.",
   };
 
   // Phrases avec des nombres ou des noms

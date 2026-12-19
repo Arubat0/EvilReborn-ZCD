@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#b3241f">
-<script>try{var P=JSON.parse(localStorage.getItem("evr.prefs")||"{}"),H=document.documentElement;if(/^(nuit|or|glace)$/.test(P.theme))H.dataset.th=P.theme;if(P.size==="s"||P.size==="l")H.classList.add("fs-"+P.size);if(P.calm)H.classList.add("calm")}catch(e){}</script>
+<script>try{var P=JSON.parse(localStorage.getItem("evr.prefs")||"{}"),H=document.documentElement;if(/^(nuit|or|glace|vampire|lave|sakura|neon|emeraude|ocean|ombre)$/.test(P.theme))H.dataset.th=P.theme;if(P.size==="s"||P.size==="l")H.classList.add("fs-"+P.size);if(P.calm)H.classList.add("calm")}catch(e){}</script>
 <title>EvilReborn ZCD</title>
 <link rel="icon" href="fav.png">
 <meta name="description" content="Builds, DPS, codes et raids pour Zombie Castle Defense (Roblox) : calcule ton DPS boss, compare tes builds et ceux des joueurs.">
@@ -25,13 +25,20 @@
 html[data-th=nuit]{--bg:#09070f;--card:#15111f;--card2:#1e1830;--line:#2e2545;--ink:#ece8f5;--mute:#958cab;--gold:#7b3fe4;--gold2:#4fd8e8;--gold3:#4d2299;--g1:123,63,228;--g2:79,216,232;--tint:#1c1230;--line2:#4a2f7a;--nav:#0d0a16}
 html[data-th=or]{--bg:#0b0906;--card:#19140d;--card2:#241d12;--line:#3a2f1c;--ink:#f2ead9;--mute:#a39780;--gold:#b8860b;--gold2:#ffd35a;--gold3:#7a5a08;--g1:184,134,11;--g2:255,211,90;--tint:#2a2010;--line2:#6b5220;--nav:#110d08}
 html[data-th=glace]{--bg:#06090e;--card:#0f1621;--card2:#172030;--line:#22314a;--ink:#e6eef8;--mute:#8a9bb3;--gold:#2f6fd6;--gold2:#7fd8ff;--gold3:#1d4a99;--g1:47,111,214;--g2:127,216,255;--tint:#101c2e;--line2:#2a4a7a;--nav:#080d15}
+html[data-th=vampire]{--bg:#0a0506;--card:#170a0d;--card2:#221013;--line:#3a1a20;--ink:#f3e8e6;--mute:#a08a8d;--gold:#7d0a1e;--gold2:#e8d4b0;--gold3:#4f0612;--g1:125,10,30;--g2:232,212,176;--tint:#260a10;--line2:#5e1622;--nav:#0e0607}
+html[data-th=lave]{--bg:#0d0805;--card:#1c120b;--card2:#281a10;--line:#402917;--ink:#f6ebe2;--mute:#ad9480;--gold:#e0521b;--gold2:#ffb347;--gold3:#9a3510;--g1:224,82,27;--g2:255,179,71;--tint:#2e170a;--line2:#7a3a17;--nav:#130b06}
+html[data-th=sakura]{--bg:#0e070b;--card:#1c0f16;--card2:#28151f;--line:#3e2130;--ink:#f8e8ef;--mute:#b08e9e;--gold:#d63a7a;--gold2:#ffb3d1;--gold3:#962553;--g1:214,58,122;--g2:255,179,209;--tint:#2c1020;--line2:#7a2a50;--nav:#13090f}
+html[data-th=neon]{--bg:#07060d;--card:#120f1f;--card2:#1a1630;--line:#2b2550;--ink:#f0eeff;--mute:#9892c0;--gold:#e0218a;--gold2:#21e6ff;--gold3:#9a1460;--g1:224,33,138;--g2:33,230,255;--tint:#1c0f2c;--line2:#5a2a8a;--nav:#0a0814}
+html[data-th=emeraude]{--bg:#050b08;--card:#0e1a14;--card2:#15241c;--line:#20382b;--ink:#e6f4ec;--mute:#8aa597;--gold:#138a5a;--gold2:#6ff0b4;--gold3:#0b5c3b;--g1:19,138,90;--g2:111,240,180;--tint:#0f2219;--line2:#22603f;--nav:#07100c}
+html[data-th=ocean]{--bg:#050b0d;--card:#0d181c;--card2:#132229;--line:#1d343d;--ink:#e4f3f5;--mute:#86a4ab;--gold:#0e8f9a;--gold2:#5ef2d6;--gold3:#08606a;--g1:14,143,154;--g2:94,242,214;--tint:#0b2027;--line2:#1d5a66;--nav:#071013}
+html[data-th=ombre]{--bg:#080808;--card:#141414;--card2:#1d1d1d;--line:#2e2e2e;--ink:#f0f0f0;--mute:#9a9a9a;--gold:#5c5c5c;--gold2:#ececec;--gold3:#3a3a3a;--g1:92,92,92;--g2:236,236,236;--tint:#1c1c1c;--line2:#4a4a4a;--nav:#0c0c0c}
 html.fs-s{zoom:.9}html.fs-l{zoom:1.12}
 html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:radial-gradient(ellipse 120% 60% at 50% -10%,var(--tint) 0,transparent 70%) fixed,var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 h1,h2,h3{line-height:1.08;margin:0;font-weight:700}
-.bgimg{position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(12,7,8,.5),rgba(12,7,8,.82) 45%,rgba(12,7,8,.95)),url(bg.jpg) center top/cover;filter:saturate(1.1)}
+.bgimg{position:fixed;inset:0;z-index:-1;background:linear-gradient(color-mix(in srgb,var(--bg) 50%,transparent),color-mix(in srgb,var(--bg) 82%,transparent) 45%,color-mix(in srgb,var(--bg) 95%,transparent)),url(bg.jpg) center top/cover;filter:saturate(1.1)}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -41,7 +48,7 @@ button,input,select{font:inherit;color:inherit}
 <div class="bgimg" aria-hidden="true"></div>
 
 <style>
-header{position:sticky;top:0;z-index:5;background:rgba(12,7,8,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top) 0 0}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top) 0 0}
 .bar{max-width:980px;margin:auto;display:flex;align-items:center;gap:12px;padding:12px 16px}
 .logo{font-weight:800;font-size:22px;letter-spacing:.5px}.logo small{color:var(--gold2);font-size:14px;font-weight:600;margin-left:6px}
 .bar .sp{flex:1}
@@ -50,7 +57,7 @@ header{position:sticky;top:0;z-index:5;background:rgba(12,7,8,.92);backdrop-filt
 .pass.on{color:var(--gold2);border-color:var(--line2);background:var(--tint)}
 main{max-width:980px;margin:auto;padding:20px 16px}
 section[data-v]{display:none}section[data-v].on{display:block}
-.card{background:rgba(26,16,18,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card{background:color-mix(in srgb,var(--card) 86%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:18px}
 .grid{display:grid;gap:14px}
 @media(min-width:760px){.g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 label{display:block;font-size:14px;color:var(--mute);margin-bottom:5px}
@@ -86,7 +93,7 @@ h2{font-size:28px;margin-bottom:6px}h3{font-size:18px;margin-bottom:12px}
 .news ul{padding-left:20px;margin:8px 0 0}
 </style>
 <section data-v="accueil" class="on">
-  <style>.banner{position:relative;display:flex;align-items:flex-end;gap:16px;min-height:clamp(180px,34vw,300px);padding:20px;margin-bottom:16px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(transparent 30%,rgba(12,7,8,.92)),url(bg.jpg) center 35%/cover}
+  <style>.banner{position:relative;display:flex;align-items:flex-end;gap:16px;min-height:clamp(180px,34vw,300px);padding:20px;margin-bottom:16px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(transparent 30%,color-mix(in srgb,var(--bg) 92%,transparent)),url(bg.jpg) center 35%/cover}
   .banner img{width:clamp(64px,12vw,96px);height:auto;border-radius:14px;box-shadow:0 0 0 1px #5a1a12,0 0 24px rgba(var(--g2),.35)}
   .banner h1{font-size:clamp(30px,6vw,48px);text-shadow:0 2px 12px #000}.banner p{margin:4px 0 0;color:#d8cfc9;text-shadow:0 1px 6px #000}</style>
   <div class="banner"><img src="logo.jpg" alt="" width="96" height="96"><div><h1>EvilReborn ZCD</h1><p>Builds, DPS et gains de raid pour Zombie Castle Defense.</p></div></div>
@@ -134,14 +141,14 @@ h2{font-size:28px;margin-bottom:6px}h3{font-size:18px;margin-bottom:12px}
 .rar{display:flex;align-items:center;gap:10px;margin-top:10px}
 .dot{width:12px;height:12px;border-radius:3px;flex:none;display:inline-block}
 .accs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
-.acc{background:rgba(12,7,8,.6);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px}
+.acc{background:color-mix(in srgb,var(--bg) 60%,transparent);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px}
 .acc.on{border-left-color:var(--rc,var(--gold2))}
 .ah{display:flex;align-items:center;gap:8px}.ah svg{width:22px;height:22px;fill:none;stroke:var(--mute);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.acc.on .ah svg{stroke:var(--gold2)}
 .al{display:grid;gap:6px}.ln{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 78px;gap:6px}.ln select,.ln input{padding:9px 7px;font-size:15px}.rk{font-weight:700;text-align:center}
 .cv{display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--gold2);border:1px solid var(--line);border-radius:10px;min-height:44px;font-variant-numeric:tabular-nums}
 .cdesc{font-size:13px}
 .runes{display:grid;gap:8px}
-.rune{display:grid;grid-template-columns:28px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.3fr);gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-left:3px solid var(--line);border-radius:12px;background:rgba(12,7,8,.6)}
+.rune{display:grid;grid-template-columns:28px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.3fr);gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-left:3px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--bg) 60%,transparent)}
 .rune.on{border-left-color:var(--rc,var(--gold2))}
 .rune .rn{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:var(--card2);color:var(--mute)}.rune.on .rn{color:var(--gold2)}
 .rune input,.rune select{padding:9px 8px}
@@ -205,7 +212,7 @@ details.acc summary::after{content:"";width:8px;height:8px;border-right:2px soli
   <style>
   .mbh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
   .mbl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
-  .mb{position:relative;text-align:left;background:rgba(12,7,8,.6);border:1px solid var(--line);border-radius:12px;padding:12px 12px 10px;cursor:pointer;color:var(--ink);font:inherit;display:grid;gap:4px;min-height:96px}
+  .mb{position:relative;text-align:left;background:color-mix(in srgb,var(--bg) 60%,transparent);border:1px solid var(--line);border-radius:12px;padding:12px 12px 10px;cursor:pointer;color:var(--ink);font:inherit;display:grid;gap:4px;min-height:96px}
   .mb:hover{border-color:var(--line2)}.mb.on{border-color:var(--gold2);box-shadow:0 0 0 1px var(--gold2) inset;background:rgba(var(--g2),.06)}
   .mb .nm{font-weight:700;font-size:16px;padding-right:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .mb .sub{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
@@ -433,7 +440,7 @@ nav button.nw{position:relative}nav button.nw::after{content:"";position:absolut
 .pff{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pff label{font-size:13px;color:var(--mute);display:grid;gap:4px}
 .srow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
 .set .seg button{padding:7px 11px}
-.ths{display:flex;gap:8px;flex-wrap:wrap}.ths button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;background:linear-gradient(135deg,var(--a) 0 50%,var(--b) 50% 100%)}.ths button.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--gold2)}
+.thg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin-top:10px}.thg h5{margin:0 0 6px;font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.6px}.ths{display:flex;gap:8px;flex-wrap:wrap}.ths button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;background:linear-gradient(135deg,var(--a) 0 50%,var(--b) 50% 100%)}.ths button.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--gold2)}
 .tgl{position:relative;width:50px;height:28px;border-radius:99px;border:1px solid var(--line);background:var(--bg);cursor:pointer;flex:none;padding:0}.tgl::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--mute);transition:left .15s}.tgl[aria-checked=true]{background:rgba(var(--g2),.25);border-color:var(--gold2)}.tgl[aria-checked=true]::after{left:25px;background:var(--gold2)}
 .set select{width:auto;min-width:180px}
 .dcj{text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#5865f2;border-color:#5865f2;color:#fff}
@@ -451,11 +458,7 @@ nav button.nw{position:relative}nav button.nw::after{content:"";position:absolut
   </div>
   <div class="card">
     <h3 class="sgh"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Affichage</h3>
-    <div class="set"><div>Couleur du site<div class="note" id="thName">Sang toxique</div></div><div class="ths" id="thSet">
-      <button data-th="" style="--a:#b3241f;--b:#8fe04a" aria-label="Sang toxique" title="Sang toxique"></button>
-      <button data-th="nuit" style="--a:#7b3fe4;--b:#4fd8e8" aria-label="Nuit violette" title="Nuit violette"></button>
-      <button data-th="or" style="--a:#b8860b;--b:#ffd35a" aria-label="Or royal" title="Or royal"></button>
-      <button data-th="glace" style="--a:#2f6fd6;--b:#7fd8ff" aria-label="Glace" title="Glace"></button></div></div>
+    <div class="set" style="display:block"><div>Couleur du site <span class="note" id="thName">Sang toxique</span></div><div id="thSet" class="thg"></div></div>
     <div class="set"><div>Format des nombres<div class="note" id="numEx">Exemple : 8,6 B</div></div><div class="seg" id="numSet"><button data-num="short">Court</button><button data-num="full">Complet</button></div></div>
     <div class="set"><div>Taille du texte</div><div class="seg" id="fsSet"><button data-fs="s">Petit</button><button data-fs="m">Normal</button><button data-fs="l">Grand</button></div></div>
     <div class="set"><div>Moins d'animations<div class="note">Plus fluide sur les téléphones lents</div></div><button class="tgl" id="calmSet" role="switch" aria-checked="false" aria-label="Moins d'animations"></button></div>
@@ -1369,8 +1372,9 @@ async function initAdmin(db){const u=await window.claude?.use?.('user').catch(()
  try{db.collection('adminlog').orderBy('t','desc').limit(60).onSnapshot(sn=>{logs=sn.docs.map(d=>{const x=d.data();return{by:String(x.by||''),what:String(x.what||''),t:Number(x.t)||0}});renderAdmin()},()=>{})}catch(e){}
  renderAdmin();loadAdmin2()}
 /* ---------- Mise à jour 4 : onglet Réglages ---------- */
-var CHANGES_V=8;
+var CHANGES_V=9;
 const CHANGES=[
+ [9,'Mise à jour 9 : couleurs du site',['7 nouvelles couleurs : Vampire, Lave, Sakura, Néon, Émeraude, Océan et Ombre.','Les 11 couleurs sont rangées par style : Horreur, Fantastique, Nature et Classique.']],
  [8,'Mise à jour 8 : Réglages',['Mon compte : choisis ton pseudo, ajoute ton pseudo Roblox et vois tes stats.','4 couleurs pour le site : Sang toxique, Nuit violette, Or royal et Glace.','Format des nombres court ou complet, taille du texte et moins d\'animations.','Choix de l\'onglet ouvert au lancement du site.','Aide, notes de version et lien du serveur Discord.']],
  [7,'Mise à jour 7 : partage et communauté',['Mes builds enregistrés dans ton compte, sur tous tes appareils.','Bouton « Partager » : un lien qui ouvre directement la fiche d\'un build.','Commentaires sous chaque build.','Nouvel onglet Codex : les 16 cores, leur effet et leur valeur à chaque tier.','Point vert sur Codes quand un nouveau code arrive.','Aperçu du site avec son image quand on colle le lien sur Discord.','Protection contre le spam : publications, commentaires, avis et signalements limités.','Admin : compteur de visites et sauvegarde des données du site.']],
  [6,'Mise à jour 6 : Mes builds',['Enregistre jusqu\'à 30 builds et passe de l\'un à l\'autre.','Renommer, dupliquer ou supprimer un build.','Bouton « Publier le build » directement sous Mon build.','L\'onglet Publier est remplacé par ce bouton.']],
@@ -1388,7 +1392,8 @@ const FAQ=[
  ['Comment changer mon pseudo ?','Ici, dans Mon compte. Le pseudo choisi remplace ton nom Discord partout sur le site.'],
  ['Un code ne marche pas ?','Les codes expirent vite. Préviens-nous avec le bouton Avis en haut du site.'],
  ['Le site est-il officiel ?','Non, c\'est un site de fans, sans lien avec les créateurs du jeu. Rien n\'est envoyé au jeu.']];
-const TH={'':['Sang toxique','#b3241f'],nuit:['Nuit violette','#7b3fe4'],or:['Or royal','#b8860b'],glace:['Glace','#2f6fd6']};
+const TH={'':['Sang toxique','#b3241f','#8fe04a'],vampire:['Vampire','#7d0a1e','#e8d4b0'],lave:['Lave','#e0521b','#ffb347'],nuit:['Nuit violette','#7b3fe4','#4fd8e8'],sakura:['Sakura','#d63a7a','#ffb3d1'],neon:['Néon','#e0218a','#21e6ff'],emeraude:['Émeraude','#138a5a','#6ff0b4'],ocean:['Océan','#0e8f9a','#5ef2d6'],glace:['Glace','#2f6fd6','#7fd8ff'],or:['Or royal','#b8860b','#ffd35a'],ombre:['Ombre','#5c5c5c','#ececec']};
+const TH_G=[['Horreur',['','vampire','lave']],['Fantastique',['nuit','sakura','neon']],['Nature',['emeraude','ocean','glace']],['Classique',['or','ombre']]];
 const INV_RE=/^https:\/\/(discord\.gg|discord\.com\/invite)\/[\w-]{2,40}\/?$/;
 const savePrefs=()=>{try{localStorage.setItem('evr.prefs',JSON.stringify(PREF))}catch(e){}};
 function applyPrefs(){const H=document.documentElement,t=TH[PREF.theme]?PREF.theme:'';if(t)H.dataset.th=t;else delete H.dataset.th;
@@ -1398,6 +1403,7 @@ function newChg(){try{return (+localStorage.getItem('evr.chg')||0)<CHANGES_V}cat
 function seeChg(){try{localStorage.setItem('evr.chg',CHANGES_V)}catch(e){}renderNav()}
 let chgAll=false;
 function renderPrefs(){const t=TH[PREF.theme]?PREF.theme:'';
+ if(!$('thSet').children.length)$('thSet').innerHTML=TH_G.map(g=>`<div><h5>${g[0]}</h5><div class="ths">${g[1].map(k=>`<button type="button" data-th="${k}" style="--a:${TH[k][1]};--b:${TH[k][2]}" aria-label="${TH[k][0]}" title="${TH[k][0]}"></button>`).join('')}</div></div>`).join('');
  document.querySelectorAll('#thSet [data-th]').forEach(b=>{b.classList.toggle('on',b.dataset.th===t);b.setAttribute('aria-pressed',b.dataset.th===t)});$('thName').textContent=TH[t][0];
  document.querySelectorAll('#numSet [data-num]').forEach(b=>b.classList.toggle('on',b.dataset.num===(PREF.num==='full'?'full':'short')));$('numEx').textContent='Exemple : '+big(8.6e9);
  document.querySelectorAll('#fsSet [data-fs]').forEach(b=>b.classList.toggle('on',b.dataset.fs===(PREF.size||'m')));
