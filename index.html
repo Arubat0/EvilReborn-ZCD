@@ -131,6 +131,7 @@ h2{font-size:28px;margin-bottom:6px}h3{font-size:18px;margin-bottom:12px}
 .f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px}
 .stats{margin-top:12px}
 .sr{display:grid;grid-template-columns:minmax(0,1fr) 150px;align-items:center;gap:10px;padding:5px 0}
+.rng{display:flex;align-items:center;gap:6px}.rng input{min-width:0}.rng span{color:var(--mute);font-size:14px}
 .sr label{margin:0;color:var(--ink);font-size:15px}
 .u{position:relative}.u input{text-align:right;padding-right:42px}
 .u i{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;color:var(--mute);pointer-events:none}
@@ -340,7 +341,7 @@ nav button.nw{position:relative}nav button.nw::after{content:"";position:absolut
       <div class="grid">
         <div><label for="rName">Nom</label><input id="rName" type="text" placeholder="ex. P T5"></div>
         <div class="row">
-          <div><label for="rMark" style="display:flex;align-items:center;gap:6px" data-b="mark" data-s="20">Marques de raid par tour</label><input id="rMark" type="number" min="0" step="1" inputmode="numeric"></div>
+          <div><label for="rMark" style="display:flex;align-items:center;gap:6px" data-b="mark" data-s="20">Marques de raid par tour</label><div class="rng"><input id="rMark" type="number" min="0" step="1" inputmode="numeric" placeholder="min" aria-label="Marques de raid par tour, minimum"><span>à</span><input id="rMarkMax" type="number" min="0" step="1" inputmode="numeric" placeholder="max" aria-label="Marques de raid par tour, maximum (facultatif)"></div></div>
           <div><label for="rCore" style="display:flex;align-items:center;gap:6px" data-b="core" data-s="20">Noyaux par tour</label><input id="rCore" type="number" min="0" step="0.1" inputmode="decimal"></div>
         </div>
         <div><label for="rBase">Ces gains sont…</label>
@@ -742,10 +743,11 @@ function load(d){S=Object.assign(def(),d&&typeof d==='object'?d:{});
  if(!d||!Object.keys(d).length){try{const j=localStorage.getItem(KEY);if(j)S=Object.assign(def(),JSON.parse(j))}catch(e){}}
  if(location.hash){let t=location.hash.slice(1);if(/^b-[\w-]{1,60}$/.test(t)){window.EVR_PENDING=t.slice(2);t='joueurs'}if(t==='historique')t='raid';if(t==='publier')t='build';if(TABS.some(x=>x[0]===t)||t==='admin')S.tab=t}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-const raid=()=>S.raids.find(r=>r.id===S.cur)||S.raids[0]||{id:null,name:'',mark:0,core:0,base:'screen',sec:0};
+const raid=()=>S.raids.find(r=>r.id===S.cur)||S.raids[0]||{id:null,name:'',mark:0,markMax:0,core:0,base:'screen',sec:0};
+const rngTxt=(lo,hi,d=1)=>hi>lo?fmt(lo,d)+' – '+fmt(hi,d):fmt(lo,d);
 function mult(r){const pass=S.passes.raid?2:1;const fromScreen=r.base==='screen';return (fromScreen?1:pass)*(+S.boost||1)}
-function calc(r,runs){const m=mult(r);const mk=(+r.mark||0)*m,co=(+r.core||0)*m,sec=+r.sec||0;
- return{mk,co,sec,tm:mk*runs,tc:co*runs,ts:sec*runs,mh:sec?mk*3600/sec:0,ch:sec?co*3600/sec:0}}
+function calc(r,runs){const m=mult(r);const lo=(+r.mark||0)*m,hi=Math.max(lo,(+r.markMax||0)*m),mk=(lo+hi)/2,co=(+r.core||0)*m,sec=+r.sec||0;
+ return{mk,lo,hi,co,sec,tm:mk*runs,tmLo:lo*runs,tmHi:hi*runs,tc:co*runs,ts:sec*runs,mh:sec?mk*3600/sec:0,mhLo:sec?lo*3600/sec:0,mhHi:sec?hi*3600/sec:0,ch:sec?co*3600/sec:0}}
 
 function renderPasses(){
  const btns=PASSES.map(p=>`<button type="button" data-p="${p[0]}" class="${S.passes[p[0]]?'on':''}" aria-pressed="${!!S.passes[p[0]]}">${badge(p[0],44)}<b>${p[1]}</b><span>${p[2]}</span></button>`).join('');
@@ -759,39 +761,40 @@ function renderNav(){const T=ADMIN?[...TABS,['admin','Admin','shield2']]:TABS;$(
 function go(t){S.tab=t;if(t==='codes')seeCodes();if(t==='codex')renderCodex();if(t==='reglages')renderSettings();if(t==='admin'){loadCR();loadNext()}if(t==='accueil'){renderDc();setTimeout(seeChg,4000)}if(t==='admin')renderDc();try{history.replaceState(null,'','#'+t)}catch(e){}renderNav();save();scrollTo(0,0)}
 
 function fillRaid(){const r=raid();
- $('rName').value=r.name;$('rMark').value=r.mark;$('rCore').value=r.core;$('rBase').value=r.base;
+ $('rName').value=r.name;$('rMark').value=r.mark;$('rMarkMax').value=r.markMax||'';$('rCore').value=r.core;$('rBase').value=r.base;
  $('rMin').value=Math.floor((r.sec||0)/60);$('rSec').value=(r.sec||0)%60;
  $('sRuns').value=S.runs;$('sBoost').value=S.boost;}
 function renderChips(){
  $('chips').innerHTML=S.raids.map(r=>`<button class="chip ${r.id===raid().id?'on':''}" data-r="${esc(r.id)}">${esc(r.name||'Sans nom')}</button>`).join('')||'<span class="note">Aucun raid enregistré : remplis le formulaire puis « Enregistrer ce raid ».</span>';
 }
 function readRaid(){const r=raid();if(!r.id)return r;
- r.name=$('rName').value.trim();r.mark=+$('rMark').value||0;r.core=+$('rCore').value||0;r.base=$('rBase').value;
+ r.name=$('rName').value.trim();r.mark=+$('rMark').value||0;r.markMax=+$('rMarkMax').value||0;r.core=+$('rCore').value||0;r.base=$('rBase').value;
  r.sec=(+$('rMin').value||0)*60+(+$('rSec').value||0);return r}
 function renderCalc(){
  const r=raid();S.runs=Math.max(1,Math.round(+$('sRuns').value||1));S.boost=Math.max(1,+$('sBoost').value||1);
  const c=calc(r,S.runs);
  const parts=[];if(r.base==='base'&&S.passes.raid)parts.push('2x Raid');if(r.base==='screen'&&S.passes.raid)parts.push('2x Raid déjà compté à l\'écran');if(S.boost>1)parts.push('bonus ×'+fmt(S.boost,2));
  $('multTxt').textContent='×'+fmt(mult(r),2)+(parts.length?' · '+parts.join(' · '):'');
- $('oMark').textContent=fmt(c.tm,1);$('oCore').textContent=fmt(c.tc,1);$('oTime').textContent=dur(c.ts);
- $('oMh').textContent=fmt(c.mh,1);$('oCh').textContent=fmt(c.ch,1);
+ $('oMark').textContent=rngTxt(c.tmLo,c.tmHi);$('oMark').style.fontSize=c.tmHi>c.tmLo?'clamp(18px,2.2vw,24px)':'';$('oMark').style.whiteSpace=c.tmHi>c.tmLo?'nowrap':'';$('oCore').textContent=fmt(c.tc,1);$('oTime').textContent=dur(c.ts);
+ $('oMh').textContent=rngTxt(c.mhLo,c.mhHi);$('oCh').textContent=fmt(c.ch,1);
  renderHome();renderGoal();
 }
 function renderHome(){
- $('hRaids').innerHTML=S.raids.length?S.raids.map(x=>{const k=calc(x,1);return `<button class="btn" data-r="${esc(x.id)}" data-open style="display:flex;justify-content:space-between;gap:10px;text-align:left;flex-wrap:wrap"><span>${esc(x.name||'Sans nom')}</span><span class="note">${fmt(k.mh,0)} Marques/h · ${fmt(k.ch,1)} Noyaux/h</span></button>`}).join(''):'<p class="note" style="margin:0">Aucun raid pour l\'instant.</p>';
+ $('hRaids').innerHTML=S.raids.length?S.raids.map(x=>{const k=calc(x,1);return `<button class="btn" data-r="${esc(x.id)}" data-open style="display:flex;justify-content:space-between;gap:10px;text-align:left;flex-wrap:wrap"><span>${esc(x.name||'Sans nom')}</span><span class="note">${rngTxt(k.mhLo,k.mhHi,0)} Marques/h · ${fmt(k.ch,1)} Noyaux/h</span></button>`}).join(''):'<p class="note" style="margin:0">Aucun raid pour l\'instant.</p>';
  $('sampleNote').style.display=S.raids.some(x=>x.sample)?'':'none';
 }
-function goalLine(have,want,per,sec,bar,txt,label){
+function goalLine(have,want,per,sec,bar,txt,label,lo,hi){
  const left=Math.max(0,want-have),pct=want>0?Math.min(100,have/want*100):0;$(bar).style.width=pct+'%';
  if(want<=0){$(txt).textContent='Indique un total visé.';return 0}
  if(!left){$(txt).innerHTML='<b style="color:var(--ok)">Objectif atteint.</b>';return 0}
  if(!per){$(txt).textContent=`Il manque ${fmt(left)} ${label}, mais ce raid n'en donne pas.`;return Infinity}
- const n=Math.ceil(left/per);$(txt).innerHTML=`Il manque <b>${fmt(left)}</b> ${label} : <b>${fmt(n)} tours</b>, environ <b>${dur(n*sec)}</b>.`;return n}
+ const n=Math.ceil(left/per);if(hi>lo&&lo>0){const a=Math.ceil(left/hi),b=Math.ceil(left/lo);$(txt).innerHTML=`Il manque <b>${fmt(left)}</b> ${label} : entre <b>${fmt(a)} et ${fmt(b)} tours</b>, environ <b>${dur(n*sec)}</b> en moyenne.`;return n}
+ $(txt).innerHTML=`Il manque <b>${fmt(left)}</b> ${label} : <b>${fmt(n)} tours</b>, environ <b>${dur(n*sec)}</b>.`;return n}
 let need=0;
 function renderGoal(){const g=S.goal,r=raid(),c=calc(r,1);
  g.mh=+$('gMhave').value||0;g.mw=+$('gMwant').value||0;g.ch=+$('gChave').value||0;g.cw=+$('gCwant').value||0;
  $('gRaid').textContent=r.name||'ton raid';
- const a=goalLine(g.mh,g.mw,c.mk,r.sec,'gMbar','gMtxt','Marques de raid'),b=goalLine(g.ch,g.cw,c.co,r.sec,'gCbar','gCtxt','Noyaux');
+ const a=goalLine(g.mh,g.mw,c.mk,r.sec,'gMbar','gMtxt','Marques de raid',c.lo,c.hi),b=goalLine(g.ch,g.cw,c.co,r.sec,'gCbar','gCtxt','Noyaux');
  need=Math.max(a,b);
  $('gAll').innerHTML=need===Infinity?'Ce raid ne permet pas d\'atteindre les deux objectifs.':need?`<b style="color:var(--gold2)">${fmt(need)} tours</b> · ${dur(need*(r.sec||0))} de jeu`:'Rien à farmer : tout est atteint.';
  $('gUse').style.display=need&&need!==Infinity?'':'none';save();
@@ -812,12 +815,12 @@ document.addEventListener('click',e=>{
 });
 $('wGo').onclick=()=>{if($('wSample').checked&&!S.raids.length){S.raids=SAMPLE.map(x=>({...x}));S.cur='s1'}S.welcomed=true;all();save()};
 $('reWelcome').onclick=()=>{$('welcome').classList.add('on')};
-['rName','rMark','rCore','rBase','rMin','rSec'].forEach(i=>$(i).addEventListener('input',()=>{const r=readRaid();if(r.id)r.sample=0;renderChips();renderCalc();save()}));
+['rName','rMark','rMarkMax','rCore','rBase','rMin','rSec'].forEach(i=>$(i).addEventListener('input',()=>{const r=readRaid();if(r.id)r.sample=0;renderChips();renderCalc();save()}));
 ['sRuns','sBoost'].forEach(i=>$(i).addEventListener('input',()=>{renderCalc();save()}));
 ['gMhave','gMwant','gChave','gCwant'].forEach(i=>$(i).addEventListener('input',renderGoal));
-$('saveRaid').onclick=()=>{const r=raid();if(r.id){readRaid();}else{const n={id:'r'+Date.now(),name:'',mark:0,core:0,base:'screen',sec:0};S.raids.push(n);S.cur=n.id;readRaid()}
+$('saveRaid').onclick=()=>{const r=raid();if(r.id){readRaid();}else{const n={id:'r'+Date.now(),name:'',mark:0,markMax:0,core:0,base:'screen',sec:0};S.raids.push(n);S.cur=n.id;readRaid()}
  const cur=raid();if(!cur.name)cur.name='Raid '+S.raids.length;renderChips();fillRaid();renderCalc();save();$('saveRaid').textContent='Enregistré';setTimeout(()=>$('saveRaid').textContent='Enregistrer ce raid',1200)};
-$('newRaid').onclick=()=>{readRaid();const n={id:'r'+Date.now(),name:'',mark:0,core:0,base:'screen',sec:0};S.raids.push(n);S.cur=n.id;renderChips();fillRaid();renderCalc();save();$('rName').focus()};
+$('newRaid').onclick=()=>{readRaid();const n={id:'r'+Date.now(),name:'',mark:0,markMax:0,core:0,base:'screen',sec:0};S.raids.push(n);S.cur=n.id;renderChips();fillRaid();renderCalc();save();$('rName').focus()};
 $('delRaid').onclick=()=>{const r=raid();if(!r.id)return;S.raids=S.raids.filter(x=>x.id!==r.id);S.cur=S.raids[0]?.id||null;renderChips();fillRaid();renderCalc();save()};
 $('logBtn').onclick=()=>{const r=readRaid(),c=calc(r,S.runs);S.hist.unshift({t:Date.now(),name:r.name||'Raid',n:S.runs,m:c.tm,c:c.tc,s:c.ts});renderHist();save();$('logBtn').textContent='Ajouté à l\'historique';setTimeout(()=>$('logBtn').textContent='Ajouter à l\'historique',1200)};
 $('gUse').onclick=()=>{if(need&&need!==Infinity){S.runs=need;fillRaid();renderCalc();save();go('raid')}};
@@ -1399,8 +1402,9 @@ async function initAdmin(db){const u=await window.claude?.use?.('user').catch(()
  try{db.collection('adminlog').orderBy('t','desc').limit(60).onSnapshot(sn=>{logs=sn.docs.map(d=>{const x=d.data();return{by:String(x.by||''),what:String(x.what||''),t:Number(x.t)||0}});renderAdmin()},()=>{})}catch(e){}
  renderAdmin();loadAdmin2()}
 /* ---------- Mise à jour 4 : onglet Réglages ---------- */
-var CHANGES_V=11;
+var CHANGES_V=12;
 const CHANGES=[
+ [12,'Mise à jour 12 : fourchette de Marques',['Raid : indique un minimum et un maximum de Marques de raid par tour.','Les Marques de la session et les Marques par heure s\'affichent en fourchette. L\'objectif donne un nombre de tours minimum et maximum.']],
  [11,'Mise à jour 11 : communauté',['Favoris : garde les builds des autres joueurs avec l\'étoile.','Suis tes joueurs préférés et retrouve leurs builds dans le filtre « Abonnements ».','Compare 2 builds côte à côte, stat par stat.','Tier list des armes votée par les joueurs, dans l\'onglet Joueurs.','Build de la semaine sur l\'Accueil.','Badges sur le profil des joueurs.','Recherche dans tout le site : joueurs, builds, cores et codes (Ctrl + K).','Signaler un commentaire aux admins.','Admin : annonces programmées à une date choisie.']],
  [10,'Mise à jour 10 : accueil',['Le lien du serveur Discord et les nouveautés du site sont maintenant sur l\'Accueil.','Le résumé du raid quitte l\'Accueil : le calculateur reste dans l\'onglet Raid.']],
  [9,'Mise à jour 9 : couleurs du site',['7 nouvelles couleurs : Vampire, Lave, Sakura, Néon, Émeraude, Océan et Ombre.','Les 11 couleurs sont rangées par style : Horreur, Fantastique, Nature et Classique.']],

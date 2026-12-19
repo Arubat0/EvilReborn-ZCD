@@ -389,10 +389,22 @@
     "Recherche dans tout le site : joueurs, builds, cores et codes (Ctrl + K).": "Search the whole site: players, builds, cores and codes (Ctrl + K).",
     "Signaler un commentaire aux admins.": "Report a comment to the admins.",
     "Admin : annonces programmées à une date choisie.": "Admin: announcements scheduled for a chosen date.",
+    "à": "to",
+    "min": "min",
+    "max": "max",
+    "Marques de raid par tour, minimum": "Raid Marks per run, minimum",
+    "Marques de raid par tour, maximum (facultatif)": "Raid Marks per run, maximum (optional)",
+    "Marques de raid : entre": "Raid Marks: between",
+    "en moyenne.": "on average.",
+    "Mise à jour 12 : fourchette de Marques": "Update 12: Marks range",
+    "Raid : indique un minimum et un maximum de Marques de raid par tour.": "Raid: enter a minimum and a maximum of Raid Marks per run.",
+    "Les Marques de la session et les Marques par heure s'affichent en fourchette. L'objectif donne un nombre de tours minimum et maximum.": "Session Marks and Marks per hour are shown as a range. The goal gives a minimum and maximum number of runs.",
   };
 
   // Phrases avec des nombres ou des noms
   const PAT = [
+    [/^(\d[\d\s\u202f]*) et (\d[\d\s\u202f]*) tours$/, (m) => `${m[1]} and ${m[2]} runs`],
+    [/^(.+) – (.+) Marques\/h · (.+) Noyaux\/h$/, (m) => `${m[1]} – ${m[2]} Marks/h · ${m[3]} Cores/h`],
     [/^(\d+) abonnés?$/, (m) => `${m[1]} follower${m[1] === "1" ? "" : "s"}`],
     [/^(\d+) abonnés? · tu suis (\d+) joueurs?$/, (m) => `${m[1]} follower${m[1] === "1" ? "" : "s"} · you follow ${m[2]} player${m[2] === "1" ? "" : "s"}`],
     [/^(\d+) votes?$/, (m) => `${m[1]} vote${m[1] === "1" ? "" : "s"}`],
