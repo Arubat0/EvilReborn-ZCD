@@ -144,7 +144,7 @@
     "Bannissement impossible.": "Couldn't ban.", "Modification impossible.": "Couldn't change.", "Chargement…": "Loading…", "Pas de connexion.": "No connection.",
     ". Tes builds publiés sont liés à ton compte Discord.": ". Your published builds are linked to your Discord account.", "Connecté en tant que": "Logged in as",
     "Pour publier un build,": "To publish a build,", "connecte-toi avec Discord": "log in with Discord", ". Tout le reste du site marche sans compte.": ". Everything else works without an account.",
-    "Ton compte est banni : tu ne peux plus publier de build.": "Your account is banned: you can no longer publish builds.", "Trop de demandes, réessaie dans un moment.": "Too many requests, try again in a moment.",
+    "Ton compte est banni : tu ne peux plus publier de build.": "Your account is banned: you can no longer publish builds.", "Les codes ajoutés ici apparaissent tout de suite dans l'onglet Codes pour tous les joueurs.": "Codes added here show up right away in the Codes tab for every player.", "Ajouter le code": "Add code", "ex. ZOMBIE2026": "e.g. ZOMBIE2026", "ex. 500 gemmes": "e.g. 500 gems", "Ce code existe déjà.": "This code already exists.", "Ajout…": "Adding…", "Aucun code pour l'instant. Ajoute le premier ci-dessus.": "No code yet. Add the first one above.", "Trop de demandes, réessaie dans un moment.": "Too many requests, try again in a moment.",
   };
 
   // Phrases avec des nombres ou des noms
@@ -179,6 +179,8 @@
     [/^(Rareté|Tier|Core) (.+)$/, (m) => (DICT[m[2]] ? `${trx(m[1])} ${DICT[m[2]]}` : null)],
     [/^(Rank stat|Stat|Valeur en % stat) (\d) (.+)$/, (m) => `${m[1] === "Valeur en % stat" ? "Value in % stat" : m[1]} ${m[2]} ${trx(m[3])}`],
     [/^Voir le détail de (.+)$/, (m) => `View details of ${m[1]}`],
+    [/^(\d+) actifs?$/, (m) => `${m[1]} active`],
+    [/^Code (.+) ajouté\.$/, (m) => `Code ${m[1]} added.`],
     [/^Raid (.+)$/, (m) => `Raid ${m[1]}`],
   ];
 

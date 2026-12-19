@@ -365,7 +365,8 @@ details.acc summary::after{content:"";width:8px;height:8px;border-right:2px soli
 .drop,.or{display:none!important}
 .tm{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.tm:last-child{border:0}.tm img,.tm .av{width:32px;height:32px;border-radius:50%;background:var(--card2);flex:none}.tm b{flex:1}
 .np-builds_delete [data-adel],.np-reports [data-aok]{display:none!important}
-.np-feedback #fbCard,.np-ban #banCard{display:none!important}
+.np-feedback #fbCard,.np-ban #banCard,.np-codes #codeCard{display:none!important}
+.acode{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.acode:last-child{border:0}.acode b{font-family:ui-monospace,Consolas,monospace;font-size:17px;color:var(--gold2);word-break:break-all}.acode.exp b{color:var(--mute);text-decoration:line-through}.acode .acts{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
 html:not(.is-owner) .ownonly{display:none!important}
 .jh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .vote{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--card2);border-radius:99px;padding:4px 11px;min-height:36px;cursor:pointer;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
@@ -425,6 +426,11 @@ textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-rad
       </div></div>
   </div>
   <div class="card" style="margin-top:14px"><h3>Tous les builds <input id="admQ" type="search" placeholder="Chercher un pseudo, une arme…" style="max-width:280px" aria-label="Chercher un build"></h3><div id="admAll"></div></div>
+  <div class="card" id="codeCard" style="margin-top:14px"><h3>Codes du jeu <span class="badge ok" id="admCodeN">0</span></h3>
+    <p class="note" style="margin:0 0 10px">Les codes ajoutés ici apparaissent tout de suite dans l'onglet Codes pour tous les joueurs.</p>
+    <div class="cadm"><div><label for="aNew">Code</label><input id="aNew" type="text" maxlength="60" autocomplete="off" placeholder="ex. ZOMBIE2026"></div><div><label for="aRew">Récompense <small class="note">facultatif</small></label><input id="aRew" type="text" maxlength="120" placeholder="ex. 500 gemmes"></div><button class="btn gold" id="aAdd">Ajouter le code</button></div>
+    <p class="note" id="aMsg" style="margin:8px 0 4px" aria-live="polite"></p>
+    <div id="admCodes"></div></div>
   <div class="card" id="stCard" style="margin-top:14px"><h3>Statistiques</h3><div class="res" id="stTiles"></div><h3 style="margin-top:18px;font-size:16px">Builds par arme</h3><div id="stWeap"></div></div>
   <div class="grid g2" style="margin-top:14px">
     <div class="card" id="fbCard"><h3>Avis des joueurs <span class="badge" id="fbBadge">0</span></h3><div class="seg" id="fbF" style="margin-bottom:8px"></div><div id="fbList"></div></div>
@@ -956,10 +962,17 @@ $('prof').addEventListener('click',async e=>{const t=e.target;if(t.id==='prof'||
 let CODES=[];
 async function loadCodes(){const a=API();if(!a){$('codeList').innerHTML='<p class="note">Les codes ne sont pas disponibles.</p>';return}try{CODES=await a.codes()}catch(e){CODES=null}renderCodes()}
 function renderCodes(){const a=API(),can=!!a?.perm?.('codes');$('codeAdd').hidden=!can;
+ if(CODES&&$('admCodes')){$('admCodeN').textContent=CODES.filter(c=>!c.expired).length+' actif'+(CODES.filter(c=>!c.expired).length>1?'s':'');
+  $('admCodes').innerHTML=CODES.length?CODES.map(c=>`<div class="acode${c.expired?' exp':''}"><div><b>${esc(c.code)}</b>${c.reward?`<div class="note">${esc(c.reward)}</div>`:''}</div><div class="acts">${c.expired?'<span class="badge">Expiré</span>':'<span class="badge ok">Actif</span>'}<button class="lnk" data-cexp="${c.id}" data-v="${c.expired?0:1}" data-code="${esc(c.code)}">${c.expired?'Remettre actif':'Marquer expiré'}</button><button class="lnk d" data-cdel="${c.id}" data-code="${esc(c.code)}">Supprimer</button></div></div>`).join(''):'<p class="note" style="margin:0">Aucun code pour l\'instant. Ajoute le premier ci-dessus.</p>'}
  if(CODES==null){$('codeList').innerHTML='<p class="note">Impossible de charger les codes.</p>';return}
  $('codeList').innerHTML=CODES.length?CODES.map(c=>`<div class="card cd${c.expired?' exp':''}"><div class="cc">${esc(c.code)}</div>${c.reward?`<div class="rw">${esc(c.reward)}</div>`:''}
   <div class="cb">${c.expired?'<span class="badge">Expiré</span>':`<button class="btn gold" data-copy="${esc(c.code)}" style="min-height:38px;padding:6px 14px">Copier</button><span class="badge ok">Actif</span>`}
   ${can?`<button class="lnk" data-cexp="${c.id}" data-v="${c.expired?0:1}" data-code="${esc(c.code)}">${c.expired?'Remettre actif':'Marquer expiré'}</button><button class="lnk d" data-cdel="${c.id}" data-code="${esc(c.code)}">Supprimer</button>`:''}</div></div>`).join(''):'<p class="note">Aucun code pour le moment. Reviens bientôt !</p>'}
+const addCode=async(ci,ri,mi,bi)=>{const c=$(ci).value.trim(),r=$(ri).value.trim();if(!c){$(mi).textContent='Écris le code.';$(ci).focus();return}
+ if(CODES?.some(x=>x.code.toLowerCase()===c.toLowerCase())){$(mi).textContent='Ce code existe déjà.';return}
+ $(bi).disabled=true;$(mi).textContent='Ajout…';try{await API().addCode(c,r);$(ci).value='';$(ri).value='';$(mi).textContent=`Code ${c} ajouté.`;loadCodes()}catch(e){$(mi).textContent='Ajout impossible : vérifie tes permissions.'}$(bi).disabled=false};
+$('aAdd').onclick=()=>addCode('aNew','aRew','aMsg','aAdd');
+['aNew','aRew'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')$('aAdd').click()}));
 $('cAdd').onclick=async()=>{const c=$('cNew').value.trim(),r=$('cRew').value.trim();if(!c){$('cMsg').textContent='Écris le code.';return}
  $('cAdd').disabled=true;try{await API().addCode(c,r);$('cNew').value='';$('cRew').value='';$('cMsg').textContent='Code ajouté.';loadCodes()}catch(e){$('cMsg').textContent='Ajout impossible : vérifie tes permissions.'}$('cAdd').disabled=false};
 document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
