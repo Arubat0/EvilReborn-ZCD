@@ -15,15 +15,20 @@
   }
 
   const sb = window.supabase.createClient(CFG.url, CFG.anonKey, { auth: { persistSession: true, detectSessionInUrl: true } });
-  let session = null, me = null, isAdmin = false, isOwner = false, perms = [];
+  let session = null, me = null, isAdmin = false, isOwner = false, perms = [], banned = false;
   const PERMS = [
     ["builds_delete", "Supprimer des builds"],
     ["reports", "Gérer les signalements"],
     ["announce", "Modifier les annonces"],
     ["log", "Voir le journal"],
+    ["codes", "Gérer les codes"],
+    ["feedback", "Lire les avis"],
+    ["ban", "Bannir des joueurs"],
   ];
   const permLabel = (p) => PERMS.find((x) => x[0] === p)?.[1] || p;
 
+  let recovery = /type=recovery/.test(location.hash);
+  sb.auth.onAuthStateChange((ev) => { if (ev === "PASSWORD_RECOVERY") { recovery = true; setTimeout(() => openAuth("reset"), 50); } });
   const ready = (async () => {
     try { const { data } = await sb.auth.getSession(); session = data.session; } catch (e) { session = null; }
     if (session) {
@@ -32,12 +37,15 @@
       try { isAdmin = !!(await sb.rpc("is_admin")).data; } catch (e) {}
       try { isOwner = !!(await sb.rpc("is_owner")).data; } catch (e) {}
       if (isAdmin) { try { perms = (await sb.rpc("my_perms")).data || []; } catch (e) { perms = []; } }
+      try { banned = !!(await sb.rpc("is_banned")).data; } catch (e) {}
     }
     applyPerms();
     renderAuth();
   })();
 
   function applyPerms() {
+    document.documentElement.classList.toggle("is-owner", isOwner);
+    document.documentElement.classList.toggle("is-admin", isAdmin);
     PERMS.forEach(([p]) => document.documentElement.classList.toggle("np-" + p, !perms.includes(p)));
     const el = $("admPerms");
     if (el && isAdmin) el.textContent = isOwner ? "Tu as toutes les permissions." : "Tes permissions : " + (perms.length ? perms.map(permLabel).join(", ") : "aucune") + ".";
@@ -55,20 +63,136 @@
         b.onclick = async () => { await sb.auth.signOut(); location.reload(); };
       } else {
         b.className = "btn auth dc";
-        b.textContent = "Connexion Discord";
-        b.onclick = login;
+        b.textContent = "Connexion";
+        b.onclick = () => openAuth("login");
       }
     }
     if (p) {
       p.hidden = false;
-      p.innerHTML = me
+      p.innerHTML = me && banned
+        ? `Ton compte est banni : tu ne peux plus publier de build.`
+        : me
         ? `Connecté en tant que <b>${esc(me.name)}</b>. Tes builds publiés sont liés à ton compte Discord.`
-        : `Pour publier un build, <button class="lnk" type="button" id="pubLogin" style="padding:0;min-height:0">connecte-toi avec Discord</button>. Tout le reste du site marche sans compte.`;
-      const pl = $("pubLogin"); if (pl) pl.onclick = login;
+        : `Pour publier un build, <button class="lnk" type="button" id="pubLogin" style="padding:0;min-height:0">connecte-toi</button> avec Discord ou ton e-mail. Tout le reste du site marche sans compte.`;
+      const pl = $("pubLogin"); if (pl) pl.onclick = () => openAuth("login");
     }
   }
-  function login() {
-    sb.auth.signInWithOAuth({ provider: "discord", options: { redirectTo: location.origin + location.pathname } });
+  const HOME = location.origin + location.pathname;
+  function loginDiscord() {
+    sb.auth.signInWithOAuth({ provider: "discord", options: { redirectTo: HOME } });
+  }
+  function login() { openAuth("login"); }
+
+  /* ---------- Fenêtre de connexion ---------- */
+  let authMode = "login";
+  function buildAuth() {
+    if ($("authM")) return;
+    const ov = document.createElement("div");
+    ov.className = "ov"; ov.id = "authM"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-labelledby", "auT");
+    ov.innerHTML = `<div class="modal" style="max-width:420px">
+      <h2 id="auT" style="font-size:26px">Connexion</h2>
+      <p class="note" id="auSub" style="margin:6px 0 16px">Connecte-toi pour publier tes builds, voter et donner ton avis.</p>
+      <div id="auMain">
+        <button class="btn auth dc" type="button" id="auDiscord" style="width:100%;margin:0;min-height:46px;justify-content:center;font-size:16px">Continuer avec Discord</button>
+        <div class="or" style="display:flex!important"><span>ou avec ton e-mail</span></div>
+        <div class="seg" id="auTabs" style="display:flex;margin-bottom:12px"><button type="button" data-au="login" style="flex:1">Se connecter</button><button type="button" data-au="signup" style="flex:1">Créer un compte</button></div>
+        <form id="auForm" novalidate>
+          <div id="auNameW" hidden style="margin-bottom:10px"><label for="auName">Pseudo</label><input id="auName" type="text" maxlength="24" autocomplete="nickname"></div>
+          <div style="margin-bottom:10px"><label for="auEmail">E-mail</label><input id="auEmail" type="email" autocomplete="email" inputmode="email" style="width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:16px;min-height:44px"></div>
+          <div id="auPassW" style="margin-bottom:6px"><label for="auPass">Mot de passe</label><input id="auPass" type="password" autocomplete="current-password" style="width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:16px;min-height:44px"></div>
+          <p class="note" id="auHint" style="margin:0 0 10px"></p>
+          <button class="btn gold" type="submit" id="auGo" style="width:100%">Se connecter</button>
+        </form>
+        <button class="lnk" type="button" id="auForgot" style="margin-top:6px;padding-left:0">Mot de passe oublié ?</button>
+      </div>
+      <form id="auReset" hidden novalidate>
+        <label for="auNew">Nouveau mot de passe</label><input id="auNew" type="password" autocomplete="new-password" style="width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:16px;min-height:44px">
+        <p class="note" style="margin:6px 0 12px">Au moins 8 caractères.</p>
+        <button class="btn gold" type="submit" id="auResetGo" style="width:100%">Enregistrer le mot de passe</button>
+      </form>
+      <p id="auMsg" style="margin:12px 0 0;min-height:1.4em" aria-live="polite"></p>
+      <div style="text-align:right;margin-top:6px"><button class="btn" type="button" id="auClose">Fermer</button></div>
+    </div>`;
+    document.body.append(ov);
+    $("auDiscord").onclick = loginDiscord;
+    $("auClose").onclick = closeAuth;
+    ov.addEventListener("click", (e) => { if (e.target === ov) closeAuth(); });
+    $("auTabs").addEventListener("click", (e) => { const b = e.target.closest("[data-au]"); if (b) setMode(b.dataset.au); });
+    $("auForgot").onclick = () => setMode(authMode === "forgot" ? "login" : "forgot");
+    $("auForm").addEventListener("submit", submitAuth);
+    $("auReset").addEventListener("submit", submitReset);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && ov.classList.contains("on")) closeAuth(); });
+  }
+  function setMode(m) {
+    authMode = m;
+    const su = m === "signup", fo = m === "forgot";
+    $("auTabs").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.au === m));
+    $("auNameW").hidden = !su; $("auPassW").hidden = fo;
+    $("auPass").autocomplete = su ? "new-password" : "current-password";
+    $("auGo").textContent = su ? "Créer mon compte" : fo ? "Recevoir le lien" : "Se connecter";
+    $("auHint").textContent = su ? "Mot de passe : au moins 8 caractères. Un e-mail de confirmation va t'être envoyé." : fo ? "Entre ton e-mail : tu vas recevoir un lien pour choisir un nouveau mot de passe." : "";
+    $("auForgot").textContent = fo ? "Retour à la connexion" : "Mot de passe oublié ?";
+    $("auMsg").textContent = ""; $("auMsg").style.color = "";
+  }
+  function openAuth(m) {
+    buildAuth();
+    const reset = m === "reset";
+    $("auMain").hidden = reset; $("auReset").hidden = !reset;
+    $("auT").textContent = reset ? "Nouveau mot de passe" : "Connexion";
+    $("auSub").textContent = reset ? "Choisis ton nouveau mot de passe." : "Connecte-toi pour publier tes builds, voter et donner ton avis.";
+    if (!reset) setMode(m === "signup" ? "signup" : "login"); else { $("auMsg").textContent = ""; }
+    $("authM").classList.add("on");
+    setTimeout(() => (reset ? $("auNew") : $("auEmail")).focus(), 30);
+  }
+  function closeAuth() { $("authM")?.classList.remove("on"); }
+  const say = (t, ok) => { const m = $("auMsg"); m.textContent = t; m.style.color = ok ? "var(--gold2)" : "var(--mark)"; };
+  function errText(e) {
+    const t = String(e?.message || e || "").toLowerCase();
+    if (t.includes("invalid login")) return "E-mail ou mot de passe incorrect.";
+    if (t.includes("not confirmed")) return "Confirme d'abord ton e-mail : clique sur le lien reçu par e-mail.";
+    if (t.includes("already registered") || t.includes("already been registered")) return "Un compte existe déjà avec cet e-mail. Connecte-toi.";
+    if (t.includes("rate limit") || t.includes("too many") || t.includes("security purposes")) return "Trop d'essais. Attends quelques minutes et réessaie.";
+    if (t.includes("password") && (t.includes("least") || t.includes("weak") || t.includes("short"))) return "Mot de passe trop faible : au moins 8 caractères.";
+    if (t.includes("signups not allowed") || t.includes("disabled")) return "La connexion par e-mail est désactivée pour le moment.";
+    if (t.includes("valid email") || t.includes("invalid email")) return "Cette adresse e-mail n'est pas valide.";
+    return "Ça n'a pas marché. Réessaie.";
+  }
+  async function submitAuth(e) {
+    e.preventDefault();
+    const email = $("auEmail").value.trim(), pass = $("auPass").value, name = $("auName").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say("Entre une adresse e-mail valide.");
+    if (authMode !== "forgot" && pass.length < (authMode === "signup" ? 8 : 1)) return say(authMode === "signup" ? "Mot de passe : au moins 8 caractères." : "Entre ton mot de passe.");
+    if (authMode === "signup" && (name.length < 3 || name.length > 24)) return say("Choisis un pseudo de 3 à 24 caractères.");
+    const go = $("auGo"); go.disabled = true; say("…", true);
+    try {
+      if (authMode === "login") {
+        const { error } = await sb.auth.signInWithPassword({ email, password: pass });
+        if (error) throw error;
+        say("Connecté !", true); location.reload();
+      } else if (authMode === "signup") {
+        const { data, error } = await sb.auth.signUp({ email, password: pass, options: { data: { name, full_name: name }, emailRedirectTo: HOME } });
+        if (error) throw error;
+        if (data.session) { say("Compte créé !", true); location.reload(); }
+        else { say("Compte créé ! Ouvre l'e-mail de confirmation que tu viens de recevoir, puis reviens te connecter.", true); $("auPass").value = ""; }
+      } else {
+        const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: HOME });
+        if (error) throw error;
+        say("Si un compte existe avec cet e-mail, un lien vient de t'être envoyé.", true);
+      }
+    } catch (err) { say(errText(err)); }
+    go.disabled = false;
+  }
+  async function submitReset(e) {
+    e.preventDefault();
+    const p = $("auNew").value;
+    if (p.length < 8) return say("Au moins 8 caractères.");
+    $("auResetGo").disabled = true;
+    try {
+      const { error } = await sb.auth.updateUser({ password: p });
+      if (error) throw error;
+      say("Mot de passe changé. Tu es connecté.", true);
+      setTimeout(() => { try { history.replaceState(null, "", HOME); } catch (e) {} location.reload(); }, 1200);
+    } catch (err) { say(errText(err)); $("auResetGo").disabled = false; }
   }
 
   /* ---------- Données partagées ---------- */
@@ -94,6 +218,8 @@
   sb.channel("evr-live")
     .on("postgres_changes", { event: "*", schema: "public", table: "builds" }, () => emitBuilds())
     .on("postgres_changes", { event: "*", schema: "public", table: "site" }, () => emitAnnounce())
+    .on("postgres_changes", { event: "*", schema: "public", table: "votes" }, () => fire("votes"))
+    .on("postgres_changes", { event: "*", schema: "public", table: "codes" }, () => fire("codes"))
     .subscribe();
 
   const authErr = () => Object.assign(new Error("auth"), { code: "auth" });
@@ -156,13 +282,66 @@
     async profiles(ids) {
       await ready; const out = {};
       if (!ids.length) return out;
-      const { data } = await sb.from("profiles").select("id,name").in("id", ids);
-      (data || []).forEach((p) => (out[p.id] = { name: p.name || "" }));
+      const { data } = await sb.from("profiles").select("id,name,avatar").in("id", ids);
+      (data || []).forEach((p) => (out[p.id] = { name: p.name || "", avatar: /^https:\/\//.test(p.avatar || "") ? p.avatar : "" }));
       return out;
     },
   };
 
   window.claude = { use: async (n) => (n === "db" ? db : n === "user" ? user : null) };
+
+  /* ---------- API des nouveautés ---------- */
+  const subs = {};
+  function fire(ev) { (subs[ev] || []).forEach((f) => { try { f(); } catch (e) {} }); }
+  const ok = (r) => { if (r.error) throw r.error; return r.data; };
+  const need = () => { if (!session) throw authErr(); };
+  window.EVR_API = {
+    ready,
+    get me() { return me; }, get isAdmin() { return isAdmin; }, get isOwner() { return isOwner; },
+    get banned() { return banned; }, perm: (p) => perms.includes(p), login,
+    on(ev, f) { (subs[ev] = subs[ev] || []).push(f); },
+    async names(ids) { return user.profiles([...new Set(ids.filter(Boolean))]); },
+    /* votes */
+    async votes() {
+      const rows = ok(await sb.from("votes").select("build_id,user_id"));
+      const counts = {}, mine = new Set();
+      rows.forEach((r) => { counts[r.build_id] = (counts[r.build_id] || 0) + 1; if (me && r.user_id === me.id) mine.add(r.build_id); });
+      return { counts, mine };
+    },
+    async vote(bid, on) {
+      await ready; need();
+      if (on) ok(await sb.from("votes").insert({ build_id: bid }));
+      else ok(await sb.from("votes").delete().eq("build_id", bid).eq("user_id", me.id));
+      fire("votes");
+    },
+    async deleteMyBuild(bid) { await ready; need(); ok(await sb.from("builds").delete().eq("id", bid)); emitBuilds(); },
+    /* codes */
+    async codes() { return ok(await sb.from("codes").select("id,code,reward,expired,t").order("expired").order("t", { ascending: false })); },
+    async addCode(code, reward) { ok(await sb.from("codes").insert({ code, reward })); fire("codes"); logTeam(`a ajouté le code ${code}`); },
+    async setExpired(id, expired, code) { ok(await sb.from("codes").update({ expired }).eq("id", id)); fire("codes"); logTeam(`a marqué le code ${code} ${expired ? "expiré" : "actif"}`); },
+    async delCode(id, code) { ok(await sb.from("codes").delete().eq("id", id)); fire("codes"); logTeam(`a supprimé le code ${code}`); },
+    /* avis */
+    async sendFeedback(kind, message) { await ready; need(); ok(await sb.from("feedback").insert({ kind, message })); },
+    async feedback() { return ok(await sb.from("feedback").select("id,user_id,kind,message,status,t").order("t", { ascending: false }).limit(200)); },
+    async setFeedback(id, status) { ok(await sb.from("feedback").update({ status }).eq("id", id)); },
+    async delFeedback(id) { ok(await sb.from("feedback").delete().eq("id", id)); },
+    /* bannissements */
+    async bans() { return ok(await sb.from("bans").select("user_id,reason,by,t").order("t", { ascending: false })); },
+    async members() { return ok(await sb.from("profiles").select("id,name,avatar,created_at").order("created_at", { ascending: false }).limit(500)); },
+    async admins() { return ok(await sb.from("admins").select("user_id,role")); },
+    async ban(uid, reason, name) { ok(await sb.from("bans").insert({ user_id: uid, reason })); logTeam(`a banni ${name}${reason ? " (" + reason + ")" : ""}`); },
+    async unban(uid, name) { ok(await sb.from("bans").delete().eq("user_id", uid)); logTeam(`a débanni ${name}`); },
+    /* statistiques */
+    async stats() { return ok(await sb.rpc("site_stats")); },
+    /* Discord */
+    async webhook() { const d = ok(await sb.from("secrets").select("key,value").in("key", ["discord_webhook"])); return d[0]?.value || ""; },
+    async setWebhook(url) {
+      if (url) ok(await sb.from("secrets").upsert([{ key: "discord_webhook", value: url }, { key: "site_url", value: location.origin + location.pathname }]));
+      else ok(await sb.from("secrets").delete().eq("key", "discord_webhook"));
+      logTeam(url ? "a relié le site à un salon Discord" : "a coupé les annonces Discord");
+    },
+    async testWebhook() { ok(await sb.rpc("discord_test")); },
+  };
 
   /* ---------- Équipe (panel admin) ---------- */
   const DEF = PERMS.map((p) => p[0]);
@@ -225,5 +404,5 @@
       logTeam(`a retiré ${name} des admins`); renderTeam();
     }
   });
-  ready.then(() => { if (isAdmin) renderTeam(); });
+  ready.then(() => { if (isAdmin) renderTeam(); if (recovery && session) openAuth("reset"); });
 })();
