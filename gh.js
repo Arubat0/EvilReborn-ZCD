@@ -220,6 +220,7 @@
     .on("postgres_changes", { event: "*", schema: "public", table: "site" }, () => emitAnnounce())
     .on("postgres_changes", { event: "*", schema: "public", table: "votes" }, () => fire("votes"))
     .on("postgres_changes", { event: "*", schema: "public", table: "codes" }, () => fire("codes"))
+    .on("postgres_changes", { event: "*", schema: "public", table: "comments" }, () => fire("comments"))
     .subscribe();
 
   const authErr = () => Object.assign(new Error("auth"), { code: "auth" });
@@ -341,6 +342,34 @@
       logTeam(url ? "a relié le site à un salon Discord" : "a coupé les annonces Discord");
     },
     async testWebhook() { ok(await sb.rpc("discord_test")); },
+    /* Mes builds dans le compte */
+    async myBuildsPull() { await ready; if (!session) return null; return ok(await sb.from("my_builds").select("id,name,data,t")); },
+    async myBuildPut(x) {
+      await ready; if (!session) return;
+      const { id, name, t, ...data } = x;
+      ok(await sb.from("my_builds").upsert({ user_id: me.id, id, name: String(name || "").slice(0, 40), data, t: new Date(t || Date.now()).toISOString() }));
+    },
+    async myBuildDel(id) { await ready; if (!session) return; ok(await sb.from("my_builds").delete().eq("user_id", me.id).eq("id", id)); },
+    /* commentaires */
+    async comments(bid) { return ok(await sb.from("comments").select("id,user_id,text,t").eq("build_id", bid).order("t", { ascending: true }).limit(200)); },
+    async addComment(bid, text) { await ready; need(); ok(await sb.from("comments").insert({ build_id: bid, text })); fire("comments"); },
+    async delComment(id) { ok(await sb.from("comments").delete().eq("id", id)); fire("comments"); },
+    /* visites */
+    async trackVisit(vid) { try { await sb.rpc("track_visit", { v: vid }); } catch (e) {} },
+    async visitsByDay(days) { return ok(await sb.rpc("visits_by_day", { days })); },
+    /* sauvegarde (admin) */
+    async backup() {
+      const q = async (t, cols) => { try { const r = await sb.from(t).select(cols); return r.error ? null : r.data; } catch (e) { return null; } };
+      return {
+        site: "EvilReborn ZCD", date: new Date().toISOString(),
+        builds: await q("builds", "id,data,reports,user_id,created_at"),
+        codes: await q("codes", "*"), annonces: await q("site", "*"), commentaires: await q("comments", "*"),
+        avis: perms.includes("feedback") ? await q("feedback", "*") : null,
+        bannis: perms.includes("ban") ? await q("bans", "*") : null,
+        membres: await q("profiles", "id,name,created_at"), admins: await q("admins", "user_id,role,perms,created_at"),
+        journal: perms.includes("log") ? await q("adminlog", "*") : null,
+      };
+    },
   };
 
   /* ---------- Équipe (panel admin) ---------- */

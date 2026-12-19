@@ -161,7 +161,21 @@
     "connecte-toi": "log in", "avec Discord ou ton e-mail. Tout le reste du site marche sans compte.": "with Discord or your email. Everything else works without an account.",
     "Préparation de la lecture… (la première fois, quelques secondes)": "Getting the reader ready… (a few seconds the first time)", "Les stats manquantes sont à remplir à la main.": "Fill in the missing stats by hand.", "Rien n'a pu être lu sur cette capture. Essaie une image plus nette, avec seulement la carte d'arme.": "Nothing could be read on this screenshot. Try a sharper image showing only the weapon card.", "La capture n'a pas pu être lue. Vérifie ta connexion, puis réessaie ou remplis à la main.": "The screenshot couldn't be read. Check your connection, then try again or fill in by hand.", "Runes": "Runes", "Tu peux équiper 3 runes au maximum.": "You can equip up to 3 runes.", "Effet (ex. +12 % dégâts)": "Effect (e.g. +12% damage)", "Aucune rune renseignée.": "No rune filled in.", "Publier le build": "Publish build", "Publier ton build": "Publish your build", "Ton build sera visible par tous dans l'onglet Joueurs. Ton build enregistré ne change pas.": "Your build will be visible to everyone in the Players tab. Your saved build doesn't change.", "ex. build full DPS boss": "e.g. full boss DPS build", "Build publié dans Joueurs !": "Build published in Players!", "Publication impossible pour le moment.": "Can't publish right now.", "Publication…": "Publishing…", "Mes builds": "My builds", "Clique sur un build pour l'ouvrir et le modifier.": "Click a build to open and edit it.", "Enregistre ton premier build : il apparaîtra ici.": "Save your first build: it will show up here.",
     "Ouvert": "Open", "Renommer": "Rename", "Dupliquer": "Duplicate", "Nouveau build": "New build", "Nom du build": "Build name", "Nouveau build vide : remplis-le puis enregistre-le.": "New empty build: fill it in, then save it.",
-    "Supprimer ce build ?": "Delete this build?", "Il sera retiré de « Mes builds ». Cette action est définitive.": "It will be removed from \"My builds\". This can't be undone.", "Trop de demandes, réessaie dans un moment.": "Too many requests, try again in a moment.",
+    "Supprimer ce build ?": "Delete this build?", "Il sera retiré de « Mes builds ». Cette action est définitive.": "It will be removed from \"My builds\". This can't be undone.", "Codex": "Codex", "Codex des cores": "Core codex", "Les 16 cores du jeu, leur effet et leur valeur à chaque tier.": "The game's 16 cores, their effect and their value at each tier.",
+    "Chercher un core…": "Search a core…", "Chercher un core": "Search a core", "Comptent dans le DPS": "Count in DPS", "Autres": "Others", "Compte dans le DPS": "Counts in DPS", "Aucun core ne correspond.": "No core matches.",
+    "Commentaires": "Comments", "Écris un commentaire…": "Write a comment…", "Ton commentaire": "Your comment", "Connecte-toi pour commenter.": "Log in to comment.", "Aucun commentaire pour l'instant. Sois le premier !": "No comments yet. Be the first!",
+    "Écris quelque chose.": "Write something.", "Les commentaires ne sont pas disponibles.": "Comments aren't available.", "Impossible de charger les commentaires.": "Couldn't load comments.",
+    "Partager": "Share", "Lien copié : colle-le sur Discord ou ailleurs.": "Link copied: paste it on Discord or anywhere.",
+    "Doucement ! Trop d'actions d'un coup : réessaie dans quelques minutes.": "Slow down! Too many actions at once: try again in a few minutes.",
+    "Connecte-toi pour signaler un build.": "Log in to report a build.", "Synchronisation…": "Syncing…",
+    "Connecte-toi": "Log in", "pour retrouver tes builds sur tous tes appareils.": "to get your builds on all your devices.",
+    "Enregistrés dans ton compte : tu les retrouves sur tous tes appareils.": "Saved to your account: you'll find them on all your devices.",
+    "Synchronisation impossible pour le moment : tes builds restent dans ce navigateur.": "Can't sync right now: your builds stay in this browser.",
+    "Ce build n'a pas pu être envoyé dans ton compte.": "This build couldn't be sent to your account.",
+    "Visiteurs aujourd'hui": "Visitors today", "Visiteurs (7 jours)": "Visitors (7 days)", "Visiteurs au total": "Total visitors", "Visiteurs par jour": "Visitors per day", "(14 derniers jours)": "(last 14 days)",
+    "Sauvegarde": "Backup", "Télécharge une copie de toutes les données du site (builds, codes, annonces, commentaires, avis, bannis, équipe) dans un fichier. Garde-la en lieu sûr.": "Download a copy of all the site's data (builds, codes, announcements, comments, feedback, bans, team) as a file. Keep it somewhere safe.",
+    "Télécharger la sauvegarde": "Download backup", "Préparation…": "Preparing…", "Sauvegarde impossible.": "Backup failed.",
+    "Trop de demandes, réessaie dans un moment.": "Too many requests, try again in a moment.",
   };
 
   // Phrases avec des nombres ou des noms
@@ -181,7 +195,7 @@
     [/^Connecté en tant que (.+) · (Propriétaire|Admin)\. Seuls le propriétaire et les admins voient cet onglet\.$/, (m) => `Logged in as ${m[1]} · ${m[2] === "Admin" ? "Admin" : "Owner"}. Only the owner and admins can see this tab.`],
     [/^Connecté · (Propriétaire|Admin)\. Seuls le propriétaire et les admins voient cet onglet\.$/, (m) => `Logged in · ${m[1] === "Admin" ? "Admin" : "Owner"}. Only the owner and admins can see this tab.`],
     [/^Tes permissions : (.+)\.$/, (m) => `Your permissions: ${m[1].split(", ").map(trx).join(", ")}.`],
-    [/^×(.+) par rapport à ton build$/, (m) => `×${m[1]} vs your build`],
+    [/^([×−].+) par rapport à ton build$/, (m) => `${m[1]} vs your build`],
     [/^(.+) j'aime(.*)$/, (m) => `${m[1]} like${/^1\b/.test(m[1].split(" · ").pop()) ? "" : "s"}${m[2]}`],
     [/^Core : (.+)$/, (m) => `Core: ${trx(m[1].replace(/ T\d$/, ""))}${(m[1].match(/ T\d$/) || [""])[0]}`],
     [/^(.+?) ([+-]?\d+ %)$/, (m) => (DICT[m[1]] ? `${DICT[m[1]]} ${m[2]}` : null)],
@@ -211,6 +225,8 @@
     [/^Maximum (\d+) builds\.$/, (m) => `Up to ${m[1]} builds.`],
     [/^(.+) \(copie\)$/, (m) => `${m[1]} (copy)`],
     [/^« (.+) » supprimé\.$/, (m) => `"${m[1]}" deleted.`],
+    [/^Dès le tier (\d)$/, (m) => `From tier ${m[1]}`],
+    [/^Sauvegarde téléchargée : (\d+) builds?, (\d+) codes, (\d+) commentaires\.$/, (m) => `Backup downloaded: ${m[1]} builds, ${m[2]} codes, ${m[3]} comments.`],
     [/^Raid (.+)$/, (m) => `Raid ${m[1]}`],
   ];
 

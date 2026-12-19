@@ -8,9 +8,15 @@ Il est fait pour être hébergé gratuitement sur **GitHub Pages**, avec **Supab
 | Fichier | Rôle |
 |---|---|
 | `index.html` | Le site |
+| `i18n.js` | La version anglaise (bouton FR / EN) |
+| `ocr.js` | La lecture des captures de carte d'arme |
 | `gh.js` | La connexion à Supabase (Discord, builds, annonces, admins) |
 | `config.js` | Tes deux clés Supabase, **à remplir** |
-| `supabase.sql` | La base de données et ses règles de sécurité |
+| `supabase.sql` | La base de données complète et ses règles de sécurité (pour une nouvelle installation) |
+| `permissions.sql`, `mise-a-jour-2.sql` | Les anciennes mises à jour, si ta base existait déjà avant |
+| `mise-a-jour-3.sql` | Builds liés au compte, commentaires, visites, anti-spam : **à lancer dans tous les cas**, après `supabase.sql` |
+| `og.jpg` | L'image d'aperçu quand on colle le lien sur Discord |
+| `cores/` | Les icônes des 16 cores |
 | `logo.jpg`, `bg.jpg`, `fav.png` | Logo, bannière et icône d'onglet |
 
 ## Mise en route (environ 20 minutes)
@@ -46,24 +52,73 @@ La clé « anon » est faite pour être visible dans le code : ce sont les règl
    ```
 3. Recharge le site : l'onglet **Admin** apparaît.
 
-## Ajouter un admin
-1. La personne ouvre le site et clique une fois sur **Connexion Discord**.
-2. Ouvre **Admin > Équipe**. Elle apparaît dans la liste des membres : clique sur **Nommer admin**.
-3. Pour retirer un admin, clique sur **Retirer** dans la même carte.
+## Ajouter un admin et choisir ses permissions
+1. La personne ouvre le site et se connecte une fois (bouton **Connexion**, avec Discord ou par e-mail).
+2. Va dans **Admin > Équipe** et clique sur **Nommer admin** à côté de son nom.
+3. Coche les permissions à lui donner, puis clique sur **Confirmer** :
+   - **Supprimer des builds**
+   - **Gérer les signalements** (garder un build signalé)
+   - **Modifier les annonces** de l'accueil
+   - **Voir le journal** des actions
+   - **Gérer les codes** du jeu
+   - **Lire les avis** des joueurs
+   - **Bannir des joueurs**
+4. Pour changer ses permissions plus tard, coche ou décoche une case sous son nom : le changement est immédiat.
+5. Pour retirer un admin, clique sur **Retirer**.
 
-Seul le propriétaire peut nommer ou retirer des admins. Chaque action est notée dans le **Journal des actions**.
+Seul le propriétaire peut nommer des admins et choisir leurs permissions. Les permissions sont vérifiées par Supabase : une case décochée bloque vraiment l'action, elle ne fait pas que cacher le bouton. Chaque changement est noté dans le journal.
+
+## Connexion par e-mail et mot de passe
+En plus de Discord, les joueurs peuvent créer un compte avec leur e-mail, un pseudo et un mot de passe.
+- Dans Supabase, **Authentication > Sign In / Providers > Email** doit être activé.
+- Si **Confirm email** est activé, chaque nouveau compte reçoit un e-mail de confirmation à ouvrir avant de se connecter.
+- Le lien « Mot de passe oublié ? » envoie un e-mail pour choisir un nouveau mot de passe.
+- Le service d'e-mail gratuit de Supabase n'envoie que quelques e-mails par heure. Pour une grosse communauté, branche ton propre service d'envoi dans **Authentication > Emails > SMTP Settings**, ou désactive **Confirm email**.
+
+## Annonces automatiques sur Discord
+1. Sur Discord, ouvre les **Paramètres du salon** > **Intégrations** > **Webhooks** > **Nouveau webhook**, puis **Copier l'URL du webhook**.
+2. Sur le site, va dans **Admin > Annonces sur Discord**, colle l'adresse, clique sur **Enregistrer**, puis sur **Tester**.
+3. Ensuite, chaque nouveau build et chaque annonce publiée sont postés dans ce salon. Seul le propriétaire voit ce réglage, et l'adresse reste cachée dans Supabase.
 
 ## Qui peut faire quoi
 
-| | Visiteur | Connecté (Discord) | Admin | Propriétaire |
+| | Visiteur | Connecté (Discord ou e-mail) | Admin | Propriétaire |
 |---|---|---|---|---|
 | Calculateur, Mon build, Historique | ✓ | ✓ | ✓ | ✓ |
 | Voir et comparer les builds des joueurs | ✓ | ✓ | ✓ | ✓ |
+| Voir les codes, le classement et les profils | ✓ | ✓ | ✓ | ✓ |
 | Signaler un build | ✓ | ✓ | ✓ | ✓ |
+| Voter, donner son avis | | ✓ | ✓ | ✓ |
 | Publier un build, supprimer les siens | | ✓ | ✓ | ✓ |
-| Panel admin : supprimer ou garder les builds, modifier les annonces | | | ✓ | ✓ |
-| Nommer ou retirer des admins | | | | ✓ |
+| Panel admin : builds, annonces, journal, codes, avis, bannissements, statistiques | | | selon ses permissions | ✓ |
+| Annonces sur Discord | | | | ✓ |
+| Nommer, retirer des admins et choisir leurs permissions | | | | ✓ |
+
+## Le calcul du DPS
+- Il reprend la formule de ZCD Analytics : cadence, chargeur, rechargement, critiques, double tir et tueur de géants.
+- Les cores qui comptent contre un boss sont inclus : **Combo**, **Économiseur de munitions**, **Brûler**, et **Tir lointain** ou **Combat rapproché** selon la distance au boss choisie dans Mon build.
+- Les autres cores (Vitalité, Givre, Poison…) sont affichés avec leur description, mais ne changent pas le DPS.
+- Les valeurs par tier sont dans `index.html`, dans la liste `CORES`.
 
 ## Différences avec la version sur Claude
-- **Lecture des captures** : elle n'existe pas sur GitHub, parce qu'elle demande une IA payante côté serveur. Les stats se remplissent à la main.
-- **Données personnelles** : ton build, tes raids et ton historique restent dans ton navigateur, comme avant.
+- **Joueur banni** : un joueur banni ne peut plus publier, voter, signaler ni donner son avis. Les admins ne peuvent pas être bannis.
+- **Lecture des captures** : sur GitHub, elle se fait dans le navigateur du joueur avec Tesseract (gratuit, sans serveur). Elle lit la carte d'arme (arme, skin, rareté, stats) et les fiches d'accessoires (emplacement, rareté, 3 stats avec leur rank, core et tier). On peut mettre plusieurs captures d'un coup. Le moteur se télécharge au premier usage (quelques Mo).
+- **Données personnelles** : tes raids et ton historique restent dans ton navigateur. « Mes builds » est enregistré dans ton compte quand tu es connecté.
+
+## Mise à jour 3
+1. Dans Supabase, **SQL Editor** > **New query** : colle tout `mise-a-jour-3.sql`, puis **Run**. Le script peut être relancé sans risque.
+2. Sur GitHub, envoie `index.html`, `gh.js`, `i18n.js`, `ocr.js`, `og.jpg` et le dossier `cores` (**Add file** > **Upload files**, puis **Commit changes**).
+3. Recharge le site avec **Ctrl + Maj + R**.
+
+Ce qu'elle ajoute :
+- **Builds liés au compte** : une fois connecté, « Mes builds » te suit sur tous tes appareils (30 au maximum).
+- **Lien de partage** : le bouton **Partager** d'un build copie un lien qui ouvre directement sa fiche.
+- **Commentaires** sous chaque build (il faut être connecté). Chacun peut supprimer les siens, et les admins avec la permission de supprimer des builds peuvent tous les supprimer.
+- **Codex des cores** : un onglet avec les 16 cores, leur effet et leur valeur à chaque tier.
+- **Aperçu sur Discord** : l'image `og.jpg` s'affiche quand on colle le lien. Discord garde les aperçus en mémoire un moment : un lien déjà collé peut mettre du temps à changer.
+- **Point vert sur Codes** quand un nouveau code est arrivé depuis ta dernière visite.
+- **Compteur de visites** dans le panel Admin : chaque navigateur compte une fois par jour, avec un graphique sur 14 jours.
+- **Anti-spam** : 5 builds publiés en 10 minutes (30 par jour), 5 commentaires par minute (60 par jour), 3 avis en 10 minutes (15 par jour). Signaler demande d'être connecté, une fois par build.
+- **Sauvegarde** : dans le panel Admin, un bouton télécharge toutes les données du site dans un fichier `.json`.
+
+Bon à savoir : sur l'offre gratuite, Supabase met le projet en pause après une semaine sans aucune visite. Il suffit de le relancer depuis le tableau de bord Supabase.

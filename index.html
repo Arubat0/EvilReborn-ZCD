@@ -3,9 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1a1012">
+<meta name="theme-color" content="#b3241f">
 <title>EvilReborn ZCD</title>
 <link rel="icon" href="fav.png">
+<meta name="description" content="Builds, DPS, codes et raids pour Zombie Castle Defense (Roblox) : calcule ton DPS boss, compare tes builds et ceux des joueurs.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EvilReborn ZCD">
+<meta property="og:title" content="EvilReborn ZCD">
+<meta property="og:description" content="Builds, DPS, codes et raids pour Zombie Castle Defense : calcule ton DPS boss, compare tes builds et ceux des joueurs.">
+<meta property="og:url" content="https://arubat0.github.io/EvilReborn-ZCD/">
+<meta property="og:image" content="https://arubat0.github.io/EvilReborn-ZCD/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://arubat0.github.io/EvilReborn-ZCD/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -205,6 +216,7 @@ details.acc summary::after{content:"";width:8px;height:8px;border-right:2px soli
   </style>
   <div class="card" style="margin-top:14px">
     <div class="mbh"><h3 style="margin:0">Mes builds <small class="note" id="mbCount" style="font-weight:500"></small></h3><span class="note" id="mbHint">Clique sur un build pour l'ouvrir et le modifier.</span></div>
+    <p class="note" id="mbSync" style="margin:-4px 0 10px"></p>
     <div class="mbl" id="mbList"></div>
   </div>
   <div id="ed-mine"></div>
@@ -262,6 +274,33 @@ details.acc summary::after{content:"";width:8px;height:8px;border-right:2px soli
 .cadm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:10px;align-items:end}
 @media(max-width:600px){.cadm{grid-template-columns:1fr}}
 </style>
+<style>
+.cxl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.cx{display:grid;gap:8px;align-content:start}.cx p{margin:0}
+.cxh{display:flex;gap:12px;align-items:center}.cxh h3{margin:0 0 4px}
+.cxt{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--tc);color:#120a0b}
+.cxg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:4px}.cxg div{grid-auto-flow:column;justify-content:center;align-items:center;gap:8px!important}
+.cxg div{display:grid;justify-items:center;gap:3px;background:var(--card2);border-radius:8px;padding:6px 2px}
+.cxg span{width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;background:var(--tc);clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%)}
+.cxg b{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}.cxg .off{opacity:.35}
+
+nav button.nw{position:relative}nav button.nw::after{content:"";position:absolute;top:7px;left:calc(50% + 8px);width:9px;height:9px;border-radius:50%;background:var(--gold2);box-shadow:0 0 8px var(--gold2)}
+.cml{display:grid;gap:10px;max-height:320px;overflow:auto}
+.cm{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px}.cm img,.cm .av{width:32px;height:32px;border-radius:50%;background:var(--card2)}
+.cmh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cm p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.cmf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px;align-items:end}.cmf textarea{min-height:60px}
+.vbars{display:flex;align-items:flex-end;gap:6px;height:130px;margin-top:8px}
+.vb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px}
+.vb i{width:100%;max-width:34px;background:linear-gradient(#c92e27,#8e1a16);border-radius:5px 5px 2px 2px;display:block}
+.vb b{font-size:11px;font-variant-numeric:tabular-nums}.vb span{font-size:11px;color:var(--mute)}
+</style>
+<section data-v="codex">
+  <h2>Codex des cores</h2>
+  <p class="note" style="margin:0 0 14px">Les 16 cores du jeu, leur effet et leur valeur à chaque tier.</p>
+  <div class="filt" style="margin-top:0"><input type="search" id="cxQ" placeholder="Chercher un core…" aria-label="Chercher un core" style="max-width:280px"><div class="seg" id="cxF"><button data-cxf="all" class="on">Tous</button><button data-cxf="boss">Comptent dans le DPS</button><button data-cxf="other">Autres</button></div></div>
+  <div class="cxl" id="cxList"></div>
+</section>
+
 <section data-v="codes">
   <h2>Codes du jeu</h2>
   <p class="note" style="margin:0 0 14px">Entre-les dans le jeu pour récupérer les récompenses. « Copier » met le code dans ton presse-papiers.</p>
@@ -466,12 +505,15 @@ textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-rad
     <div class="cadm"><div><label for="aNew">Code</label><input id="aNew" type="text" maxlength="60" autocomplete="off" placeholder="ex. ZOMBIE2026"></div><div><label for="aRew">Récompense <small class="note">facultatif</small></label><input id="aRew" type="text" maxlength="120" placeholder="ex. 500 gemmes"></div><button class="btn gold" id="aAdd">Ajouter le code</button></div>
     <p class="note" id="aMsg" style="margin:8px 0 4px" aria-live="polite"></p>
     <div id="admCodes"></div></div>
-  <div class="card" id="stCard" style="margin-top:14px"><h3>Statistiques</h3><div class="res" id="stTiles"></div><h3 style="margin-top:18px;font-size:16px">Builds par arme</h3><div id="stWeap"></div></div>
+  <div class="card" id="stCard" style="margin-top:14px"><h3>Statistiques</h3><div class="res" id="stTiles"></div><h3 style="margin-top:18px;font-size:16px">Visiteurs par jour <small class="note">(14 derniers jours)</small></h3><div class="vbars" id="stVisits"></div><h3 style="margin-top:18px;font-size:16px">Builds par arme</h3><div id="stWeap"></div></div>
   <div class="grid g2" style="margin-top:14px">
     <div class="card" id="fbCard"><h3>Avis des joueurs <span class="badge" id="fbBadge">0</span></h3><div class="seg" id="fbF" style="margin-bottom:8px"></div><div id="fbList"></div></div>
     <div class="card" id="banCard"><h3>Joueurs bannis</h3><p class="note" style="margin:0 0 8px">Un joueur banni ne peut plus publier, voter, signaler ni donner son avis. Les admins ne peuvent pas être bannis.</p>
       <input type="search" id="banQ" placeholder="Chercher un joueur à bannir…" aria-label="Chercher un joueur"><div id="banFind"></div><h3 style="margin-top:14px;font-size:16px">Bannis</h3><div id="banList"></div></div>
   </div>
+  <div class="card" id="bkCard" style="margin-top:14px"><h3>Sauvegarde</h3>
+    <p style="margin:0 0 10px">Télécharge une copie de toutes les données du site (builds, codes, annonces, commentaires, avis, bannis, équipe) dans un fichier. Garde-la en lieu sûr.</p>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn gold" id="bkGo" type="button">Télécharger la sauvegarde</button><span class="note" id="bkMsg" aria-live="polite"></span></div></div>
   <div class="card ownonly" id="dcCard" style="margin-top:14px"><h3>Annonces sur Discord</h3>
     <p style="margin:0 0 8px">Le site poste un message dans un salon de ton serveur à chaque nouveau build et à chaque annonce publiée.</p>
     <ol class="steps" style="margin-bottom:12px"><li>Sur Discord, ouvre les <b>Paramètres du salon</b> > <b>Intégrations</b> > <b>Webhooks</b>.</li><li>Clique sur <b>Nouveau webhook</b>, puis sur <b>Copier l'URL du webhook</b>.</li><li>Colle-la ici et clique sur <b>Enregistrer</b>, puis sur <b>Tester</b>.</li></ol>
@@ -592,7 +634,8 @@ core:['#5fae2e','#1d3d0f','<circle cx="24" cy="24" r="11" fill="#d9ffc0"/><circl
 const badge=(n,s=40)=>{const[a,b,g]=B[n];return `<svg class="bdg" width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="g${n}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient></defs><circle cx="24" cy="24" r="22" fill="url(#g${n})" stroke="${a}" stroke-opacity=".6" stroke-width="2"/><circle cx="24" cy="24" r="19" fill="none" stroke="#fff" stroke-opacity=".12"/>${g}</svg>`};
 document.querySelectorAll('[data-b]').forEach(e=>e.insertAdjacentHTML('afterbegin',badge(e.dataset.b,+e.dataset.s||34)));
 let ADMIN=false;
-const TABS=[['accueil','Accueil','home'],['build','Mon build','gun'],['joueurs','Joueurs','ppl'],['codes','Codes','tag'],['raid','Raid','raid'],['reglages','Réglages','gear']];
+const TABS=[['accueil','Accueil','home'],['build','Mon build','gun'],['joueurs','Joueurs','ppl'],['codes','Codes','tag'],['codex','Codex','book'],['raid','Raid','raid'],['reglages','Réglages','gear']];
+I.book='<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>';
 I.tag='<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>';
 I.gun='<path d="M3 9h14l2-2h2v4h-3l-1 2h-4l-1 3H8l1-3H3z"/><path d="M12 13v2"/>';
 I.shield2='<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>';
@@ -611,7 +654,7 @@ const def=()=>({welcomed:false,passes:{raid:false},raids:[],cur:null,runs:20,boo
 let S;
 function load(d){S=Object.assign(def(),d&&typeof d==='object'?d:{});
  if(!d||!Object.keys(d).length){try{const j=localStorage.getItem(KEY);if(j)S=Object.assign(def(),JSON.parse(j))}catch(e){}}
- if(location.hash){let t=location.hash.slice(1);if(t==='historique')t='raid';if(t==='publier')t='build';if(TABS.some(x=>x[0]===t)||t==='admin')S.tab=t}}
+ if(location.hash){let t=location.hash.slice(1);if(/^b-[\w-]{1,60}$/.test(t)){window.EVR_PENDING=t.slice(2);t='joueurs'}if(t==='historique')t='raid';if(t==='publier')t='build';if(TABS.some(x=>x[0]===t)||t==='admin')S.tab=t}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const raid=()=>S.raids.find(r=>r.id===S.cur)||S.raids[0]||{id:null,name:'',mark:0,core:0,base:'screen',sec:0};
 function mult(r){const pass=S.passes.raid?2:1;const fromScreen=r.base==='screen';return (fromScreen?1:pass)*(+S.boost||1)}
@@ -624,10 +667,10 @@ function renderPasses(){
  $('passes').innerHTML=S.passes.raid?'<span class="pass on">2x Raid</span>':'<span class="pass">Sans 2x Raid</span>';
 }
 function renderNav(){const T=ADMIN?[...TABS,['admin','Admin','shield2']]:TABS;$('nav').style.gridTemplateColumns=`repeat(${T.length},minmax(0,1fr))`;
- $('nav').innerHTML=T.map(t=>`<button data-go="${t[0]}" class="${S.tab===t[0]?'on':''}" aria-current="${S.tab===t[0]?'page':'false'}">${ico(t[2])}${t[1]}</button>`).join('');
+ $('nav').innerHTML=T.map(t=>`<button data-go="${t[0]}" class="${S.tab===t[0]?'on':''}${t[0]==='codes'&&newCodes()?' nw':''}" aria-current="${S.tab===t[0]?'page':'false'}">${ico(t[2])}${t[1]}</button>`).join('');
  const cur=S.tab==='admin'&&!ADMIN?'accueil':S.tab;document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===cur));
 }
-function go(t){S.tab=t;try{history.replaceState(null,'','#'+t)}catch(e){}renderNav();save();scrollTo(0,0)}
+function go(t){S.tab=t;if(t==='codes')seeCodes();if(t==='codex')renderCodex();try{history.replaceState(null,'','#'+t)}catch(e){}renderNav();save();scrollTo(0,0)}
 
 function fillRaid(){const r=raid();
  $('rName').value=r.name;$('rMark').value=r.mark;$('rCore').value=r.core;$('rBase').value=r.base;
@@ -697,7 +740,7 @@ $('logBtn').onclick=()=>{const r=readRaid(),c=calc(r,S.runs);S.hist.unshift({t:D
 $('gUse').onclick=()=>{if(need&&need!==Infinity){S.runs=need;fillRaid();renderCalc();save();go('raid')}};
 $('clrHist').onclick=e=>{const b=e.currentTarget;if(b.dataset.c){S.hist=[];renderHist();save();b.textContent='Effacer';delete b.dataset.c}else{b.dataset.c=1;b.textContent='Confirmer ?'}};
 $('reset').onclick=e=>{const b=e.currentTarget;if(b.dataset.c){S=def();save();all();EDS.mine.fill();EDS.pub.fill();renderMyBuilds();renderPlayers();b.textContent='Réinitialiser';delete b.dataset.c}else{b.dataset.c=1;b.textContent='Confirmer ?'}};
-addEventListener('hashchange',()=>{const t=location.hash.slice(1);if((TABS.some(x=>x[0]===t)||(ADMIN&&t==='admin'))&&t!==S.tab){S.tab=t;renderNav()}});
+addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(/^b-/.test(t)&&pubs.some(p=>p.id===t.slice(2))){if(S.tab!=='joueurs')go('joueurs');openDetail(t.slice(2));return}if((TABS.some(x=>x[0]===t)||(ADMIN&&t==='admin'))&&t!==S.tab){S.tab=t;renderNav()}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&S.welcomed)$('welcome').classList.remove('on')});
 
 /* ---------- Builds ---------- */
@@ -757,6 +800,7 @@ function gains(b){const base=dps(b).boss;if(!base)return [];
 function solve(b,k,target){const f=x=>dps(b,{[k]:x}).boss;const cur=+b[k]||0;
  if(k==='rel'){if(f(0)<target)return null;let lo=0,hi=Math.max(cur,1)*100;if(f(hi)>=target)return hi;for(let i=0;i<80;i++){const m=(lo+hi)/2;f(m)>=target?lo=m:hi=m}return lo}
  let lo=0,hi=Math.max(cur,1);let n=0;while(f(hi)<target&&n++<200)hi*=2;if(f(hi)<target)return null;for(let i=0;i<80;i++){const m=(lo+hi)/2;f(m)>=target?hi=m:lo=m}return hi}
+const ratioTxt=(d,m)=>{const r=d/m;return r>=1?'×'+fmt(r,2):'−'+fmt((1-r)*100,1)+' %'};
 const bName=b=>[b.skin,b.weapon].filter(Boolean).join(' ');
 const pubs=[];let pubState='load';
 
@@ -918,9 +962,9 @@ function fixMyBuilds(){S.myBuilds=(S.myBuilds||[]).filter(x=>x&&typeof x==='obje
 const strip=b=>{const c=JSON.parse(JSON.stringify(b));delete c.id;delete c.name;delete c.t;return c};
 function saveMine(){const b=S.mine;if(!dps(b).boss){$('mine-msg').textContent='Remplis au moins les dégâts et la cadence.';return}
  fixMyBuilds();const ex=S.myBuilds.find(x=>x.id===S.cur);
- if(ex){Object.assign(ex,strip(b),{t:Date.now()});$('mine-msg').textContent=`« ${ex.name} » mis à jour.`}
+ if(ex){Object.assign(ex,strip(b),{t:Date.now()});cloudPut(ex);$('mine-msg').textContent=`« ${ex.name} » mis à jour.`}
  else{if(S.myBuilds.length>=MB_MAX){$('mine-msg').textContent=`Tu as déjà ${MB_MAX} builds : supprimes-en un d'abord.`;return}
-  const n={...strip(b),id:'m'+Date.now()+Math.random().toString(36).slice(2,5),name:bName(b)||'Build',t:Date.now()};S.myBuilds.unshift(n);S.cur=n.id;$('mine-msg').textContent=`« ${n.name} » enregistré dans Mes builds.`}
+  const n={...strip(b),id:'m'+Date.now()+Math.random().toString(36).slice(2,5),name:bName(b)||'Build',t:Date.now()};S.myBuilds.unshift(n);S.cur=n.id;cloudPut(n);$('mine-msg').textContent=`« ${n.name} » enregistré dans Mes builds.`}
  save();renderMyBuilds();EDS.mine.cmp();EDS.pub.cmp();setTimeout(()=>$('mine-msg').textContent='',2500)}
 function renderMyBuilds(){fixMyBuilds();const L=S.myBuilds;$('mbCount').textContent=L.length?`(${L.length})`:'';
  $('mbList').innerHTML=L.map(x=>{const r=RAR[rIdx(x.rarity)],on=x.id===S.cur;return `<div class="mb${on?' on':''}" data-mb="${esc(x.id)}" role="button" tabindex="0" aria-label="Ouvrir ${esc(x.name)}">${on?'<span class="tag">Ouvert</span>':''}
@@ -935,13 +979,13 @@ function askDel(id){const x=S.myBuilds.find(y=>y.id===id);if(!x)return;delId=id;
 const closeDel=()=>{$('delM').classList.remove('on');delId=null};
 $('dmCancel').onclick=closeDel;$('delM').addEventListener('click',e=>{if(e.target.id==='delM')closeDel()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('delM').classList.contains('on'))closeDel()});
-$('dmGo').onclick=()=>{const x=S.myBuilds.find(y=>y.id===delId);if(!x){closeDel();return}S.myBuilds=S.myBuilds.filter(y=>y.id!==delId);if(S.cur===delId)S.cur=null;save();renderMyBuilds();EDS.mine.cmp();toast(`« ${x.name} » supprimé.`);closeDel()};
+$('dmGo').onclick=()=>{const x=S.myBuilds.find(y=>y.id===delId);if(!x){closeDel();return}cloudDel(delId);S.myBuilds=S.myBuilds.filter(y=>y.id!==delId);if(S.cur===delId)S.cur=null;save();renderMyBuilds();EDS.mine.cmp();toast(`« ${x.name} » supprimé.`);closeDel()};
 function openMyBuild(id){const x=S.myBuilds.find(y=>y.id===id);if(!x)return;S.mine=Object.assign(newBuild(),strip(x));S.mine.acs=cleanAcs(S.mine.acs,S.mine.cores);S.mine.runes=cleanRunes(S.mine.runes);S.cur=id;save();EDS.mine.fill();renderMyBuilds();$('ed-mine').scrollIntoView({behavior:'smooth',block:'start'})}
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#mbList'))return;
  const ren=t.closest('[data-mbren]'),dup=t.closest('[data-mbdup]'),del=t.closest('[data-mbdel]');
  if(ren){e.stopPropagation();const x=S.myBuilds.find(y=>y.id===ren.dataset.mbren);const nm=ren.closest('.mb').querySelector('.nm');const inp=document.createElement('input');inp.value=x.name;inp.maxLength=40;inp.setAttribute('aria-label','Nom du build');nm.replaceWith(inp);inp.focus();inp.select();
-  const done=ok=>{if(ok&&inp.value.trim())x.name=inp.value.trim().slice(0,40);save();renderMyBuilds();EDS.mine.cmp()};inp.onkeydown=ev=>{ev.stopPropagation();if(ev.key==='Enter')done(true);if(ev.key==='Escape')done(false)};inp.onblur=()=>done(true);inp.onclick=ev=>ev.stopPropagation();return}
- if(dup){e.stopPropagation();const x=S.myBuilds.find(y=>y.id===dup.dataset.mbdup);if(S.myBuilds.length>=MB_MAX){toast(`Maximum ${MB_MAX} builds.`);return}const c={...JSON.parse(JSON.stringify(x)),id:'m'+Date.now()+Math.random().toString(36).slice(2,5),name:(x.name+' (copie)').slice(0,40),t:Date.now()};S.myBuilds.splice(S.myBuilds.indexOf(x)+1,0,c);save();renderMyBuilds();return}
+  const done=ok=>{if(ok&&inp.value.trim()&&x.name!==inp.value.trim().slice(0,40)){x.name=inp.value.trim().slice(0,40);x.t=Date.now();cloudPut(x)}save();renderMyBuilds();EDS.mine.cmp()};inp.onkeydown=ev=>{ev.stopPropagation();if(ev.key==='Enter')done(true);if(ev.key==='Escape')done(false)};inp.onblur=()=>done(true);inp.onclick=ev=>ev.stopPropagation();return}
+ if(dup){e.stopPropagation();const x=S.myBuilds.find(y=>y.id===dup.dataset.mbdup);if(S.myBuilds.length>=MB_MAX){toast(`Maximum ${MB_MAX} builds.`);return}const c={...JSON.parse(JSON.stringify(x)),id:'m'+Date.now()+Math.random().toString(36).slice(2,5),name:(x.name+' (copie)').slice(0,40),t:Date.now()};S.myBuilds.splice(S.myBuilds.indexOf(x)+1,0,c);cloudPut(c);save();renderMyBuilds();return}
  if(del){e.stopPropagation();askDel(del.dataset.mbdel);return}
  if(t.closest('#mbNew')){S.mine=newBuild();S.cur=null;save();EDS.mine.fill();renderMyBuilds();toast('Nouveau build vide : remplis-le puis enregistre-le.');return}
  const card=t.closest('[data-mb]');if(card)openMyBuild(card.dataset.mb)});
@@ -962,7 +1006,7 @@ $('pmGo').onclick=async()=>{const m=$('pmMsg');if(!DB){m.textContent='Publicatio
  const doc={...JSON.parse(JSON.stringify(b)),boss:dps(b).boss,t:Date.now(),reports:0,by:ME||''};
  $('pmGo').disabled=true;m.style.color='';m.textContent='Publication…';
  try{await DB.doc('builds/'+id).set(doc);closePubM();toast('Build publié dans Joueurs !')}
- catch(e){m.style.color='var(--mark)';m.textContent=e?.code==='auth'?'Connecte-toi pour publier.':'Publication impossible. Réessaie.';$('pmGo').disabled=false}};
+ catch(e){m.style.color='var(--mark)';m.textContent=e?.code==='auth'?'Connecte-toi pour publier.':spamMsg(e)||'Publication impossible. Réessaie.';$('pmGo').disabled=false}};
 async function publish(){const b=S.draft,msg=$('pub-msg');
  if(!dps(b).boss){msg.textContent='Remplis au moins les dégâts et la cadence.';return}
  if(!DB){msg.textContent='La publication n\'est pas disponible ici (connecte-toi à Claude).';return}
@@ -992,14 +1036,14 @@ function renderPlayers(){const f=S.pf;
  $('pCount').textContent=pubState==='ok'?`${pubs.length} build${pubs.length>1?'s':''} publié${pubs.length>1?'s':''}`:'';
  $('pList').innerHTML=pubState==='load'?'<p class="note">Chargement des builds…</p>':pubState==='off'?'<p class="note">Impossible de charger les builds. Vérifie ta connexion.</p>':!l.length?`<p class="note">${pubs.length?'Aucun build ne correspond à ces filtres.':'Aucun build publié pour l\'instant. Sois le premier, depuis l\'onglet Publier.'}</p>`:
   l.map(x=>{const b=x.b,d=dps(b).boss,r=RAR[rIdx(b.rarity)];return `<div class="pl" data-open-b="${esc(x.id)}" tabindex="0" role="button" aria-label="Voir le détail de ${esc(bName(b))}" style="border-left-color:${r[1]}${r[2]?';border-image:'+r[2].replace('90deg','180deg')+' 1':''}"><div><h4>${esc(bName(b))} <small><span class="dot" style="background:${rBg(r)};width:9px;height:9px"></span>${esc(b.rarity)}</small></h4><div class="meta">${authorChip(b)}${esc([b.pseudo&&b.pseudo!==NAMES[b.by]?.name?b.pseudo:'',b.t?new Date(b.t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):'',USAGE.find(u=>u[0]===b.usage)[1]].filter(Boolean).join(', '))}</div></div>
-   <div class="v"><b>${big(d)}</b>${mine?`<span class="${d>=mine?'up':'down'}">×${fmt(d/mine,2)}</span>`:''}</div>
+   <div class="v"><b>${big(d)}</b>${mine?`<span class="${d>=mine?'up':'down'}">${ratioTxt(d,mine)}</span>`:''}</div>
    <div class="acts">${voteBtn(x.id)}<button class="lnk" data-cmp="${esc(x.id)}">Comparer</button><button class="lnk m" data-rep="${esc(x.id)}">${x.rep?'Signalé':'Signaler'}</button></div>
    ${b.note?`<div class="nt">${esc(b.note)}</div>`:''}</div>`}).join('');renderRank()}
 document.addEventListener('click',async e=>{const t=e.target;
  if(t.dataset.fu!=null){S.pf.u=t.dataset.fu;renderPlayers();save()}
  if(t.dataset.fs){S.pf.s=t.dataset.fs;renderPlayers();save()}
  if(t.dataset.cmp){cmpPick.mine='p'+t.dataset.cmp;go('build');EDS.mine.cmp();EDS.mine.showTab('c');$('mine-cmp').scrollIntoView({block:'center'})}
- if(t.dataset.rep){const x=pubs.find(p=>p.id===t.dataset.rep);if(!x||x.rep||!DB)return;x.rep=1;t.textContent='Signalé';
+ if(t.dataset.rep){const x=pubs.find(p=>p.id===t.dataset.rep);if(!x||x.rep||!DB)return;{const a=API();if(a){await a.ready;if(!a.me){toast('Connecte-toi pour signaler un build.');a.login();return}}}x.rep=1;t.textContent='Signalé';
   try{await DB.doc('builds/'+x.id).update({reports:(x.b.reports||0)+1})}catch(err){t.textContent='Signalement impossible'}}
 });
 $('fW').onchange=e=>{S.pf.w=e.target.value;renderPlayers();save()};$('fR').onchange=e=>{S.pf.r=e.target.value;renderPlayers();save()};
@@ -1007,7 +1051,7 @@ function openDetail(id){const x=pubs.find(p=>p.id===id);if(!x)return;const b=x.b
  const used=ACC.filter(([k])=>{const a=b.acs[k];return a.rar||a.stat||a.lines.some(l=>l.k)});
  $('detBox').innerHTML=`<div class="dhd"><h2 id="dT">${esc(bName(b))}</h2><div class="meta"><span class="dot" style="background:${rBg(r)}"></span>${esc(b.rarity)} · ${b.by?authorChip(b):esc(b.pseudo||'anonyme')}${b.t?' · '+esc(new Date(b.t).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})):''} · ${USAGE.find(u=>u[0]===b.usage)[1]}</div>
   <button class="dcl" id="dClose" aria-label="Fermer">×</button>
-  <div class="dps" style="margin:16px 0 0"><b>${big(d.boss)}</b><span class="note">DPS boss${mine?` · <span class="${d.boss>=mine?'up':'down'}">×${fmt(d.boss/mine,2)} par rapport à ton build</span>`:''}</span></div></div>
+  <div class="dps" style="margin:16px 0 0"><b>${big(d.boss)}</b><span class="note">DPS boss${mine?` · <span class="${d.boss>=mine?'up':'down'}">${ratioTxt(d.boss,mine)} par rapport à ton build</span>`:''}</span></div></div>
  <div class="dbd">
   ${b.note?`<p style="margin:0 0 6px">${esc(b.note)}</p>`:''}
   <div class="kv"><div><span>DPS normal</span><b>${big(d.normal)}</b></div><div><span>Un critique</span><b>${big(d.crit)}</b></div><div><span>Projectiles / s</span><b>${fmt(d.proj,0)}</b></div><div><span>Tir par chargeur</span><b>${d.magT?fmt(d.magT,2)+' s':'—'}</b></div><div><span>Temps de tir</span><b>${fmt(d.up*100,1)} %</b></div><div><span>Critique moyen</span><b>×${fmt(d.cavg,2)}</b></div></div>
@@ -1019,10 +1063,14 @@ function openDetail(id){const x=pubs.find(p=>p.id===id);if(!x)return;const b=x.b
    ${a.stat?`<div class="ln2" style="color:var(--gold2);align-items:center"><span class="cl">${coreImg(coreOf(a.stat),26)}<span>Core : ${esc(a.stat)}${a.tier?' T'+esc(a.tier):''}</span></span><span>${esc(coreTxt(coreOf(a.stat),a.tier)||a.val)}</span></div>`:''}</div>`}).join('')}</div>`:'<p class="note" style="margin:0">Aucun accessoire renseigné.</p>'}
   <h3>Runes</h3>
   ${(b.runes||[]).some(r=>r.name)?`<div class="dac">${b.runes.filter(r=>r.name).map(r=>{const c=r.rar?RAR[rIdx(r.rar)]:null;return `<div class="acc on" style="${c?'--rc:'+c[1]:''}"><div class="ah"><b>${esc(r.name)}</b>${r.rar?`<span class="note" style="margin-left:auto">${esc(r.rar)}</span>`:''}</div>${r.val?`<div class="ln2"><span>${esc(r.val)}</span></div>`:''}</div>`}).join('')}</div>`:'<p class="note" style="margin:0">Aucune rune renseignée.</p>'}
-  <div class="dft">${voteBtn(x.id)}<button class="btn gold" data-cmp="${esc(x.id)}">Comparer avec mon build</button>${ADMIN?`<button class="btn" data-adel="${esc(x.id)}" style="color:var(--mark)">Supprimer (admin)</button>`:''}<button class="btn" id="dClose2">Fermer</button></div>
+  <h3>Commentaires <small class="note" id="cmN"></small></h3>
+  <div id="cmList" class="cml"><p class="note" style="margin:0">Chargement…</p></div>
+  <div class="cmf"><textarea id="cmText" maxlength="500" placeholder="Écris un commentaire…" aria-label="Ton commentaire"></textarea><button class="btn gold" id="cmSend" type="button">Envoyer</button></div>
+  <p class="note" id="cmMsg" style="margin:6px 0 0" aria-live="polite"></p>
+  <div class="dft">${voteBtn(x.id)}<button class="btn" data-share="${esc(x.id)}" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Partager</button><button class="btn gold" data-cmp="${esc(x.id)}">Comparer avec mon build</button>${ADMIN?`<button class="btn" data-adel="${esc(x.id)}" style="color:var(--mark)">Supprimer (admin)</button>`:''}<button class="btn" id="dClose2">Fermer</button></div>
  </div>`;
- $('detail').classList.add('on');$('dClose').focus();lastOpen=id}
-let lastOpen=null;const closeDetail=()=>{$('detail').classList.remove('on');const r=lastOpen&&document.querySelector(`[data-open-b="${CSS.escape(lastOpen)}"]`);r?.focus?.()};
+ $('detail').classList.add('on');$('dClose').focus();lastOpen=id;loadComments(id);try{history.replaceState(null,'','#b-'+id)}catch(e){}}
+let lastOpen=null;const closeDetail=()=>{$('detail').classList.remove('on');try{history.replaceState(null,'','#'+S.tab)}catch(e){}const r=lastOpen&&document.querySelector(`[data-open-b="${CSS.escape(lastOpen)}"]`);r?.focus?.()};
 $('detail').addEventListener('click',e=>{if(e.target.id==='detail'||e.target.id==='dClose'||e.target.id==='dClose2'||e.target.dataset.cmp)closeDetail()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('detail').classList.contains('on'))closeDetail();if((e.key==='Enter'||e.key===' ')&&e.target.dataset?.openB){e.preventDefault();openDetail(e.target.dataset.openB)}});
 document.addEventListener('click',e=>{if(e.target.closest('.acts'))return;const row=e.target.closest('[data-open-b]');if(row)openDetail(row.dataset.openB)});
@@ -1040,7 +1088,7 @@ async function initDB(){const db=await window.claude?.use?.('db').catch(()=>null
  try{db.doc('site/announce').onSnapshot(sn=>{if(sn.exists){ANN=cleanAnn(sn.data());renderAnn();if(ADMIN&&!$('anTitle').matches(':focus')&&!$('anItems').matches(':focus'))fillAnnForm()}},()=>{})}catch(e){}
  initAdmin(db);
  const timer=setTimeout(()=>{if(pubState==='load'){pubState='off';renderPlayers()}},10000);
- try{db.collection('builds').onSnapshot(snap=>{clearTimeout(timer);pubs.length=0;snap.docs.forEach(d=>pubs.push({id:d.id,b:cleanPub(d.data()),rep:0}));pubState='ok';renderPlayers();renderAdmin();renderAdmin2();EDS.mine?.cmp();EDS.pub?.cmp()},()=>{clearTimeout(timer);pubState='off';renderPlayers()})}
+ try{db.collection('builds').onSnapshot(snap=>{clearTimeout(timer);pubs.length=0;snap.docs.forEach(d=>pubs.push({id:d.id,b:cleanPub(d.data()),rep:0}));pubState='ok';renderPlayers();if(window.EVR_PENDING&&pubs.some(p=>p.id===window.EVR_PENDING)){const pid=window.EVR_PENDING;window.EVR_PENDING=null;setTimeout(()=>openDetail(pid),50)}renderAdmin();renderAdmin2();EDS.mine?.cmp();EDS.pub?.cmp()},()=>{clearTimeout(timer);pubState='off';renderPlayers()})}
  catch(e){clearTimeout(timer);pubState='off';renderPlayers()}}
 
 /* ---------- Communauté : votes, profils, classement, codes, avis ---------- */
@@ -1089,7 +1137,7 @@ $('prof').addEventListener('click',async e=>{const t=e.target;if(t.id==='prof'||
 
 /* codes */
 let CODES=[];
-async function loadCodes(){const a=API();if(!a){$('codeList').innerHTML='<p class="note">Les codes ne sont pas disponibles.</p>';return}try{CODES=await a.codes()}catch(e){CODES=null}renderCodes()}
+async function loadCodes(){setTimeout(()=>{if(S.tab==='codes')seeCodes();renderNav()},0);const a=API();if(!a){$('codeList').innerHTML='<p class="note">Les codes ne sont pas disponibles.</p>';return}try{CODES=await a.codes()}catch(e){CODES=null}renderCodes()}
 function renderCodes(){const a=API(),can=!!a?.perm?.('codes');$('codeAdd').hidden=!can;
  if(CODES&&$('admCodes')){$('admCodeN').textContent=CODES.filter(c=>!c.expired).length+' actif'+(CODES.filter(c=>!c.expired).length>1?'s':'');
   $('admCodes').innerHTML=CODES.length?CODES.map(c=>`<div class="acode${c.expired?' exp':''}"><div><b>${esc(c.code)}</b>${c.reward?`<div class="note">${esc(c.reward)}</div>`:''}</div><div class="acts">${c.expired?'<span class="badge">Expiré</span>':'<span class="badge ok">Actif</span>'}<button class="lnk" data-cexp="${c.id}" data-v="${c.expired?0:1}" data-code="${esc(c.code)}">${c.expired?'Remettre actif':'Marquer expiré'}</button><button class="lnk d" data-cdel="${c.id}" data-code="${esc(c.code)}">Supprimer</button></div></div>`).join(''):'<p class="note" style="margin:0">Aucun code pour l\'instant. Ajoute le premier ci-dessus.</p>'}
@@ -1121,15 +1169,16 @@ const openFb=async()=>{const a=API();if(!a)return;await a.ready;if(!a.me){toast(
 $('fbBtn').onclick=openFb;$('fbCancel').onclick=()=>$('fbM').classList.remove('on');
 $('fbM').addEventListener('click',e=>{if(e.target.id==='fbM')$('fbM').classList.remove('on')});
 $('fbSend').onclick=async()=>{const m=$('fbMsg').value.trim();if(m.length<3){$('fbOut').textContent='Écris au moins quelques mots.';return}
- $('fbSend').disabled=true;$('fbOut').textContent='Envoi…';try{await API().sendFeedback(fbKind,m);$('fbMsg').value='';$('fbM').classList.remove('on');toast('Merci ! Ton avis a bien été envoyé.')}catch(e){$('fbOut').textContent=API()?.banned?'Ton compte est banni.':'Envoi impossible, réessaie.'}$('fbSend').disabled=false};
+ $('fbSend').disabled=true;$('fbOut').textContent='Envoi…';try{await API().sendFeedback(fbKind,m);$('fbMsg').value='';$('fbM').classList.remove('on');toast('Merci ! Ton avis a bien été envoyé.')}catch(e){$('fbOut').textContent=API()?.banned?'Ton compte est banni.':spamMsg(e)||'Envoi impossible, réessaie.'}$('fbSend').disabled=false};
 
 /* panel admin : stats, avis, bannis, Discord */
 let FB=[],BANS=[],MEMBERS=[],ADMS=[],fbFilter='new';
 async function loadAdmin2(){const a=API();if(!a||!ADMIN)return;
  const [st,fb,bn,mm,ad]=await Promise.all([a.stats().catch(()=>null),a.perm('feedback')?a.feedback().catch(()=>[]):[],a.perm('ban')?a.bans().catch(()=>[]):[],a.perm('ban')?a.members().catch(()=>[]):[],a.admins().catch(()=>[])]);
  FB=fb||[];BANS=bn||[];MEMBERS=mm||[];ADMS=ad||[];
- if(st){const T=[['Membres',st.members,`+${st.members_week} cette semaine`],['Builds publiés',st.builds,`+${st.builds_week} cette semaine`],['J\'aime donnés',st.votes,''],['Codes actifs',st.codes,''],['Avis à lire',st.feedback_new,''],['Joueurs bannis',st.banned,'']];
+ if(st){const T=[['Visiteurs aujourd\'hui',st.visits_today??0,''],['Visiteurs (7 jours)',st.visits_week??0,''],['Visiteurs au total',st.visits_total??0,''],['Membres',st.members,`+${st.members_week} cette semaine`],['Builds publiés',st.builds,`+${st.builds_week} cette semaine`],['J\'aime donnés',st.votes,''],['Codes actifs',st.codes,''],['Avis à lire',st.feedback_new,''],['Joueurs bannis',st.banned,''],['Commentaires',st.comments??0,'']];
   $('stTiles').innerHTML=T.map(([l,v,s2])=>`<div class="stat"><b>${fmt(+v||0)}</b><span>${l}${s2?`<br><span class="up">${s2}</span>`:''}</span></div>`).join('')}
+ renderVisits();
  if(a.isOwner){try{$('dcUrl').value=await a.webhook()}catch(e){}}
  needNames([...FB.map(f=>f.user_id),...BANS.map(b=>b.user_id),...BANS.map(b=>b.by)]);renderAdmin2()}
 function renderAdmin2(){if(!ADMIN)return;
@@ -1157,8 +1206,68 @@ $('dcSave').onclick=async()=>{const u=$('dcUrl').value.trim();if(u&&!/^https:\/\
 $('dcTest').onclick=async()=>{try{await API().testWebhook();$('dcMsg').textContent='Message d\'essai envoyé : regarde ton salon Discord.'}catch(e){$('dcMsg').textContent='Test impossible.'}};
 $('dcOff').onclick=async()=>{$('dcUrl').value='';$('dcSave').click()};
 
+/* ---------- Mise à jour 3 : synchro, partage, commentaires, codex, visites, sauvegarde ---------- */
+const spamMsg=e=>/rate_limit/.test(String(e?.message||''))?'Doucement ! Trop d\'actions d\'un coup : réessaie dans quelques minutes.':null;
+/* builds liés au compte */
+let syncing=false;
+async function syncMyBuilds(){const a=API(),el=$('mbSync');if(!a||syncing)return;await a.ready;
+ if(!a.me){el.innerHTML='<button class="lnk" type="button" id="mbLogin" style="padding:0;min-height:0">Connecte-toi</button> pour retrouver tes builds sur tous tes appareils.';$('mbLogin').onclick=()=>a.login();return}
+ syncing=true;el.textContent='Synchronisation…';
+ try{const rows=await a.myBuildsPull()||[];const cloud=rows.map(r=>({...(r.data||{}),id:r.id,name:r.name||'Build',t:Date.parse(r.t)||0}));
+  if(S.syncedUser!==a.me.id){const map=new Map(cloud.map(x=>[x.id,x]));
+   for(const x of (S.myBuilds||[])){fixMyBuilds();const c=map.get(x.id);if(!c||(x.t||0)>(c.t||0)){map.set(x.id,x);try{await a.myBuildPut(x)}catch(e){}}}
+   S.myBuilds=[...map.values()].sort((p,q)=>(q.t||0)-(p.t||0)).slice(0,MB_MAX);S.syncedUser=a.me.id}
+  else S.myBuilds=cloud.sort((p,q)=>(q.t||0)-(p.t||0));
+  save();renderMyBuilds();el.innerHTML='<span class="up">☁</span> Enregistrés dans ton compte : tu les retrouves sur tous tes appareils.'}
+ catch(e){el.textContent='Synchronisation impossible pour le moment : tes builds restent dans ce navigateur.'}
+ syncing=false}
+async function cloudPut(x){const a=API();if(!a?.me||!x)return;try{await a.myBuildPut(x)}catch(e){toast(spamMsg(e)||'Ce build n\'a pas pu être envoyé dans ton compte.')}}
+async function cloudDel(id){const a=API();if(!a?.me)return;try{await a.myBuildDel(id)}catch(e){}}
+/* partage */
+document.addEventListener('click',async e=>{const b=e.target.closest?.('[data-share]');if(!b)return;const url=location.origin+location.pathname+'#b-'+b.dataset.share;
+ try{await navigator.clipboard.writeText(url);toast('Lien copié : colle-le sur Discord ou ailleurs.')}catch(err){prompt?.('Copie ce lien :',url)}});
+/* commentaires */
+let cmFor=null;
+async function loadComments(id){cmFor=id;const a=API(),box=$('cmList');if(!box)return;
+ if(!a){box.innerHTML='<p class="note" style="margin:0">Les commentaires ne sont pas disponibles.</p>';$('cmText').disabled=true;$('cmSend').disabled=true;return}
+ let L=[];try{L=await a.comments(id)}catch(e){box.innerHTML='<p class="note" style="margin:0">Impossible de charger les commentaires.</p>';return}
+ if(cmFor!==id)return;await needNames(L.map(c=>c.user_id));const me=a.me?.id,mod=a.perm?.('builds_delete');
+ $('cmN').textContent=L.length?`(${L.length})`:'';
+ box.innerHTML=L.length?L.map(c=>{const n=NAMES[c.user_id]||{};return `<div class="cm">${avImg(n)}<div><div class="cmh"><button class="au" data-prof="${esc(c.user_id||'')}"><b>${esc(n.name||'Joueur')}</b></button><span class="note">${esc(new Date(c.t).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</span>${c.user_id===me||mod?`<button class="lnk m" data-cmdel="${c.id}" type="button">Supprimer</button>`:''}</div><p>${esc(c.text)}</p></div></div>`}).join(''):'<p class="note" style="margin:0">Aucun commentaire pour l\'instant. Sois le premier !</p>';
+ const ta=$('cmText');ta.disabled=false;$('cmSend').disabled=false;ta.placeholder=a.me?'Écris un commentaire…':'Connecte-toi pour commenter.'}
+document.addEventListener('click',async e=>{const t=e.target;const a=API();
+ if(t.id==='cmSend'){if(!a)return;await a.ready;if(!a.me){toast('Connecte-toi pour commenter.');a.login();return}if(a.banned){toast('Ton compte est banni.');return}
+  const v=$('cmText').value.trim();if(!v){$('cmMsg').textContent='Écris quelque chose.';return}
+  t.disabled=true;$('cmMsg').textContent='Envoi…';try{await a.addComment(cmFor,v);$('cmText').value='';$('cmMsg').textContent='';loadComments(cmFor)}catch(err){$('cmMsg').textContent=spamMsg(err)||'Envoi impossible, réessaie.'}t.disabled=false}
+ const d=t.closest?.('[data-cmdel]');if(d){twoStep(d,async()=>{try{await a.delComment(+d.dataset.cmdel);loadComments(cmFor)}catch(err){toast('Suppression impossible.')}})}});
+/* badge « nouveau code » */
+function codesSeen(){try{return +localStorage.getItem('evr.codesSeen')||0}catch(e){return 0}}
+const maxCode=()=>Math.max(0,...(CODES||[]).filter(c=>!c.expired).map(c=>+c.id||0));
+const newCodes=()=>typeof CODES!=='undefined'&&CODES&&maxCode()>codesSeen();
+function seeCodes(){if(!CODES)return;try{localStorage.setItem('evr.codesSeen',String(maxCode()))}catch(e){}}
+/* codex des cores */
+let cxQ='',cxF='all';
+function renderCodex(){const box=$('cxList');if(!box)return;const q=norm2(cxQ);
+ const L=CORES.filter(c=>(cxF==='all'||(cxF==='boss'&&c[7])||(cxF==='other'&&!c[7]))&&(!q||norm2(c[1]+' '+c[5]+' '+c[6]).includes(q)));
+ const TC=['#4fa86a','#3fb5b5','#c9963f','#e0573c','#8a5cf0','#7a8aa8','#3f6fe0','#9fd0f0','#e0507a'];
+ box.innerHTML=L.length?L.map(c=>{const from=c[3].findIndex(v=>v!=null)+1;return `<article class="card cx"><div class="cxh">${coreImg(c,56)}<div><h3>${esc(c[1])}</h3><span class="cxt" style="--tc:${TC[from-1]}">Dès le tier ${from}</span>${c[7]?'<span class="badge ok" style="margin-left:6px">Compte dans le DPS</span>':''}</div></div>
+  <p>${esc(c[5])}</p><p class="note">${esc(c[6])}</p>
+  <div class="cxg">${c[3].map((v,i)=>`<div class="${v==null?'off':''}"><span style="--tc:${TC[i]}">${i+1}</span><b>${v==null?'–':(c[4]==='+'&&v>0?'+':'')+v+' %'}</b></div>`).join('')}</div></article>`}).join(''):'<p class="note">Aucun core ne correspond.</p>'}
+const norm2=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+$('cxQ').addEventListener('input',e=>{cxQ=e.target.value;renderCodex()});
+$('cxF').addEventListener('click',e=>{const b=e.target.closest('[data-cxf]');if(!b)return;cxF=b.dataset.cxf;$('cxF').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderCodex()});
+/* visites */
+function trackVisit(){const a=API();if(!a)return;try{let v=localStorage.getItem('evr.vid');if(!v){v=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('evr.vid',v)}
+ const day=new Date().toDateString();if(localStorage.getItem('evr.vday')===day)return;localStorage.setItem('evr.vday',day);a.trackVisit(v)}catch(e){}}
+async function renderVisits(){const a=API();if(!a||!ADMIN)return;let L=[];try{L=await a.visitsByDay(14)||[]}catch(e){return}
+ const mx=Math.max(1,...L.map(x=>+x.n||0));$('stVisits').innerHTML=L.map(x=>{const d=new Date(x.day+'T12:00:00');return `<div class="vb" title="${esc(d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))} : ${+x.n||0}"><i style="height:${Math.max(2,(+x.n||0)/mx*100)}%"></i><b>${+x.n||0}</b><span>${d.getDate()}</span></div>`}).join('')}
+/* sauvegarde */
+$('bkGo').onclick=async()=>{const a=API(),m=$('bkMsg');if(!a)return;$('bkGo').disabled=true;m.textContent='Préparation…';
+ try{const data=await a.backup();const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download=`evilreborn-sauvegarde-${new Date().toISOString().slice(0,10)}.json`;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);
+  const n=(data.builds||[]).length;m.textContent=`Sauvegarde téléchargée : ${n} build${n>1?'s':''}, ${(data.codes||[]).length} codes, ${(data.commentaires||[]).length} commentaires.`;logAct('a téléchargé une sauvegarde du site')}
+ catch(e){m.textContent='Sauvegarde impossible.'}$('bkGo').disabled=false};
 async function initCommunity(){const a=API();if(!a){$('codeList').innerHTML='<p class="note">Les codes ne sont pas disponibles.</p>';return}
- await a.ready;$('fbBtn').hidden=false;loadVotes();loadCodes();a.on('votes',loadVotes);a.on('codes',loadCodes);
+ await a.ready;$('fbBtn').hidden=false;loadVotes();loadCodes();a.on('votes',loadVotes);a.on('codes',loadCodes);a.on('comments',()=>{if($('detail').classList.contains('on')&&cmFor)loadComments(cmFor)});trackVisit();syncMyBuilds();
  if(S.jv)showJV();}
 
 /* ---------- Admin ---------- */
@@ -1200,7 +1309,7 @@ async function initAdmin(db){const u=await window.claude?.use?.('user').catch(()
  try{db.collection('adminlog').orderBy('t','desc').limit(60).onSnapshot(sn=>{logs=sn.docs.map(d=>{const x=d.data();return{by:String(x.by||''),what:String(x.what||''),t:Number(x.t)||0}});renderAdmin()},()=>{})}catch(e){}
  renderAdmin();loadAdmin2()}
 const start=d=>{load(d);if(S.tab==='historique')S.tab='raid';if(S.tab==='publier')S.tab='build';if(!TABS.some(t=>t[0]===S.tab)&&S.tab!=='admin')S.tab='accueil';S.mine=Object.assign(newBuild(),S.mine||{});S.draft=Object.assign(newBuild(),S.draft||{});[S.mine,S.draft].forEach(b=>{b.acs=cleanAcs(b.acs,b.cores);b.cores=[];b.runes=cleanRunes(b.runes)});
- EDS.mine=editor('mine','mine',false);EDS.pub=editor('pub','draft',true);all();EDS.mine.fill();EDS.pub.fill();renderMyBuilds();renderPlayers();renderAnn();initDB();initCommunity()};
+ EDS.mine=editor('mine','mine',false);EDS.pub=editor('pub','draft',true);all();EDS.mine.fill();EDS.pub.fill();renderMyBuilds();renderCodex();renderPlayers();renderAnn();initDB();initCommunity()};
 const h=window.claude?.hot;h?.snapshot?.(()=>JSON.parse(JSON.stringify(S||{})));
 h?.ready?h.ready(start):start(h?.data??{});
 }
