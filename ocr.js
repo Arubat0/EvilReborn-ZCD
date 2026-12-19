@@ -21,6 +21,35 @@
     ["prc", ["pierce", "perforation", "penetration"]],
     ["dmg", ["damage", "degats", "degat", "dmg"]],
   ];
+  // Emplacements d'accessoires (anglais et français)
+  const SLOTS = [
+    ["rear", ["rear grip", "adherence arriere", "poignee arriere"]],
+    ["grip", ["foregrip", "front grip", "poignee avant"]],
+    ["sil", ["suppressor", "silencer", "silencieux"]],
+    ["vue", ["sight", "scope", "viseur", "lunette", "vue"]],
+    ["laser", ["laser"]],
+    ["stock", ["stock", "crosse"]],
+    ["mag", ["magazine", "chargeur"]],
+  ];
+  // Cores : nom affiché en jeu (français) et en anglais
+  const CORES = [
+    ["Vol de vie lors de l'élimination", ["vol de vie", "lifesteal", "life steal"]],
+    ["Vitesse lors de l'élimination", ["vitesse lors de", "speed on kill", "kill speed"]],
+    ["Économiseur de munitions", ["economiseur de munitions", "economiseur", "ammo saver"]],
+    ["Explosion à la mort", ["explosion a la mort", "death explosion", "explode on death"]],
+    ["Chance de largage", ["chance de largage", "drop chance core"]],
+    ["Combat rapproché", ["combat rapproche", "close combat", "close range"]],
+    ["Meilleur lancer", ["meilleur lancer", "better roll"]],
+    ["Tir lointain", ["tir lointain", "long shot", "long range"]],
+    ["Exécuter", ["executer", "execute"]],
+    ["Vitalité", ["vitalite", "vitality"]],
+    ["Esquive", ["esquive", "dodge"]],
+    ["Brûler", ["bruler", "burn"]],
+    ["Poison", ["poison"]],
+    ["Givre", ["givre", "frost"]],
+    ["Combo", ["combo"]],
+    ["Chance", ["chance", "luck"]],
+  ];
   const ALL = LABELS.flatMap(([k, ls]) => ls.map((l) => [k, l])).sort((a, b) => b[1].length - a[1].length);
   const norm = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[’`]/g, "'");
 
@@ -87,6 +116,45 @@
     return out;
   }
 
+  // Une capture d'accessoire : nom de l'emplacement, rareté, 3 stats (% et rank) et core
+  function parseAcc(text) {
+    const lines = text.split(/\n+/).map((l) => l.trim()).filter(Boolean), nl = lines.map(norm), flat = norm(text);
+    let slot = null;
+    for (const l of nl) {
+      if (l.length > 34) continue;
+      const hit = SLOTS.find(([, ks]) => ks.some((k) => new RegExp("(^|[^a-z])" + k + "([^a-z]|$)").test(l) && !/size|taille|de tir/.test(l)));
+      if (hit) { slot = hit[0]; break; }
+    }
+    if (!slot) return null;
+    const acc = { rar: "", stat: "", tier: "", val: "", lines: [] };
+    const r = RAR.find((x) => new RegExp("\\b" + norm(x) + "\\b").test(flat)); if (r) acc.rar = r;
+    // stats : libellé + nombre % + rank
+    for (let i = 0; i < nl.length && acc.lines.length < 3; i++) {
+      const hit = ALL.find(([, l]) => nl[i].includes(l));
+      if (!hit) continue;
+      const [k, l] = hit, rest = lines[i].slice(nl[i].indexOf(l) + l.length);
+      const m = rest.match(/([+-]?\d+(?:[.,]\d+)?)\s*%?/); if (!m) continue;
+      const after = rest.slice(rest.indexOf(m[0]) + m[0].length);
+      const rk = ((after.match(/\b(SSS|SS|S|A|B|C|D|E|F)\b/i) || lines[i].match(/^\s*(SSS|SS|S|A|B|C|D|E|F)\b/) || [])[1] || "").toUpperCase();
+      if (acc.lines.some((x) => x.k === k)) continue;
+      acc.lines.push({ k, v: String(parseFloat(m[1].replace(",", "."))), r: rk });
+    }
+    // core et tier : une ligne qui commence par le nom d'un core (le plus long d'abord)
+    const KEYS = CORES.flatMap(([n, ks]) => ks.map((k) => [n, k])).sort((x, y) => y[1].length - x[1].length);
+    for (const l of nl) {
+      if (ALL.some(([, lab]) => l.includes(lab)) && !/^(chance|combo|poison)\b/.test(l)) continue;
+      const hit = KEYS.find(([, k]) => new RegExp("^[^a-z]*(?:core\\s*:?\\s*)?" + k + "([^a-z]|$)").test(l));
+      if (!hit) continue;
+      if (hit[1] === "chance" && /chance de (critique|drop)|crit/.test(l)) continue;
+      acc.stat = hit[0];
+      const t = l.match(/\b(?:t|tier|niveau|niv\.?)\s?([1-9])\b/) || flat.match(/\b(?:tier|t)\s?([1-9])\b/);
+      if (t) acc.tier = t[1];
+      break;
+    }
+    while (acc.lines.length < 3) acc.lines.push({ k: "", v: "", r: "" });
+    return { slot, acc };
+  }
+
   window.EVR_OCR = async function (files, onProgress) {
     onProgress?.(0, "load");
     await loadLib();
@@ -94,12 +162,19 @@
       logger: (m) => { if (m.status === "recognizing text") onProgress?.(Math.round((m.progress || 0) * 100), "read"); },
     });
     try {
-      let text = "";
-      for (const f of files) { const c = await prep(f); const { data } = await worker.recognize(c); text += "\n" + (data.text || ""); }
-      const r = parse(text);
-      r._text = text;
-      return r;
+      const out = { acs: {} }; let all = "";
+      for (const f of files) {
+        const c = await prep(f); const { data } = await worker.recognize(c); const t = data.text || ""; all += "\n" + t;
+        const w = parse(t), nStats = LABELS.filter(([k]) => w[k] != null).length;
+        const a = parseAcc(t);
+        // carte d'arme si on trouve l'arme ou au moins 4 stats ; sinon fiche d'accessoire
+        if (a && !(w.weapon && nStats >= 4)) out.acs[a.slot] = a.acc;
+        else Object.assign(out, Object.fromEntries(Object.entries(w).filter(([, v]) => v != null)));
+      }
+      out._text = all;
+      return out;
     } finally { worker.terminate(); }
   };
   window.EVR_OCR_parse = parse;
+  window.EVR_OCR_parseAcc = parseAcc;
 })();

@@ -725,7 +725,7 @@ function edHTML(p,pub){return `<div class="edw"><div class="edf">
  <div class="card blk"><h3>Ton arme</h3>
   <label class="drop" id="${p}-drop"><input type="file" id="${p}-file" accept="image/png,image/jpeg,image/webp,image/gif" multiple>
    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg>
-   <span><b>Remplir avec une capture</b>Glisse, colle (Ctrl+V) ou clique. Tout se remplit tout seul.</span>
+   <span><b>Remplir avec une capture</b>Glisse, colle (Ctrl+V) ou clique. Mets ta carte d'arme et tes accessoires : plusieurs captures d'un coup, ça marche.</span>
    <span class="st" id="${p}-st"></span></label>
   <div class="or"><span>ou remplis à la main</span></div>
   <div class="trio"><div class="fi"><label for="${p}-weapon">Arme</label><select id="${p}-weapon">${WEAP.map(w=>`<option>${w}</option>`).join('')}</select></div>
@@ -836,10 +836,11 @@ async function ocrShot(p,key,files,fill){const st=$(p+'-st');files=files.slice(0
   if(r.skin){b.skin=String(r.skin).slice(0,40);got.push('skin')}
   if(RAR.some(x=>x[0]===r.rarity)){b.rarity=r.rarity;got.push('rarity')}
   STATS.forEach(([k])=>{const v=Number(r[k]);if(r[k]!=null&&isFinite(v)){b[k]=v;n++;got.push(k)}});
+  let na=0;if(r.acs&&typeof r.acs==='object'){const c=cleanAcs(r.acs);ACC.forEach(([k])=>{const a=c[k];if(!(r.acs[k]))return;const co=coreOf(a.stat);if(co){a.stat=co[1];if(!a.tier||coreVal(co,a.tier)==null)a.tier=String(co[3].findIndex(v=>v!=null)+1);a.val=coreTxt(co,a.tier)}if(a.rar||a.stat||a.lines.some(x=>x.k)){b.acs[k]=a;na++;got.push('acc:'+k)}})}
   save();fill();
-  got.forEach(k=>{const e=$(p+'-'+k);if(!e)return;e.classList.add('auto');setTimeout(()=>e.classList.remove('auto'),6000)});
-  const parts=[];if(got.includes('weapon'))parts.push('arme');if(got.includes('rarity'))parts.push('rareté');if(n)parts.push(n+' stat'+(n>1?'s':''));
-  st.textContent=parts.length?`Rempli automatiquement : ${parts.join(', ')}. Les champs en vert viennent de la capture : vérifie-les avant d'enregistrer.`+(n<8?' Les stats manquantes sont à remplir à la main.':''):'Rien n\'a pu être lu sur cette capture. Essaie une image plus nette, avec seulement la carte d\'arme.';
+  got.forEach(k=>{const e=k.startsWith('acc:')?$(p+'-accs').querySelector(`[data-ak="${k.slice(4)}"]`)?.closest('.acc'):$(p+'-'+k);if(!e)return;if(k.startsWith('acc:'))e.open=true;e.classList.add('auto');setTimeout(()=>e.classList.remove('auto'),6000)});
+  const parts=[];if(got.includes('weapon'))parts.push('arme');if(got.includes('rarity'))parts.push('rareté');if(n)parts.push(n+' stat'+(n>1?'s':''));if(na)parts.push(na+' accessoire'+(na>1?'s':''));
+  st.textContent=parts.length?`Rempli automatiquement : ${parts.join(', ')}. Les champs en vert viennent de la capture : vérifie-les avant d'enregistrer.`+(n&&n<8?' Les stats manquantes sont à remplir à la main.':''):'Rien n\'a pu être lu sur cette capture. Essaie une image plus nette, avec seulement la carte d\'arme.';
  }catch(e){st.textContent='La capture n\'a pas pu être lue. Vérifie ta connexion, puis réessaie ou remplis à la main.'}}
 async function readShot(p,key,files,fill){const st=$(p+'-st');files=[...files].filter(f=>/^image\//.test(f.type));if(!files.length)return;
  const sample=await window.claude?.use?.('sample').catch(()=>null);
