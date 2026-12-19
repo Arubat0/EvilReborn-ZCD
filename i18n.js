@@ -304,6 +304,9 @@
     "Mise à jour 9 : couleurs du site": "Update 9: site colours",
     "7 nouvelles couleurs : Vampire, Lave, Sakura, Néon, Émeraude, Océan et Ombre.": "7 new colours: Vampire, Lava, Sakura, Neon, Emerald, Ocean and Shadow.",
     "Les 11 couleurs sont rangées par style : Horreur, Fantastique, Nature et Classique.": "The 11 colours are grouped by style: Horror, Fantasy, Nature and Classic.",
+    "Mise à jour 10 : accueil": "Update 10: home page",
+    "Le lien du serveur Discord et les nouveautés du site sont maintenant sur l'Accueil.": "The Discord server link and what's new are now on the Home page.",
+    "Le résumé du raid quitte l'Accueil : le calculateur reste dans l'onglet Raid.": "The raid summary leaves the Home page: the calculator stays in the Raid tab.",
   };
 
   // Phrases avec des nombres ou des noms

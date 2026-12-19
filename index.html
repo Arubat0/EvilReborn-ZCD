@@ -99,16 +99,11 @@ h2{font-size:28px;margin-bottom:6px}h3{font-size:18px;margin-bottom:12px}
   <div class="banner"><img src="logo.jpg" alt="" width="96" height="96"><div><h1>EvilReborn ZCD</h1><p>Builds, DPS et gains de raid pour Zombie Castle Defense.</p></div></div>
   <div class="hero">
     <div class="card">
-      <h2 id="hTitle">Prêt à farmer</h2>
-      <p class="note" id="hSub" style="margin:6px 0 16px"></p>
-      <div class="big">
-        <div class="stat m" data-b="mark"><b id="hMh">–</b><span>Marques de raid / heure</span></div>
-        <div class="stat c" data-b="core"><b id="hCh">–</b><span>Noyaux / heure</span></div>
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-        <button class="btn gold" data-go="raid">Ouvrir le calculateur</button>
-        <button class="btn" data-go="build">Mon build</button>
-      </div>
+      <h3 class="sgh"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Communauté</h3>
+      <div id="dcBox"><p class="note">Chargement…</p></div>
+      <h3 style="margin:18px 0 0">Nouveautés du site</h3>
+      <div id="chgBox"></div>
+      <button class="lnk" id="chgMore" type="button" style="padding:0">Voir les mises à jour précédentes</button>
     </div>
     <div class="card news">
       <h3>Annonces</h3>
@@ -468,13 +463,6 @@ nav button.nw{position:relative}nav button.nw::after{content:"";position:absolut
     <h3 class="sgh"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Gamepasses</h3>
     <div class="gp" id="gpSet"></div>
   </div>
-  <div class="card">
-    <h3 class="sgh"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Communauté</h3>
-    <div id="dcBox"><p class="note">Chargement…</p></div>
-    <h3 style="margin:18px 0 0">Nouveautés du site</h3>
-    <div id="chgBox"></div>
-    <button class="lnk" id="chgMore" type="button" style="padding:0">Voir les mises à jour précédentes</button>
-  </div>
   <div class="card faq">
     <h3 class="sgh"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.5v.1"/></svg>Aide</h3>
     <div id="faqBox"></div>
@@ -729,10 +717,10 @@ function renderPasses(){
  $('passes').innerHTML=S.passes.raid?'<span class="pass on">2x Raid</span>':'<span class="pass">Sans 2x Raid</span>';
 }
 function renderNav(){const T=ADMIN?[...TABS,['admin','Admin','shield2']]:TABS;$('nav').style.gridTemplateColumns=`repeat(${T.length},minmax(0,1fr))`;
- $('nav').innerHTML=T.map(t=>`<button data-go="${t[0]}" class="${S.tab===t[0]?'on':''}${t[0]==='codes'&&newCodes()?' nw':''}${t[0]==='reglages'&&newChg()?' nw':''}" aria-current="${S.tab===t[0]?'page':'false'}">${ico(t[2])}${t[1]}</button>`).join('');
+ $('nav').innerHTML=T.map(t=>`<button data-go="${t[0]}" class="${S.tab===t[0]?'on':''}${t[0]==='codes'&&newCodes()?' nw':''}${t[0]==='accueil'&&newChg()?' nw':''}" aria-current="${S.tab===t[0]?'page':'false'}">${ico(t[2])}${t[1]}</button>`).join('');
  const cur=S.tab==='admin'&&!ADMIN?'accueil':S.tab;document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===cur));
 }
-function go(t){S.tab=t;if(t==='codes')seeCodes();if(t==='codex')renderCodex();if(t==='reglages'){seeChg();renderSettings()}if(t==='admin')renderDc();try{history.replaceState(null,'','#'+t)}catch(e){}renderNav();save();scrollTo(0,0)}
+function go(t){S.tab=t;if(t==='codes')seeCodes();if(t==='codex')renderCodex();if(t==='reglages')renderSettings();if(t==='accueil'){renderDc();setTimeout(seeChg,4000)}if(t==='admin')renderDc();try{history.replaceState(null,'','#'+t)}catch(e){}renderNav();save();scrollTo(0,0)}
 
 function fillRaid(){const r=raid();
  $('rName').value=r.name;$('rMark').value=r.mark;$('rCore').value=r.core;$('rBase').value=r.base;
@@ -753,10 +741,7 @@ function renderCalc(){
  $('oMh').textContent=fmt(c.mh,1);$('oCh').textContent=fmt(c.ch,1);
  renderHome();renderGoal();
 }
-function renderHome(){const r=raid(),c=calc(r,1);
- $('hTitle').textContent=r.name?`Raid ${r.name}`:'Prêt à farmer';
- $('hSub').textContent=r.sec?`${fmt(c.mk,1)} Marques et ${fmt(c.co,1)} Noyaux par tour de ${dur(r.sec)}${S.passes.raid?', avec 2x Raid':''}.`:'Règle ton premier raid dans le calculateur.';
- $('hMh').textContent=r.sec?fmt(c.mh,0):'–';$('hCh').textContent=r.sec?fmt(c.ch,1):'–';
+function renderHome(){
  $('hRaids').innerHTML=S.raids.length?S.raids.map(x=>{const k=calc(x,1);return `<button class="btn" data-r="${esc(x.id)}" data-open style="display:flex;justify-content:space-between;gap:10px;text-align:left;flex-wrap:wrap"><span>${esc(x.name||'Sans nom')}</span><span class="note">${fmt(k.mh,0)} Marques/h · ${fmt(k.ch,1)} Noyaux/h</span></button>`}).join(''):'<p class="note" style="margin:0">Aucun raid pour l\'instant.</p>';
  $('sampleNote').style.display=S.raids.some(x=>x.sample)?'':'none';
 }
@@ -1372,8 +1357,9 @@ async function initAdmin(db){const u=await window.claude?.use?.('user').catch(()
  try{db.collection('adminlog').orderBy('t','desc').limit(60).onSnapshot(sn=>{logs=sn.docs.map(d=>{const x=d.data();return{by:String(x.by||''),what:String(x.what||''),t:Number(x.t)||0}});renderAdmin()},()=>{})}catch(e){}
  renderAdmin();loadAdmin2()}
 /* ---------- Mise à jour 4 : onglet Réglages ---------- */
-var CHANGES_V=9;
+var CHANGES_V=10;
 const CHANGES=[
+ [10,'Mise à jour 10 : accueil',['Le lien du serveur Discord et les nouveautés du site sont maintenant sur l\'Accueil.','Le résumé du raid quitte l\'Accueil : le calculateur reste dans l\'onglet Raid.']],
  [9,'Mise à jour 9 : couleurs du site',['7 nouvelles couleurs : Vampire, Lave, Sakura, Néon, Émeraude, Océan et Ombre.','Les 11 couleurs sont rangées par style : Horreur, Fantastique, Nature et Classique.']],
  [8,'Mise à jour 8 : Réglages',['Mon compte : choisis ton pseudo, ajoute ton pseudo Roblox et vois tes stats.','4 couleurs pour le site : Sang toxique, Nuit violette, Or royal et Glace.','Format des nombres court ou complet, taille du texte et moins d\'animations.','Choix de l\'onglet ouvert au lancement du site.','Aide, notes de version et lien du serveur Discord.']],
  [7,'Mise à jour 7 : partage et communauté',['Mes builds enregistrés dans ton compte, sur tous tes appareils.','Bouton « Partager » : un lien qui ouvre directement la fiche d\'un build.','Commentaires sous chaque build.','Nouvel onglet Codex : les 16 cores, leur effet et leur valeur à chaque tier.','Point vert sur Codes quand un nouveau code arrive.','Aperçu du site avec son image quand on colle le lien sur Discord.','Protection contre le spam : publications, commentaires, avis et signalements limités.','Admin : compteur de visites et sauvegarde des données du site.']],
@@ -1446,7 +1432,7 @@ $('invSave').onclick=async e=>{const a=API(),v=$('invUrl').value.trim(),m=$('inv
  const b=e.currentTarget;b.disabled=true;m.textContent='Enregistrement…';
  try{await a.siteSet('discord_invite',v||null);m.textContent=v?'Lien enregistré : il apparaît dans l\'onglet Réglages.':'Lien retiré.';renderDc()}catch(err){m.textContent='Le lien n\'a pas pu être enregistré.'}b.disabled=false};
 const start=d=>{load(d);if(!location.hash&&PREF.home&&TABS.some(t=>t[0]===PREF.home))S.tab=PREF.home;if(!S.welcomed&&!localStorage.getItem('evr.chg'))try{localStorage.setItem('evr.chg',CHANGES_V)}catch(e){}applyPrefs();if(S.tab==='historique')S.tab='raid';if(S.tab==='publier')S.tab='build';if(!TABS.some(t=>t[0]===S.tab)&&S.tab!=='admin')S.tab='accueil';S.mine=Object.assign(newBuild(),S.mine||{});S.draft=Object.assign(newBuild(),S.draft||{});[S.mine,S.draft].forEach(b=>{b.acs=cleanAcs(b.acs,b.cores);b.cores=[];b.runes=cleanRunes(b.runes)});
- EDS.mine=editor('mine','mine',false);EDS.pub=editor('pub','draft',true);all();EDS.mine.fill();EDS.pub.fill();renderMyBuilds();renderCodex();renderPlayers();renderAnn();initDB();initCommunity();renderSettings();if(S.tab==='reglages')seeChg()};
+ EDS.mine=editor('mine','mine',false);EDS.pub=editor('pub','draft',true);all();EDS.mine.fill();EDS.pub.fill();renderMyBuilds();renderCodex();renderPlayers();renderAnn();initDB();initCommunity();renderSettings();if(S.tab==='accueil')setTimeout(seeChg,4000)};
 const h=window.claude?.hot;h?.snapshot?.(()=>JSON.parse(JSON.stringify(S||{})));
 h?.ready?h.ready(start):start(h?.data??{});
 }
