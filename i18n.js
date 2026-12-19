@@ -161,7 +161,7 @@
     "connecte-toi": "log in", "avec Discord ou ton e-mail. Tout le reste du site marche sans compte.": "with Discord or your email. Everything else works without an account.",
     "Préparation de la lecture… (la première fois, quelques secondes)": "Getting the reader ready… (a few seconds the first time)", "Les stats manquantes sont à remplir à la main.": "Fill in the missing stats by hand.", "Rien n'a pu être lu sur cette capture. Essaie une image plus nette, avec seulement la carte d'arme.": "Nothing could be read on this screenshot. Try a sharper image showing only the weapon card.", "La capture n'a pas pu être lue. Vérifie ta connexion, puis réessaie ou remplis à la main.": "The screenshot couldn't be read. Check your connection, then try again or fill in by hand.", "Runes": "Runes", "Tu peux équiper 3 runes au maximum.": "You can equip up to 3 runes.", "Effet (ex. +12 % dégâts)": "Effect (e.g. +12% damage)", "Aucune rune renseignée.": "No rune filled in.", "Publier le build": "Publish build", "Publier ton build": "Publish your build", "Ton build sera visible par tous dans l'onglet Joueurs. Ton build enregistré ne change pas.": "Your build will be visible to everyone in the Players tab. Your saved build doesn't change.", "ex. build full DPS boss": "e.g. full boss DPS build", "Build publié dans Joueurs !": "Build published in Players!", "Publication impossible pour le moment.": "Can't publish right now.", "Publication…": "Publishing…", "Mes builds": "My builds", "Clique sur un build pour l'ouvrir et le modifier.": "Click a build to open and edit it.", "Enregistre ton premier build : il apparaîtra ici.": "Save your first build: it will show up here.",
     "Ouvert": "Open", "Renommer": "Rename", "Dupliquer": "Duplicate", "Nouveau build": "New build", "Nom du build": "Build name", "Nouveau build vide : remplis-le puis enregistre-le.": "New empty build: fill it in, then save it.",
-    "Trop de demandes, réessaie dans un moment.": "Too many requests, try again in a moment.",
+    "Supprimer ce build ?": "Delete this build?", "Il sera retiré de « Mes builds ». Cette action est définitive.": "It will be removed from \"My builds\". This can't be undone.", "Trop de demandes, réessaie dans un moment.": "Too many requests, try again in a moment.",
   };
 
   // Phrases avec des nombres ou des noms
@@ -210,6 +210,7 @@
     [/^Tu as déjà (\d+) builds : supprimes-en un d'abord\.$/, (m) => `You already have ${m[1]} builds: delete one first.`],
     [/^Maximum (\d+) builds\.$/, (m) => `Up to ${m[1]} builds.`],
     [/^(.+) \(copie\)$/, (m) => `${m[1]} (copy)`],
+    [/^« (.+) » supprimé\.$/, (m) => `"${m[1]}" deleted.`],
     [/^Raid (.+)$/, (m) => `Raid ${m[1]}`],
   ];
 

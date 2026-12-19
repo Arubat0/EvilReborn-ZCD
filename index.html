@@ -197,6 +197,8 @@ details.acc summary::after{content:"";width:8px;height:8px;border-right:2px soli
   .mb .ops{display:flex;gap:2px;margin-top:2px}
   .mb .ops button{background:none;border:0;color:var(--mute);cursor:pointer;padding:4px 6px;border-radius:6px;font-size:13px;min-height:30px}.mb .ops button:hover{color:var(--ink);background:var(--card2)}.mb .ops .d:hover{color:var(--mark)}
   .mb input{font:inherit;font-weight:700;width:100%;background:var(--bg);border:1px solid var(--gold2);border-radius:8px;padding:6px 8px;color:var(--ink)}
+  .mb .ops{flex-wrap:wrap;gap:6px}.mb .ops button{border:1px solid var(--line);background:var(--card2);color:var(--ink)}
+  .mb .ops .d{display:inline-flex;align-items:center;gap:5px;color:#ff8a7a;border-color:rgba(255,90,74,.55);background:rgba(255,90,74,.1)}.mb .ops .d:hover{color:#fff;background:#b3241f;border-color:#b3241f}
   .mbnew{border-style:dashed;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--mute);font-weight:600}
   .mbnew:hover{color:var(--gold2);border-color:var(--gold2)}
   @media(max-width:600px){.mbl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin:0 -4px}.mb{flex:0 0 74%;scroll-snap-align:start;margin:0 4px}.mbnew{flex-basis:40%}}
@@ -523,6 +525,12 @@ nav button.on{color:var(--gold2);text-shadow:0 0 10px rgba(143,224,74,.5)}
 </style>
 <div class="ov" id="detail" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="modal det" id="detBox"></div></div>
 <div class="ov" id="prof" role="dialog" aria-modal="true" aria-labelledby="pfT"><div class="modal det" id="profBox"></div></div>
+<div class="ov" id="delM" role="dialog" aria-modal="true" aria-labelledby="dmT"><div class="modal" style="max-width:400px">
+  <h2 id="dmT" style="font-size:24px">Supprimer ce build ?</h2>
+  <div class="pmsum" id="dmSum"></div>
+  <p style="margin:12px 0 0">Il sera retiré de « Mes builds ». Cette action est définitive.</p>
+  <div class="foot" style="margin-top:16px;justify-content:flex-end"><button class="btn" id="dmCancel" type="button">Annuler</button><button class="btn" id="dmGo" type="button" style="background:#b3241f;border-color:#d23a32;color:#fff">Supprimer</button></div>
+</div></div>
 <div class="ov" id="pubM" role="dialog" aria-modal="true" aria-labelledby="pmT"><div class="modal" style="max-width:440px">
   <h2 id="pmT" style="font-size:26px">Publier ton build</h2>
   <div class="pmsum" id="pmSum"></div>
@@ -917,16 +925,24 @@ function saveMine(){const b=S.mine;if(!dps(b).boss){$('mine-msg').textContent='R
 function renderMyBuilds(){fixMyBuilds();const L=S.myBuilds;$('mbCount').textContent=L.length?`(${L.length})`:'';
  $('mbList').innerHTML=L.map(x=>{const r=RAR[rIdx(x.rarity)],on=x.id===S.cur;return `<div class="mb${on?' on':''}" data-mb="${esc(x.id)}" role="button" tabindex="0" aria-label="Ouvrir ${esc(x.name)}">${on?'<span class="tag">Ouvert</span>':''}
   <span class="nm">${esc(x.name)}</span><span class="sub"><span class="dot" style="background:${rBg(r)}"></span>${esc(bName(x))} · ${esc(x.rarity)}</span><span class="dp">${big(dps(x).boss)}</span>
-  <span class="ops"><button type="button" data-mbren="${esc(x.id)}">Renommer</button><button type="button" data-mbdup="${esc(x.id)}">Dupliquer</button><button type="button" class="d" data-mbdel="${esc(x.id)}">Supprimer</button></span></div>`}).join('')+
+  <span class="ops"><button type="button" data-mbren="${esc(x.id)}">Renommer</button><button type="button" data-mbdup="${esc(x.id)}">Dupliquer</button><button type="button" class="d" data-mbdel="${esc(x.id)}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Supprimer</button></span></div>`}).join('')+
   `<button class="mb mbnew" type="button" id="mbNew"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nouveau build</button>`;
  $('mbHint').textContent=L.length?'Clique sur un build pour l\'ouvrir et le modifier.':'Enregistre ton premier build : il apparaîtra ici.'}
+let delId=null;
+function askDel(id){const x=S.myBuilds.find(y=>y.id===id);if(!x)return;delId=id;const r=RAR[rIdx(x.rarity)];
+ $('dmSum').innerHTML=`<span class="dot" style="background:${rBg(r)}"></span><b>${esc(x.name)}</b><span class="note">${esc(bName(x))} · ${esc(x.rarity)}</span><b class="up" style="margin-left:auto">${big(dps(x).boss)}</b>`;
+ $('delM').classList.add('on');setTimeout(()=>$('dmCancel').focus(),30)}
+const closeDel=()=>{$('delM').classList.remove('on');delId=null};
+$('dmCancel').onclick=closeDel;$('delM').addEventListener('click',e=>{if(e.target.id==='delM')closeDel()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('delM').classList.contains('on'))closeDel()});
+$('dmGo').onclick=()=>{const x=S.myBuilds.find(y=>y.id===delId);if(!x){closeDel();return}S.myBuilds=S.myBuilds.filter(y=>y.id!==delId);if(S.cur===delId)S.cur=null;save();renderMyBuilds();EDS.mine.cmp();toast(`« ${x.name} » supprimé.`);closeDel()};
 function openMyBuild(id){const x=S.myBuilds.find(y=>y.id===id);if(!x)return;S.mine=Object.assign(newBuild(),strip(x));S.mine.acs=cleanAcs(S.mine.acs,S.mine.cores);S.mine.runes=cleanRunes(S.mine.runes);S.cur=id;save();EDS.mine.fill();renderMyBuilds();$('ed-mine').scrollIntoView({behavior:'smooth',block:'start'})}
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#mbList'))return;
  const ren=t.closest('[data-mbren]'),dup=t.closest('[data-mbdup]'),del=t.closest('[data-mbdel]');
  if(ren){e.stopPropagation();const x=S.myBuilds.find(y=>y.id===ren.dataset.mbren);const nm=ren.closest('.mb').querySelector('.nm');const inp=document.createElement('input');inp.value=x.name;inp.maxLength=40;inp.setAttribute('aria-label','Nom du build');nm.replaceWith(inp);inp.focus();inp.select();
   const done=ok=>{if(ok&&inp.value.trim())x.name=inp.value.trim().slice(0,40);save();renderMyBuilds();EDS.mine.cmp()};inp.onkeydown=ev=>{ev.stopPropagation();if(ev.key==='Enter')done(true);if(ev.key==='Escape')done(false)};inp.onblur=()=>done(true);inp.onclick=ev=>ev.stopPropagation();return}
  if(dup){e.stopPropagation();const x=S.myBuilds.find(y=>y.id===dup.dataset.mbdup);if(S.myBuilds.length>=MB_MAX){toast(`Maximum ${MB_MAX} builds.`);return}const c={...JSON.parse(JSON.stringify(x)),id:'m'+Date.now()+Math.random().toString(36).slice(2,5),name:(x.name+' (copie)').slice(0,40),t:Date.now()};S.myBuilds.splice(S.myBuilds.indexOf(x)+1,0,c);save();renderMyBuilds();return}
- if(del){e.stopPropagation();twoStep(del,()=>{S.myBuilds=S.myBuilds.filter(y=>y.id!==del.dataset.mbdel);if(S.cur===del.dataset.mbdel)S.cur=null;save();renderMyBuilds();EDS.mine.cmp()},'Confirmer ?');return}
+ if(del){e.stopPropagation();askDel(del.dataset.mbdel);return}
  if(t.closest('#mbNew')){S.mine=newBuild();S.cur=null;save();EDS.mine.fill();renderMyBuilds();toast('Nouveau build vide : remplis-le puis enregistre-le.');return}
  const card=t.closest('[data-mb]');if(card)openMyBuild(card.dataset.mb)});
 document.addEventListener('keydown',e=>{const c=e.target.closest?.('[data-mb]');if(c&&(e.key==='Enter'||e.key===' ')&&e.target===c){e.preventDefault();openMyBuild(c.dataset.mb)}});
