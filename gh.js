@@ -38,6 +38,10 @@
       try { isOwner = !!(await sb.rpc("is_owner")).data; } catch (e) {}
       if (isAdmin) { try { perms = (await sb.rpc("my_perms")).data || []; } catch (e) { perms = []; } }
       try { banned = !!(await sb.rpc("is_banned")).data; } catch (e) {}
+      try {
+        const { data: p } = await sb.from("profiles").select("nick,roblox").eq("id", u.id).maybeSingle();
+        if (p) { me.discordName = me.name; me.nick = p.nick || ""; me.roblox = p.roblox || ""; if (p.nick) me.name = p.nick; }
+      } catch (e) {}
     }
     applyPerms();
     renderAuth();
@@ -283,8 +287,8 @@
     async profiles(ids) {
       await ready; const out = {};
       if (!ids.length) return out;
-      const { data } = await sb.from("profiles").select("id,name,avatar").in("id", ids);
-      (data || []).forEach((p) => (out[p.id] = { name: p.name || "", avatar: /^https:\/\//.test(p.avatar || "") ? p.avatar : "" }));
+      const { data } = await sb.from("profiles").select("id,name,avatar,nick,roblox").in("id", ids);
+      (data || []).forEach((p) => (out[p.id] = { name: p.nick || p.name || "", roblox: p.roblox || "", avatar: /^https:\/\//.test(p.avatar || "") ? p.avatar : "" }));
       return out;
     },
   };
@@ -351,6 +355,23 @@
     },
     async myBuildDel(id) { await ready; if (!session) return; ok(await sb.from("my_builds").delete().eq("user_id", me.id).eq("id", id)); },
     /* commentaires */
+    async saveProfile(nick, roblox) {
+      await ready; need();
+      nick = String(nick || "").trim(); roblox = String(roblox || "").trim();
+      ok(await sb.from("profiles").update({ nick: nick || null, roblox: roblox || null }).eq("id", me.id));
+      me.nick = nick; me.roblox = roblox; me.name = nick || me.discordName || me.name; renderAuth();
+    },
+    async myCommentCount() {
+      await ready; if (!me) return 0;
+      const r = await sb.from("comments").select("id", { count: "exact", head: true }).eq("user_id", me.id);
+      return r.count || 0;
+    },
+    async siteGet(key) { const { data } = await sb.from("site").select("value").eq("key", key).maybeSingle(); return data ? data.value : null; },
+    async siteSet(key, value) {
+      await ready; need();
+      ok(await sb.from("site").upsert({ key, value: value === null ? "" : value, updated_at: new Date().toISOString() }));
+      logTeam(key === "discord_invite" ? (value ? "a changé le lien du serveur Discord" : "a retiré le lien du serveur Discord") : "a modifié un réglage du site");
+    },
     async comments(bid) { return ok(await sb.from("comments").select("id,user_id,text,t").eq("build_id", bid).order("t", { ascending: true }).limit(200)); },
     async addComment(bid, text) { await ready; need(); ok(await sb.from("comments").insert({ build_id: bid, text })); fire("comments"); },
     async delComment(id) { ok(await sb.from("comments").delete().eq("id", id)); fire("comments"); },

@@ -15,6 +15,7 @@ Il est fait pour être hébergé gratuitement sur **GitHub Pages**, avec **Supab
 | `supabase.sql` | La base de données complète et ses règles de sécurité (pour une nouvelle installation) |
 | `permissions.sql`, `mise-a-jour-2.sql` | Les anciennes mises à jour, si ta base existait déjà avant |
 | `mise-a-jour-3.sql` | Builds liés au compte, commentaires, visites, anti-spam : **à lancer dans tous les cas**, après `supabase.sql` |
+| `mise-a-jour-4.sql` | Pseudo et pseudo Roblox modifiables dans Réglages : **à lancer aussi**, après `mise-a-jour-3.sql` |
 | `og.jpg` | L'image d'aperçu quand on colle le lien sur Discord |
 | `cores/` | Les icônes des 16 cores |
 | `logo.jpg`, `bg.jpg`, `fav.png` | Logo, bannière et icône d'onglet |
@@ -122,3 +123,16 @@ Ce qu'elle ajoute :
 - **Sauvegarde** : dans le panel Admin, un bouton télécharge toutes les données du site dans un fichier `.json`.
 
 Bon à savoir : sur l'offre gratuite, Supabase met le projet en pause après une semaine sans aucune visite. Il suffit de le relancer depuis le tableau de bord Supabase.
+
+## Mise à jour 4 (onglet Réglages)
+1. Dans Supabase, **SQL Editor** > **New query** : colle tout `mise-a-jour-4.sql`, puis **Run**. Le script peut être relancé sans risque.
+2. Sur GitHub, envoie `index.html`, `gh.js` et `i18n.js`, puis recharge le site avec **Ctrl + Maj + R**.
+3. Dans le panel Admin, colle le lien d'invitation de ton serveur dans la carte **Lien du serveur Discord**.
+
+Ce qu'elle ajoute :
+- **Mon compte** : pseudo affiché, pseudo Roblox, stats et déconnexion.
+- **Affichage** : 4 couleurs (Sang toxique, Nuit violette, Or royal, Glace), nombres courts ou complets, taille du texte, moins d'animations, onglet ouvert au lancement. Ces choix restent dans le navigateur du joueur.
+- **Communauté** : bouton vers ton serveur Discord et notes de toutes les mises à jour du site.
+- **Aide** : questions fréquentes.
+
+Pour ajouter une note de version plus tard : dans `index.html`, cherche `const CHANGES=[`, ajoute une ligne en haut de la liste et augmente `CHANGES_V` de 1. Le point vert s'allumera sur Réglages pour tous les joueurs.
