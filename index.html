@@ -466,6 +466,7 @@ nav button.nw{position:relative}nav button.nw::after{content:"";position:absolut
         <div><label id="gCwl">Il m'en faut</label><div class="gcw" id="gCneed">0</div><input id="gCwant" type="hidden"></div>
       </div>
       <div class="ncch" id="gCch"></div>
+      <div id="gCfrom"></div>
       <div class="prog"><i id="gCbar"></i></div>
       <p id="gCtxt" style="margin:8px 0 0"></p>
     </div>
@@ -821,7 +822,7 @@ nav button.on{color:var(--gold2);text-shadow:0 0 10px rgba(var(--g2),.5)}
 .wnl .ar p{margin:2px 0 0}.rsb .drop{display:flex;flex-direction:column;align-items:center;gap:2px}.rsb{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.rsb h4{margin:0 0 4px}
 .np-announce #mtCard,.np-announce #plCard,.np-words #bwCard{display:none!important}
 .bcode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}.bcode .btn{min-height:38px;font-size:13.5px;padding:6px 8px;gap:6px}.bcode svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.gcw{min-height:46px;display:flex;align-items:center;padding:0 12px;border-radius:12px;background:var(--bg);border:1px dashed var(--line);font-size:18px;font-weight:700;color:var(--gold2)}#gCch{margin-top:10px}.ncf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.ncf label{display:flex;flex-direction:column;gap:4px;margin:0;font-size:13px;color:var(--mute)}.ncf select,.ncf input{min-height:40px;font-size:15px;padding-left:10px;padding-right:6px}
+.gcf{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}.gcfb{display:flex;flex-direction:column;gap:1px;padding:7px 9px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer}.gcfb b{font-size:13px}.gcfb span{font-size:12px;color:var(--mute)}.gcfb.on{border-color:var(--gold2);background:rgba(var(--g2),.1)}.gcfb:hover{border-color:var(--gold2)}.gcw{min-height:46px;display:flex;align-items:center;padding:0 12px;border-radius:12px;background:var(--bg);border:1px dashed var(--line);font-size:18px;font-weight:700;color:var(--gold2)}#gCch{margin-top:10px}.ncf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.ncf label{display:flex;flex-direction:column;gap:4px;margin:0;font-size:13px;color:var(--mute)}.ncf select,.ncf input{min-height:40px;font-size:15px;padding-left:10px;padding-right:6px}
 @media(max-width:700px){.ncf{grid-template-columns:1fr 1fr}}
 .ncr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}@media(max-width:700px){.ncr{grid-template-columns:1fr 1fr}}
 .ncch{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}.ncc{padding:4px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);font-size:13px}.ncc b{color:var(--gold2)}.ncch i{font-style:normal;color:var(--mute)}
@@ -995,13 +996,15 @@ let need=0;
 function renderGoal(){const g=S.goal,r=raid(),c=calc(r,1);
  g.mh=+$('gMhave').value||0;g.mw=+$('gMwant').value||0;g.ch=+$('gChave').value||0;
  const rt=r.gid||+g.crt||1;$('gCrw').hidden=!!r.gid;$('gCr').value=rt;$('gCrt').textContent='T'+rt;
- if(!g.ct||g.ct<rt||g.ct>9)g.ct=rt;const tg=+g.ct;$('gCt').innerHTML=Array.from({length:10-rt},(_,i)=>rt+i).map(t=>`<option value="${t}">Core T${t}</option>`).join('');$('gCt').value=tg;
+ if(!g.ct||g.ct>9)g.ct=rt;const tg=+g.ct,low=tg<rt;$('gCt').innerHTML=[1,2,3,4,5,6,7,8,9].map(t=>`<option value="${t}">Core T${t}</option>`).join('');$('gCt').value=tg;
  g.cq=Math.max(1,Math.min(999,Math.floor(+$('gCq').value||g.cq||1)));if(document.activeElement!==$('gCq'))$('gCq').value=g.cq;
- g.cw=g.cq*Math.pow(3,tg-rt);$('gCwant').value=g.cw;
- $('gChl').textContent=`J'en ai (cores T${rt})`;$('gCwl').textContent=`Il m'en faut (cores T${rt})`;$('gCneed').textContent=fmt(g.cw,0);
- const ch=[];for(let t=tg;t>=rt;t--)ch.push(`<span class="ncc"><b>${fmt(g.cq*Math.pow(3,tg-t),0)}</b> T${t}</span>`);$('gCch').innerHTML=tg>rt?ch.join('<i>=</i>'):'';
+ g.cw=low?0:g.cq*Math.pow(3,tg-rt);$('gCwant').value=g.cw;
+ $('gChl').textContent=`J'en ai (cores T${rt})`;$('gCwl').textContent=`Il m'en faut (cores T${rt})`;$('gCneed').textContent=low?'—':fmt(g.cw,0);
+ const ch=[];for(let t=tg;t>=rt;t--)ch.push(`<span class="ncc"><b>${fmt(g.cq*Math.pow(3,tg-t),0)}</b> T${t}</span>`);$('gCch').innerHTML=low?'':tg>rt?ch.join('<i>=</i>'):'';
+ $('gCfrom').innerHTML=`<div class="note" style="margin:10px 0 6px">${low?`Ce raid donne des cores T${rt} : on ne peut pas descendre de tier. Pour ${fmt(g.cq,0)} core${g.cq>1?'s':''} T${tg}, farme un de ces raids :`:'Le même objectif depuis chaque raid :'}</div><div class="gcf">${Array.from({length:tg},(_,i)=>i+1).map(n=>`<button type="button" class="gcfb${n===r.gid?' on':''}" data-gcraid="${n}"><b>Raid ${n}</b><span>${fmt(g.cq*Math.pow(3,tg-n),0)} core${g.cq*Math.pow(3,tg-n)>1?'s':''} T${n}</span></button>`).join('')}</div>`;
  $('gRaid').textContent=r.name||'ton raid';
  const a=goalLine(g.mh,g.mw,c.mk,r.sec,'gMbar','gMtxt','Marques de raid',c.lo,c.hi),b=goalLine(g.ch,g.cw,c.co,r.sec,'gCbar','gCtxt','Cores');
+ if(g.cw===0&&+g.ct<(r.gid||+g.crt||1)){$('gCtxt').textContent='Clique sur un de ces raids pour le choisir.';$('gCbar').style.width='0%'}
  need=Math.max(a,b);
  $('gAll').innerHTML=need===Infinity?'Ce raid ne permet pas d\'atteindre les deux objectifs.':need?`<b style="color:var(--gold2)">${fmt(need)} tours</b> · ${dur(need*(r.sec||0))} de jeu`:'Rien à farmer : tout est atteint.';
  $('gUse').style.display=need&&need!==Infinity?'':'none';save();
@@ -1026,6 +1029,7 @@ $('reWelcome').onclick=()=>{$('welcome').classList.add('on')};
 ['sRuns','sBoost'].forEach(i=>$(i).addEventListener('input',()=>{renderCalc();save()}));
 ['gMhave','gMwant','gChave','gCq'].forEach(i=>$(i).addEventListener('input',renderGoal));
 $('gCt').addEventListener('change',e=>{S.goal.ct=+e.target.value;renderGoal()});
+$('gCfrom').addEventListener('click',e=>{const b=e.target.closest('[data-gcraid]');if(!b)return;const n=+b.dataset.gcraid;if(raid().gid===n)return;const x=document.querySelector(`#gRaids [data-graid="${n}"]:not([data-gtime])`)||document.querySelector(`#gRaids [data-graid="${n}"]`);if(x){x.click();setTimeout(()=>{go('raid');$('objectif').scrollIntoView({behavior:'smooth'})},60)}});
 $('gCr').innerHTML=[1,2,3,4,5,6,7,8,9].map(t=>`<option value="${t}">T${t}</option>`).join('');$('gCr').addEventListener('change',e=>{S.goal.crt=+e.target.value;renderGoal()});
 $('saveRaid').onclick=()=>{const r=raid();if(r.id){readRaid();}else{const n={id:'r'+Date.now(),name:'',mark:0,markMax:0,core:0,base:'screen',sec:0};S.raids.push(n);S.cur=n.id;readRaid()}
  const cur=raid();if(!cur.name)cur.name='Raid '+S.raids.length;renderChips();fillRaid();renderCalc();save();$('saveRaid').textContent='Enregistré';setTimeout(()=>$('saveRaid').textContent='Enregistrer ce raid',1200)};
@@ -1716,7 +1720,7 @@ async function initAdmin(db){const u=await window.claude?.use?.('user').catch(()
 /* ---------- Mise à jour 4 : onglet Réglages ---------- */
 var CHANGES_V=22;
 const CHANGES=[
- [22,'Raid : objectif de cores',['Dans l\'onglet Raid, partie Objectif, la carte Cores calcule maintenant les fusions : 3 cores d\'un tier donnent 1 core du tier au-dessus.','Choisis le core visé (par exemple T8) : le site te dit combien de cores du raid il te faut, combien de tours faire et le temps de jeu.','Le pass 2x Raid et les cores que tu as déjà sont pris en compte.','L\'onglet Raid dit maintenant « cores » au lieu de « noyaux » : c\'est la même chose dans le jeu.']],
+ [22,'Raid : objectif de cores',['Dans l\'onglet Raid, partie Objectif, la carte Cores calcule maintenant les fusions : 3 cores d\'un tier donnent 1 core du tier au-dessus.','Choisis le core visé (par exemple T8) : le site te dit combien de cores du raid il te faut, combien de tours faire et le temps de jeu.','Le pass 2x Raid et les cores que tu as déjà sont pris en compte.','Choisis la cible (T1 à T9) : si elle est sous le tier du raid, le site te montre les raids à farmer.','L\'onglet Raid dit maintenant « cores » au lieu de « noyaux » : c\'est la même chose dans le jeu.']],
  [21,'Correctif : optimiseur de cores',['L\'optimiseur utilise chaque core une seule fois, comme dans le jeu.','L\'optimiseur te dit quels cores changer, accessoire par accessoire, avec le gain de chaque changement.','Tu peux choisir lequel de tes builds enregistrés analyser.','Un core en double ne compte qu\'une fois dans le calcul.']],
  [20,'Mise à jour 20 : communauté et appli',['Mon build : un optimiseur trouve la meilleure combinaison de cores pour ton DPS boss.','Code de build : copie ton build en un code à envoyer, et importe celui d\'un ami.','Raid : recherche de groupe pour trouver des coéquipiers (annonces de 2 heures).','Sondages sur l\'Accueil, et l\'auteur d\'un build peut répondre aux commentaires.','Profil : bio, couleur du pseudo, avatar au choix et 6 nouveaux badges.','Appli sur téléphone à installer, et le site marche hors ligne pour les calculs.','Admin : mode maintenance, joueurs les plus actifs, mots interdits, avertissements et restauration d\'une sauvegarde.']],
  [19,'Mise à jour 19 : journal d\'activité',['Admin : un journal de tout ce qui se passe sur le site (builds, commentaires, signalements, avis, comptes, abonnements, votes et actions des admins).','Une permission par catégorie du journal, à cocher pour chaque admin.','Le propriétaire peut effacer tout le journal ou une seule catégorie.']],

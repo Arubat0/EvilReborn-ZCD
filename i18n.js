@@ -841,10 +841,14 @@
     "Choisis le core visé (par exemple T8) : le site te dit combien de cores du raid il te faut, combien de tours faire et le temps de jeu.": "Choose the target core (for example T8): the site tells you how many raid cores you need, how many rounds to do and the play time.",
     "Le pass 2x Raid et les cores que tu as déjà sont pris en compte.": "The 2x Raid pass and the cores you already have are taken into account.",
     "Dans le jeu, 3 cores d'un tier donnent 1 core du tier au-dessus.": "In the game, 3 cores of one tier make 1 core of the next tier.", "Cores donnés par ce raid :": "Cores from this raid:",
+    "Clique sur un de ces raids pour le choisir.": "Click one of these raids to choose it.", "Le même objectif depuis chaque raid :": "The same goal from each raid:",
+    "Choisis la cible (T1 à T9) : si elle est sous le tier du raid, le site te montre les raids à farmer.": "Choose the target (T1 to T9): if it's below the raid's tier, the site shows you the raids to farm.",
   };
 
   // Phrases avec des nombres ou des noms
   const PAT = [
+    [/^Ce raid donne des cores T(\d) : on ne peut pas descendre de tier\. Pour ([\d.,]+) cores? T(\d), farme un de ces raids :$/, (m) => `This raid gives T${m[1]} cores: you can't go down a tier. For ${m[2]} T${m[3]} core${m[2] === "1" ? "" : "s"}, farm one of these raids:`],
+    [/^([\d.,]+) cores? T(\d)$/, (m) => `${m[1]} T${m[2]} core${m[1] === "1" ? "" : "s"}`],
     [/^J'en ai \(cores T(\d)\)$/, (m) => `I have (T${m[1]} cores)`],
     [/^Il m'en faut \(cores T(\d)\)$/, (m) => `I need (T${m[1]} cores)`],
     [/^Raid (\d) \(cores T(\d)\)$/, (m) => `Raid ${m[1]} (T${m[2]} cores)`],
