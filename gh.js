@@ -381,6 +381,26 @@
       logTeam(url ? "a relié le site à un salon Discord" : "a coupé les annonces Discord");
     },
     async testWebhook() { ok(await sb.rpc("discord_test")); },
+    async webhooks() {
+      const d = ok(await sb.from("secrets").select("key,value"));
+      const o = Object.fromEntries(d.map((x) => [x.key, x.value])), evs = o.discord_admin_events == null ? ["reports", "comments", "feedback"] : o.discord_admin_events.split(",");
+      const out = {};
+      for (const k of ["builds", "announce", "codes", "reports", "comments", "feedback"]) {
+        if (("discord_wh_" + k) in o) out[k] = o["discord_wh_" + k];
+        else if (k === "builds" || k === "announce") out[k] = o.discord_webhook || "";
+        else if (k === "codes") out[k] = "";
+        else out[k] = evs.includes(k) ? o.discord_admin_webhook || "" : "";
+      }
+      return out;
+    },
+    async setWebhooks(map) {
+      const rows = Object.entries(map).map(([k, v]) => ({ key: "discord_wh_" + k, value: v || "" }));
+      rows.push({ key: "site_url", value: location.origin + location.pathname });
+      ok(await sb.from("secrets").upsert(rows));
+      const on = Object.values(map).filter(Boolean).length;
+      logTeam(on ? `a réglé les salons Discord (${on} sur 6 actifs)` : "a coupé tous les messages Discord");
+    },
+    async testWebhookKind(kind) { ok(await sb.rpc("discord_test_kind", { kind })); },
     /* Mes builds dans le compte */
     async myBuildsPull() { await ready; if (!session) return null; return ok(await sb.from("my_builds").select("id,name,data,t")); },
     async myBuildPut(x) {

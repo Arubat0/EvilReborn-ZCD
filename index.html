@@ -651,16 +651,12 @@ textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-rad
     <p class="note" style="margin-top:0">Le lien d'invitation affiché dans l'onglet Réglages, pour que les joueurs rejoignent ton serveur.</p>
     <div class="srow" style="margin-top:6px"><input type="url" id="invUrl" placeholder="https://discord.gg/…" aria-label="Lien d'invitation Discord" style="flex:1;min-width:200px"><button class="btn gold" id="invSave">Enregistrer</button></div>
     <p class="note" id="invMsg" role="status" style="margin:8px 0 0"></p></div>
-  <div class="card ownonly" id="dcCard" style="margin-top:14px"><h3>Annonces sur Discord</h3>
-    <p style="margin:0 0 8px">Le site poste un message dans un salon de ton serveur à chaque nouveau build et à chaque annonce publiée.</p>
-    <ol class="steps" style="margin-bottom:12px"><li>Sur Discord, ouvre les <b>Paramètres du salon</b> > <b>Intégrations</b> > <b>Webhooks</b>.</li><li>Clique sur <b>Nouveau webhook</b>, puis sur <b>Copier l'URL du webhook</b>.</li><li>Colle-la ici et clique sur <b>Enregistrer</b>, puis sur <b>Tester</b>.</li></ol>
-    <div style="display:flex;gap:10px;flex-wrap:wrap"><input id="dcUrl" type="url" placeholder="https://discord.com/api/webhooks/…" style="flex:1;min-width:220px" autocomplete="off"><button class="btn gold" id="dcSave">Enregistrer</button><button class="btn" id="dcTest">Tester</button><button class="btn" id="dcOff">Couper</button></div>
-    <p class="note" id="dcMsg" style="margin:8px 0 0" aria-live="polite"></p>
-    <h3 style="margin-top:20px">Alertes de l'équipe <small class="note">salon privé</small></h3>
-    <p style="margin:0 0 8px">Un message dans un salon réservé à ton équipe à chaque signalement ou avis. Crée un webhook dans ce salon privé, de la même façon.</p>
-    <div class="pchk" style="margin:0 0 10px" id="daEv"><label><input type="checkbox" value="reports" checked> Builds signalés</label><label><input type="checkbox" value="comments" checked> Commentaires signalés</label><label><input type="checkbox" value="feedback" checked> Avis des joueurs</label></div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap"><input id="daUrl" type="url" placeholder="https://discord.com/api/webhooks/…" style="flex:1;min-width:220px" autocomplete="off" aria-label="Webhook du salon privé"><button class="btn gold" id="daSave" type="button">Enregistrer</button><button class="btn" id="daTest" type="button">Tester</button><button class="btn ghost" id="daOff" type="button">Couper</button></div>
-    <p class="note" id="daMsg" style="margin:8px 0 0" aria-live="polite"></p></div>
+  <div class="card ownonly" id="dcCard" style="margin-top:14px"><h3>Salons Discord</h3>
+    <p style="margin:0 0 8px">Chaque type de message part dans son propre salon. Laisse un champ vide pour ne pas recevoir ce type de message.</p>
+    <ol class="steps" style="margin-bottom:12px"><li>Sur Discord, ouvre les <b>Paramètres du salon</b> > <b>Intégrations</b> > <b>Webhooks</b>.</li><li>Clique sur <b>Nouveau webhook</b>, puis sur <b>Copier l'URL du webhook</b>.</li><li>Colle-la sur la bonne ligne, recommence pour chaque salon, puis clique sur <b>Enregistrer</b>. <b>Tester</b> envoie un message d'essai dans le salon.</li></ol>
+    <div class="dcg"><h4>Annonces publiques</h4><div id="dcPub"></div></div>
+    <div class="dcg"><h4>Alertes de l'équipe <small class="note">(salons privés)</small></h4><div id="dcTeam"></div></div>
+    <div class="srow"><button class="btn gold" id="dcSave" type="button">Enregistrer les salons</button><span class="note" id="dcMsg" role="status" aria-live="polite"></span></div></div>
   <div class="grid g2" style="margin-top:14px">
     <div class="card"><h3>Équipe</h3><div id="admTeam"><p class="note">Chargement…</p></div></div>
     <div class="card" id="logCard"><h3>Journal des actions</h3><div class="lg" id="admLog"><p class="note">Aucune action pour l'instant.</p></div></div>
@@ -737,6 +733,7 @@ nav button.on{color:var(--gold2);text-shadow:0 0 10px rgba(var(--g2),.5)}
 @media(max-width:520px){.feat .fb{grid-template-columns:1fr}.feat .fv span{text-align:left}.c2v b{font-size:20px}.srm{margin-top:0}}
 </style>
 <style>
+.dcg{margin:6px 0 10px}.dcg h4{margin:14px 0 6px;font-size:15px}.dcr{display:grid;grid-template-columns:minmax(160px,30%) minmax(0,1fr);gap:4px 14px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.dcr b{display:block;font-size:14.5px}.dcr>div:first-child .note{font-size:12.5px}.dci{display:flex;gap:8px}.dci input{flex:1;min-width:0}.dcs{grid-column:2;font-size:12.5px;min-height:0}.dcs:empty{display:none}.dcs.bad{color:var(--mark)}@media(max-width:620px){.dcr{grid-template-columns:1fr}.dcs{grid-column:1}}
 .tbn{display:flex;align-items:center;gap:10px;justify-content:center;padding:9px 44px 9px 16px;position:relative;font-weight:600;font-size:14.5px;text-align:center;background:color-mix(in srgb,var(--c) 22%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 55%,transparent);color:var(--ink)}
 .tbn svg{width:18px;height:18px;flex:none;stroke:var(--c);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.tbn button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--mute);font-size:20px;width:36px;height:36px;cursor:pointer;border-radius:8px}.tbn button:hover{color:var(--ink);background:rgba(255,255,255,.06)}
 .ofr{margin-top:6px}.ofr .lab{font-size:13px;color:var(--mute);align-self:center;margin-right:2px}.ofr .chip{border-style:dashed}.ofr .chip svg{width:13px;height:13px;fill:var(--gold2);vertical-align:-1px;margin-right:4px}
@@ -1373,7 +1370,7 @@ async function loadAdmin2(){const a=API();if(!a||!ADMIN)return;
  if(st){const T=[['Visiteurs aujourd\'hui',st.visits_today??0,''],['Visiteurs (7 jours)',st.visits_week??0,''],['Visiteurs au total',st.visits_total??0,''],['Membres',st.members,`+${st.members_week} cette semaine`],['Builds publiés',st.builds,`+${st.builds_week} cette semaine`],['J\'aime donnés',st.votes,''],['Codes actifs',st.codes,''],['Avis à lire',st.feedback_new,''],['Joueurs bannis',st.banned,''],['Commentaires',st.comments??0,'']];
   $('stTiles').innerHTML=T.map(([l,v,s2])=>`<div class="stat"><b>${fmt(+v||0)}</b><span>${l}${s2?`<br><span class="up">${s2}</span>`:''}</span></div>`).join('')}
  renderVisits();
- if(a.isOwner){try{$('dcUrl').value=await a.webhook()}catch(e){}}
+ if(a.isOwner)loadDa();
  needNames([...FB.map(f=>f.user_id),...BANS.map(b=>b.user_id),...BANS.map(b=>b.by)]);renderAdmin2()}
 function renderAdmin2(){if(!ADMIN)return;
  const w=WEAP.map(x=>[x,pubs.filter(p=>p.b.weapon===x).length]).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...w.map(x=>x[1]));
@@ -1395,10 +1392,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
  if(t.dataset.ban){const id=t.dataset.ban,r=document.querySelector(`[data-banr="${CSS.escape(id)}"]`)?.value.trim()||'',dd=+(document.querySelector(`[data-band="${CSS.escape(id)}"]`)?.value||0);twoStep(t,async()=>{try{await a.ban(id,r,t.dataset.name,dd?new Date(Date.now()+dd*864e5).toISOString():null,BAN_D.find(x=>x[0]===dd)?.[2]);$('banQ').value='';toast('Joueur banni.');loadAdmin2()}catch(err){toast('Bannissement impossible.')}})}
  if(t.dataset.unban){twoStep(t,async()=>{try{await a.unban(t.dataset.unban,t.dataset.name);toast('Joueur débanni.');loadAdmin2()}catch(err){toast('Action impossible.')}})}
 });
-$('dcSave').onclick=async()=>{const u=$('dcUrl').value.trim();if(u&&!/^https:\/\/(ptb\.|canary\.)?(discord|discordapp)\.com\/api\/webhooks\//.test(u)){$('dcMsg').textContent='Ce n\'est pas une adresse de webhook Discord.';return}
- try{await API().setWebhook(u);$('dcMsg').textContent=u?'Enregistré. Clique sur « Tester » pour vérifier.':'Annonces Discord coupées.'}catch(e){$('dcMsg').textContent='Enregistrement impossible.'}};
-$('dcTest').onclick=async()=>{try{await API().testWebhook();$('dcMsg').textContent='Message d\'essai envoyé : regarde ton salon Discord.'}catch(e){$('dcMsg').textContent='Test impossible.'}};
-$('dcOff').onclick=async()=>{$('dcUrl').value='';$('dcSave').click()};
+
 
 /* ---------- Mise à jour 3 : synchro, partage, commentaires, codex, visites, sauvegarde ---------- */
 const spamMsg=e=>/rate_limit/.test(String(e?.message||''))?'Doucement ! Trop d\'actions d\'un coup : réessaie dans quelques minutes.':null;
@@ -1554,8 +1548,9 @@ async function initAdmin(db){const u=await window.claude?.use?.('user').catch(()
  try{db.collection('adminlog').orderBy('t','desc').limit(60).onSnapshot(sn=>{logs=sn.docs.map(d=>{const x=d.data();return{by:String(x.by||''),what:String(x.what||''),t:Number(x.t)||0}});renderAdmin()},()=>{})}catch(e){}
  renderAdmin();loadAdmin2()}
 /* ---------- Mise à jour 4 : onglet Réglages ---------- */
-var CHANGES_V=17;
+var CHANGES_V=18;
 const CHANGES=[
+ [18,'Mise à jour 18 : salons Discord',['Admin : un salon Discord différent pour chaque type de message (nouveaux builds, annonces, codes, signalements, avis).','Nouveau : les nouveaux codes peuvent être annoncés sur Discord.']],
  [17,'Mise à jour 17 : version anglaise complète',['Tout le site est traduit en anglais : onglets, fenêtres, messages, panel admin et journal des actions.','En anglais, les dates s\'affichent en anglais et les nombres au format anglais.','La recherche trouve aussi les cores par leur nom anglais.','Petites corrections d\'affichage dans la comparaison de builds et les fiches.']],
  [16,'Correctif : pass 2x Raid',['Avec le pass 2x Raid, les cartes des raids du jeu affichent aussi 2 Noyaux par tour.']],
  [15,'Mise à jour 15 : raids du jeu',['Les 9 raids du jeu sont prêts dans l\'onglet Raid : Marques, Noyau, vie du boss et limite de temps.','Choisis ton raid, il ne reste qu\'à indiquer la durée de tes tours.','Chaque raid montre en combien de temps le build choisi bat le boss, moments où il est invisible entre ses 3 stades compris.','Bouton « Utiliser ce temps » pour remplir la durée du tour.','Case à cocher pour le pass 2x Raid directement dans l\'onglet Raid.']],
@@ -1816,12 +1811,20 @@ async function loadNotes(){const a=API();if(!a||!ADMIN)return;try{NOTES=await a.
  $('ntList').innerHTML=L.length?L.map(n=>`<div class="ar${n.pinned?' pin':''}"><div><b>${esc(NAMES[n.user_id]?.name||'Admin')}</b> <span class="note">· ${esc(fdt(n.t,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}${n.pinned?' · épinglée':''}</span><p>${esc(n.text)}</p></div><div class="acts"><button class="lnk" data-ntpin="${n.id}" data-v="${n.pinned?0:1}" type="button">${n.pinned?'Désépingler':'Épingler'}</button>${n.user_id===me||own?`<button class="lnk d" data-ntdel="${n.id}" type="button">Supprimer</button>`:''}</div></div>`).join(''):'<p class="note" style="margin:0">Aucune note pour l\'instant.</p>'}
 $('ntAdd').onclick=async()=>{const t=$('ntText').value.trim();if(!t){$('ntMsg').textContent='Écris ta note.';return}try{await API().addNote(t.slice(0,1000));$('ntText').value='';$('ntMsg').textContent='';loadNotes()}catch(e){$('ntMsg').textContent='Ajout impossible : lance mise-a-jour-6.sql.'}};
 /* alertes Discord de l'équipe */
-async function loadDa(){const a=API();if(!a?.isOwner)return;try{const w=await a.adminWebhook();$('daUrl').value=w.url;$('daEv').querySelectorAll('input').forEach(x=>x.checked=w.events.split(',').includes(x.value))}catch(e){}}
-$('daSave').onclick=async()=>{const u=$('daUrl').value.trim(),ev=[...$('daEv').querySelectorAll('input:checked')].map(x=>x.value).join(',');
- if(u&&!/^https:\/\/(ptb\.|canary\.)?(discord|discordapp)\.com\/api\/webhooks\//.test(u)){$('daMsg').textContent='Ce n\'est pas une adresse de webhook Discord.';return}
- try{await API().setAdminWebhook(u,ev);$('daMsg').textContent=u?'Enregistré. Clique sur « Tester » pour vérifier.':'Alertes de l\'équipe coupées.'}catch(e){$('daMsg').textContent='Enregistrement impossible.'}};
-$('daTest').onclick=async()=>{try{await API().testAdminWebhook();$('daMsg').textContent='Message d\'essai envoyé : regarde ton salon privé.'}catch(e){$('daMsg').textContent='Test impossible : lance mise-a-jour-6.sql dans Supabase.'}};
-$('daOff').onclick=()=>{$('daUrl').value='';$('daSave').click()};
+const DCK=[['builds','Nouveaux builds','Chaque build publié par un joueur.','pub'],['announce','Annonces','Les annonces publiées sur l\'Accueil.','pub'],['codes','Nouveaux codes','Chaque code ajouté dans l\'onglet Codes.','pub'],['reports','Builds signalés','Quand un joueur signale un build.','team'],['comments','Commentaires signalés','Quand un joueur signale un commentaire.','team'],['feedback','Avis des joueurs','Chaque avis envoyé avec le bouton Avis.','team']];
+const DC_RE=/^https:\/\/(ptb\.|canary\.)?(discord|discordapp)\.com\/api\/webhooks\//;
+function drawDc(v){v=v||{};const row=k=>`<div class="dcr"><div><b>${esc(k[1])}</b><span class="note">${esc(k[2])}</span></div><div class="dci"><input type="url" data-dck="${k[0]}" value="${esc(v[k[0]]||'')}" placeholder="https://discord.com/api/webhooks/…" autocomplete="off" aria-label="Webhook ${esc(k[1])}"><button class="btn" type="button" data-dct="${k[0]}">Tester</button></div><span class="note dcs" data-dcs="${k[0]}"></span></div>`;
+ $('dcPub').innerHTML=DCK.filter(k=>k[3]==='pub').map(row).join('');$('dcTeam').innerHTML=DCK.filter(k=>k[3]==='team').map(row).join('');dcMark()}
+function dcMark(){document.querySelectorAll('[data-dck]').forEach(i=>{const v=i.value.trim(),s=document.querySelector(`[data-dcs="${i.dataset.dck}"]`);s.textContent=!v?'Coupé : aucun message.':DC_RE.test(v)?'':'Ce n\'est pas une adresse de webhook Discord.';s.classList.toggle('bad',!!v&&!DC_RE.test(v))})}
+async function loadDa(){const a=API();if(!a?.isOwner)return;try{drawDc(await a.webhooks())}catch(e){drawDc({})}}
+$('dcCard').addEventListener('input',e=>{if(e.target.dataset.dck)dcMark()});
+$('dcCard').addEventListener('click',async e=>{const t=e.target.closest('[data-dct]');if(!t)return;const s=document.querySelector(`[data-dcs="${t.dataset.dct}"]`);
+ t.disabled=true;try{await API().testWebhookKind(t.dataset.dct);s.textContent='Message d\'essai envoyé : regarde ce salon. S\'il n\'arrive pas, vérifie l\'adresse et clique sur « Enregistrer les salons ».';s.classList.remove('bad')}catch(err){s.textContent='Test impossible : lance mise-a-jour-7.sql dans Supabase.';s.classList.add('bad')}t.disabled=false});
+$('dcSave').onclick=async()=>{const m={};let bad=0;document.querySelectorAll('[data-dck]').forEach(i=>{const v=i.value.trim();if(v&&!DC_RE.test(v))bad++;m[i.dataset.dck]=v});
+ if(bad){$('dcMsg').textContent='Corrige les adresses en rouge avant d\'enregistrer.';return}
+ $('dcSave').disabled=true;$('dcMsg').textContent='Enregistrement…';
+ try{await API().setWebhooks(m);const n=Object.values(m).filter(Boolean).length;$('dcMsg').textContent=n?`Enregistré : ${n} salon${n>1?'s':''} sur 6 reçoivent des messages. Clique sur « Tester » pour vérifier chacun.`:'Enregistré : plus aucun message Discord.'}catch(e){$('dcMsg').textContent='Enregistrement impossible.'}$('dcSave').disabled=false};
+
 /* fiche d'un joueur */
 let pfileUid=null;
 async function openPfile(uid){const a=API();if(!a||!ADMIN)return;pfileUid=uid;$('pfile').classList.add('on');$('pfBox').innerHTML='<p class="note">Chargement…</p>';
