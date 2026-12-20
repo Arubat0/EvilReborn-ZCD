@@ -1,0 +1,16 @@
+{
+  "name": "EvilReborn ZCD",
+  "short_name": "EvilReborn",
+  "description": "Builds, DPS et gains de raid pour Zombie Castle Defense.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#120a0a",
+  "theme_color": "#b3241f",
+  "lang": "fr",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

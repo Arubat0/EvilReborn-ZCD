@@ -17,7 +17,14 @@ Il est fait pour être hébergé gratuitement sur **GitHub Pages**, avec **Supab
 | `mise-a-jour-3.sql` | Builds liés au compte, commentaires, visites, anti-spam : **à lancer dans tous les cas**, après `supabase.sql` |
 | `mise-a-jour-4.sql` | Pseudo et pseudo Roblox modifiables dans Réglages : **à lancer aussi**, après `mise-a-jour-3.sql` |
 | `mise-a-jour-5.sql` | Favoris, abonnements, tier list, signalement de commentaires, annonces programmées : **à lancer aussi**, après `mise-a-jour-4.sql` |
+| `mise-a-jour-6.sql` | Panel admin : bans temporaires, modifier un build, notes de l'équipe, alertes Discord privées : **à lancer aussi**, après `mise-a-jour-5.sql` |
+| `mise-a-jour-7.sql` | Un salon Discord par type de message : **à lancer aussi**, après `mise-a-jour-6.sql` |
+| `mise-a-jour-8.sql` | Journal d'activité de tout le site : **à lancer aussi**, après `mise-a-jour-7.sql` |
+| `mise-a-jour-9.sql` | Recherche de groupe, sondages, réponses de l'auteur, profils, mots interdits, avertissements : **à lancer aussi**, après `mise-a-jour-8.sql` |
+| `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png`, `icon-mask.png` | L'appli sur téléphone et le mode hors ligne |
 | `og.jpg` | L'image d'aperçu quand on colle le lien sur Discord |
+| `codex/` | Les images des armes et des accessoires du Codex |
+| `raids/` | Les images des boss des 9 raids du jeu |
 | `cores/` | Les icônes des 16 cores |
 | `logo.jpg`, `bg.jpg`, `fav.png` | Logo, bannière et icône d'onglet |
 
@@ -145,3 +152,40 @@ Pour ajouter une note de version plus tard : dans `index.html`, cherche `const C
 Ce qu'elle ajoute : favoris, suivre un joueur, comparer 2 builds, tier list des armes, build de la semaine, badges, recherche (Ctrl + K), signalement de commentaires et annonces programmées.
 
 Annonces programmées : le script essaie d'activer `pg_cron` pour publier l'annonce toute seule (vérification toutes les 5 minutes). Si ton projet ne le permet pas, un message « pg_cron indisponible » s'affiche et l'annonce est publiée à la première visite d'un joueur après l'heure choisie.
+
+## Mise à jour 6 (panel admin)
+1. Dans Supabase, **SQL Editor** > **New query** : colle tout `mise-a-jour-6.sql`, puis **Run**. Le script peut être relancé sans risque.
+2. Sur GitHub, envoie `index.html`, `gh.js` et `i18n.js`, puis recharge le site avec **Ctrl + Maj + R**.
+
+Ce qu'elle ajoute : fiche de chaque joueur, bannissements temporaires, modification des builds publiés (nouvelle permission « Modifier des builds »), bandeau d'alerte, notes de version écrites depuis le panel, raids officiels, rôles tout prêts, notes de l'équipe et alertes Discord dans un salon privé.
+
+Alertes de l'équipe : dans le panel Admin > Annonces sur Discord, colle un deuxième webhook créé dans un salon privé, coche ce que tu veux recevoir, puis **Enregistrer** et **Tester**.
+
+## Mise à jour Codex
+Rien à faire dans Supabase. Sur GitHub, envoie `index.html`, `i18n.js` et le dossier `codex` en entier, puis recharge le site avec **Ctrl + Maj + R**.
+Le Codex a maintenant 3 catégories : Armes, Accessoires et Cores.
+
+## Mise à jour Raids du jeu
+Rien à faire dans Supabase. Sur GitHub, envoie `index.html`, `i18n.js` et le dossier `raids` en entier, puis recharge le site avec **Ctrl + Maj + R**.
+Les 9 raids du jeu sont prêts dans l'onglet Raid, avec le choix du build utilisé, la case du pass 2x Raid et le temps estimé par tour (5,8 s d'invisibilité du boss entre ses 3 stades, plus le temps de dégâts).
+
+## Mise à jour 7 (salons Discord)
+1. Dans Supabase, **SQL Editor** > **New query** : colle tout `mise-a-jour-7.sql`, puis **Run**.
+2. Sur GitHub, envoie `index.html`, `gh.js` et `i18n.js`, puis recharge le site avec **Ctrl + Maj + R**.
+3. Dans le panel Admin > **Salons Discord**, colle un webhook par ligne (nouveaux builds, annonces, nouveaux codes, builds signalés, commentaires signalés, avis), puis **Enregistrer les salons** et **Tester** chaque ligne. Un champ vide coupe ce type de message.
+
+## Mise à jour 8 (journal d'activité)
+1. Dans Supabase, **SQL Editor** > **New query** : colle tout `mise-a-jour-8.sql`, puis **Run**.
+2. Sur GitHub, envoie `index.html`, `gh.js` et `i18n.js`, puis recharge le site avec **Ctrl + Maj + R**.
+3. Dans le panel Admin > **Équipe**, coche pour chaque admin les cases « Journal : … » qu'il peut voir.
+
+Le journal note les builds, commentaires, signalements, avis, comptes, abonnements, votes et actions des admins. Il est gardé pour toujours ; seul le propriétaire peut l'effacer (en entier ou par catégorie).
+
+## Mise à jour 9 (communauté, modération et appli)
+1. Dans Supabase, **SQL Editor** > **New query** : colle tout `mise-a-jour-9.sql`, puis **Run**.
+2. Sur GitHub, envoie `index.html`, `gh.js`, `i18n.js`, `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png` et `icon-mask.png`, puis recharge le site avec **Ctrl + Maj + R**.
+3. Dans le panel Admin > **Équipe**, coche « Gérer les mots interdits » pour les admins qui doivent s'en occuper. La permission « Bannir et avertir des joueurs » sert aussi aux avertissements.
+
+Le SQL ajoute une liste de départ d'insultes, de mots haineux et d'arnaques connues (« free robux »…), en français et en anglais. Tu peux en ajouter ou en retirer dans le panel Admin > **Mots interdits**. Les admins ne sont jamais bloqués par cette liste.
+
+Le mode maintenance se règle dans le panel Admin. Pendant la maintenance, les admins doivent se connecter depuis l'écran de maintenance (lien « Connexion admin ») pour continuer à voir le site.

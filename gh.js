@@ -23,7 +23,8 @@
     ["announce", "Modifier les annonces"],
     ["codes", "Gérer les codes"],
     ["feedback", "Lire les avis"],
-    ["ban", "Bannir des joueurs"],
+    ["ban", "Bannir et avertir des joueurs"],
+    ["words", "Gérer les mots interdits"],
     ["log", "Journal : actions des admins"],
     ["act_builds", "Journal : builds"],
     ["act_comments", "Journal : commentaires"],
@@ -32,7 +33,7 @@
     ["act_social", "Journal : abonnements et votes"],
   ];
   const ROLES = [
-    ["mod", "Modérateur", ["reports", "builds_delete", "ban", "feedback", "log", "act_builds", "act_comments", "act_reports"]],
+    ["mod", "Modérateur", ["reports", "builds_delete", "ban", "words", "feedback", "log", "act_builds", "act_comments", "act_reports"]],
     ["redac", "Rédacteur", ["announce", "codes"]],
     ["builds", "Gestion des builds", ["builds_edit", "builds_delete", "reports"]],
     ["all", "Tout", PERMS.map((p) => p[0])],
@@ -51,8 +52,10 @@
       if (isAdmin) { try { perms = (await sb.rpc("my_perms")).data || []; } catch (e) { perms = []; } }
       try { banned = !!(await sb.rpc("is_banned")).data; } catch (e) {}
       try {
-        const { data: p } = await sb.from("profiles").select("nick,roblox").eq("id", u.id).maybeSingle();
-        if (p) { me.discordName = me.name; me.nick = p.nick || ""; me.roblox = p.roblox || ""; if (p.nick) me.name = p.nick; }
+        let r = await sb.from("profiles").select("nick,roblox,bio,color,avatar_key").eq("id", u.id).maybeSingle();
+        if (r.error) r = await sb.from("profiles").select("nick,roblox").eq("id", u.id).maybeSingle();
+        const p = r.data;
+        if (p) { me.discordName = me.name; me.nick = p.nick || ""; me.roblox = p.roblox || ""; me.bio = p.bio || ""; me.color = p.color || ""; me.avatarKey = p.avatar_key || ""; if (p.nick) me.name = p.nick; }
       } catch (e) {}
     }
     applyPerms();
@@ -244,6 +247,10 @@
     .on("postgres_changes", { event: "*", schema: "public", table: "admin_notes" }, () => fire("notes"))
     .on("postgres_changes", { event: "INSERT", schema: "public", table: "activity_log" }, () => fire("activity"))
     .on("postgres_changes", { event: "*", schema: "public", table: "bans" }, () => fire("bans"))
+    .on("postgres_changes", { event: "*", schema: "public", table: "lfg" }, () => fire("lfg"))
+    .on("postgres_changes", { event: "*", schema: "public", table: "polls" }, () => fire("polls"))
+    .on("postgres_changes", { event: "*", schema: "public", table: "poll_votes" }, () => fire("polls"))
+    .on("postgres_changes", { event: "*", schema: "public", table: "warnings" }, () => fire("warnings"))
     .subscribe();
 
   const authErr = () => Object.assign(new Error("auth"), { code: "auth" });
@@ -306,8 +313,9 @@
     async profiles(ids) {
       await ready; const out = {};
       if (!ids.length) return out;
-      const { data } = await sb.from("profiles").select("id,name,avatar,nick,roblox,created_at").in("id", ids);
-      (data || []).forEach((p) => (out[p.id] = { name: p.nick || p.name || "", roblox: p.roblox || "", since: p.created_at || "", avatar: /^https:\/\//.test(p.avatar || "") ? p.avatar : "" }));
+      let r = await sb.from("profiles").select("id,name,avatar,nick,roblox,created_at,bio,color,avatar_key").in("id", ids);
+      if (r.error) r = await sb.from("profiles").select("id,name,avatar,nick,roblox,created_at").in("id", ids);
+      (r.data || []).forEach((p) => (out[p.id] = { name: p.nick || p.name || "", roblox: p.roblox || "", since: p.created_at || "", avatar: /^https:\/\//.test(p.avatar || "") ? p.avatar : "", bio: p.bio || "", color: /^#[0-9a-fA-F]{6}$/.test(p.color || "") ? p.color : "", avatarKey: p.avatar_key || "" }));
       return out;
     },
   };
@@ -427,11 +435,52 @@
     },
     async myBuildDel(id) { await ready; if (!session) return; ok(await sb.from("my_builds").delete().eq("user_id", me.id).eq("id", id)); },
     /* commentaires */
-    async saveProfile(nick, roblox) {
+    async saveProfile(nick, roblox, extra) {
       await ready; need();
       nick = String(nick || "").trim(); roblox = String(roblox || "").trim();
-      ok(await sb.from("profiles").update({ nick: nick || null, roblox: roblox || null }).eq("id", me.id));
-      me.nick = nick; me.roblox = roblox; me.name = nick || me.discordName || me.name; renderAuth();
+      const row = { nick: nick || null, roblox: roblox || null };
+      if (extra) { row.bio = String(extra.bio || "").trim().slice(0, 160) || null; row.color = extra.color || null; row.avatar_key = extra.avatarKey || null; }
+      ok(await sb.from("profiles").update(row).eq("id", me.id));
+      me.nick = nick; me.roblox = roblox; me.name = nick || me.discordName || me.name;
+      if (extra) { me.bio = row.bio || ""; me.color = row.color || ""; me.avatarKey = row.avatar_key || ""; }
+      renderAuth();
+    },
+    /* recherche de groupe */
+    async lfg() { const { data, error } = await sb.from("lfg").select("id,user_id,raid,msg,roblox,players,t,expires").gt("expires", new Date().toISOString()).order("t", { ascending: false }).limit(60); if (error) throw error; return data || []; },
+    async addLfg(raid, msg, roblox, players) { await ready; need(); ok(await sb.from("lfg").insert({ raid, msg: String(msg || "").trim().slice(0, 160) || null, roblox: String(roblox || "").trim() || null, players })); fire("lfg"); },
+    async delLfg(id) { ok(await sb.from("lfg").delete().eq("id", id)); fire("lfg"); },
+    /* sondages */
+    async polls() {
+      const { data, error } = await sb.from("polls").select("id,question,options,t,closed").order("t", { ascending: false }).limit(5); if (error) throw error;
+      const ids = (data || []).map((p) => p.id); let votes = [];
+      if (ids.length) { const v = await sb.from("poll_votes").select("poll_id,user_id,choice").in("poll_id", ids).limit(10000); votes = v.data || []; }
+      return (data || []).map((p) => { const counts = p.options.map(() => 0); let mine = null; votes.filter((v) => v.poll_id === p.id).forEach((v) => { if (counts[v.choice] != null) counts[v.choice]++; if (me && v.user_id === me.id) mine = v.choice; }); return { ...p, counts, mine }; });
+    },
+    async votePoll(id, choice) { await ready; need(); ok(await sb.from("poll_votes").upsert({ poll_id: id, user_id: me.id, choice })); fire("polls"); },
+    async unvotePoll(id) { await ready; need(); ok(await sb.from("poll_votes").delete().eq("poll_id", id).eq("user_id", me.id)); fire("polls"); },
+    async addPoll(question, options) { ok(await sb.from("polls").insert({ question, options })); logTeam(`a créé le sondage « ${question} »`); fire("polls"); },
+    async closePoll(id, closed) { ok(await sb.from("polls").update({ closed }).eq("id", id)); fire("polls"); },
+    async delPoll(id, q) { ok(await sb.from("polls").delete().eq("id", id)); logTeam(`a supprimé le sondage « ${q} »`); fire("polls"); },
+    /* mots interdits */
+    async words() { return ok(await sb.from("banned_words").select("word,t").order("word").limit(2000)); },
+    async addWords(list) { const rows = [...new Set(list.map((w) => String(w).trim().toLowerCase()).filter((w) => w.length >= 2 && w.length <= 40))].map((word) => ({ word })); if (!rows.length) return 0; ok(await sb.from("banned_words").upsert(rows, { ignoreDuplicates: true })); logTeam(rows.length === 1 ? `a ajouté le mot interdit « ${rows[0].word} »` : `a ajouté ${rows.length} mots interdits`); return rows.length; },
+    async delWord(word) { ok(await sb.from("banned_words").delete().eq("word", word)); logTeam(`a retiré le mot interdit « ${word} »`); },
+    /* avertissements */
+    async warnings(uid) { let q = sb.from("warnings").select("id,user_id,reason,author,t,seen").order("t", { ascending: false }).limit(200); if (uid) q = q.eq("user_id", uid); const { data, error } = await q; if (error) throw error; return data || []; },
+    async myWarnings() { await ready; if (!me) return []; const { data } = await sb.from("warnings").select("id,reason,t,seen").eq("user_id", me.id).order("t", { ascending: false }).limit(50); return data || []; },
+    async warn(uid, reason, name) { ok(await sb.from("warnings").insert({ user_id: uid, reason })); logTeam(`a averti ${name || "un joueur"} (${reason})`); fire("warnings"); },
+    async delWarning(id, name) { ok(await sb.from("warnings").delete().eq("id", id)); logTeam(`a retiré un avertissement de ${name || "un joueur"}`); fire("warnings"); },
+    async seeWarnings() { await ready; if (!me) return; await sb.from("warnings").update({ seen: true }).eq("user_id", me.id).eq("seen", false); },
+    /* joueurs les plus actifs */
+    async topActive(days) { return ok(await sb.rpc("top_active", { days })); },
+    /* restauration d'une sauvegarde (propriétaire) */
+    async restore(bk, parts) {
+      if (!isOwner) throw new Error("owner only");
+      const done = {};
+      if (parts.includes("codes") && Array.isArray(bk.codes)) { const rows = bk.codes.filter((c) => c && typeof c.code === "string").map((c) => ({ code: c.code.slice(0, 60), reward: c.reward ? String(c.reward).slice(0, 120) : null, expired: !!c.expired })); const ex = ok(await sb.from("codes").select("code")).map((c) => c.code); const add = rows.filter((c) => !ex.includes(c.code)); if (add.length) ok(await sb.from("codes").insert(add)); done.codes = add.length; fire("codes"); }
+      if (parts.includes("site") && Array.isArray(bk.annonces)) { const rows = bk.annonces.filter((r) => r && typeof r.key === "string" && !/^discord/.test(r.key)).map((r) => ({ key: r.key, value: r.value })); if (rows.length) ok(await sb.from("site").upsert(rows)); done.site = rows.length; emitAnnounce(); fire("site"); }
+      logTeam(`a restauré une sauvegarde (${Object.entries(done).map(([k, n]) => `${n} ${k === "codes" ? "codes" : "réglages"}`).join(", ") || "rien"})`);
+      return done;
     },
     async myCommentCount() {
       await ready; if (!me) return 0;
@@ -470,7 +519,13 @@
       return (data || []).map((p) => ({ id: p.id, name: p.nick || p.name || "Joueur", avatar: /^https:\/\//.test(p.avatar || "") ? p.avatar : "" }));
     },
     async userComments(uid) { return ok(await sb.from("comments").select("id,build_id,text,t").eq("user_id", uid).order("t", { ascending: false }).limit(100)); },
-    async comments(bid) { return ok(await sb.from("comments").select("id,user_id,text,t").eq("build_id", bid).order("t", { ascending: true }).limit(200)); },
+    async comments(bid) {
+      let r = await sb.from("comments").select("id,user_id,text,t,reply,reply_t").eq("build_id", bid).order("t", { ascending: true }).limit(200);
+      if (r.error) r = await sb.from("comments").select("id,user_id,text,t").eq("build_id", bid).order("t", { ascending: true }).limit(200);
+      return ok(r);
+    },
+    async replyComment(id, reply) { await ready; need(); reply = String(reply || "").trim().slice(0, 300); ok(await sb.from("comments").update({ reply: reply || null, reply_t: reply ? new Date().toISOString() : null }).eq("id", id)); fire("comments"); },
+    async commentCounts(ids) { if (!ids.length) return {}; const { data } = await sb.rpc("comment_counts", { ids }); const o = {}; (data || []).forEach((x) => (o[x.user_id] = +x.n)); return o; },
     async addComment(bid, text) { await ready; need(); ok(await sb.from("comments").insert({ build_id: bid, text })); fire("comments"); },
     async delComment(id) { ok(await sb.from("comments").delete().eq("id", id)); fire("comments"); },
     /* visites */
