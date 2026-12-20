@@ -21,13 +21,18 @@
     ["builds_edit", "Modifier des builds"],
     ["reports", "Gérer les signalements"],
     ["announce", "Modifier les annonces"],
-    ["log", "Voir le journal"],
     ["codes", "Gérer les codes"],
     ["feedback", "Lire les avis"],
     ["ban", "Bannir des joueurs"],
+    ["log", "Journal : actions des admins"],
+    ["act_builds", "Journal : builds"],
+    ["act_comments", "Journal : commentaires"],
+    ["act_reports", "Journal : signalements et avis"],
+    ["act_accounts", "Journal : comptes"],
+    ["act_social", "Journal : abonnements et votes"],
   ];
   const ROLES = [
-    ["mod", "Modérateur", ["reports", "builds_delete", "ban", "feedback", "log"]],
+    ["mod", "Modérateur", ["reports", "builds_delete", "ban", "feedback", "log", "act_builds", "act_comments", "act_reports"]],
     ["redac", "Rédacteur", ["announce", "codes"]],
     ["builds", "Gestion des builds", ["builds_edit", "builds_delete", "reports"]],
     ["all", "Tout", PERMS.map((p) => p[0])],
@@ -237,6 +242,7 @@
     .on("postgres_changes", { event: "*", schema: "public", table: "comment_reports" }, () => fire("comreports"))
     .on("postgres_changes", { event: "*", schema: "public", table: "site" }, () => fire("site"))
     .on("postgres_changes", { event: "*", schema: "public", table: "admin_notes" }, () => fire("notes"))
+    .on("postgres_changes", { event: "INSERT", schema: "public", table: "activity_log" }, () => fire("activity"))
     .on("postgres_changes", { event: "*", schema: "public", table: "bans" }, () => fire("bans"))
     .subscribe();
 
@@ -358,6 +364,17 @@
     },
     async editBuild(id, data, label) { ok(await sb.from("builds").update({ data }).eq("id", id)); logTeam(`a modifié le build ${label}`); },
     /* notes internes */
+    async activity(cats, before, limit) {
+      let q = sb.from("activity_log").select("id,t,cat,act,user_id,who,detail").order("id", { ascending: false }).limit(limit || 60);
+      if (cats && cats.length) q = q.in("cat", cats);
+      if (before) q = q.lt("id", before);
+      return ok(await q);
+    },
+    async clearActivity(cat) {
+      await ready; need();
+      ok(await (cat ? sb.from("activity_log").delete().eq("cat", cat) : sb.from("activity_log").delete().gte("id", 0)));
+      logTeam(cat ? `a effacé le journal d'activité (${cat})` : "a effacé tout le journal d'activité");
+    },
     async notes() { return ok(await sb.from("admin_notes").select("id,user_id,text,pinned,t").order("t", { ascending: false }).limit(200)); },
     async addNote(text) { ok(await sb.from("admin_notes").insert({ text })); fire("notes"); },
     async delNote(id) { ok(await sb.from("admin_notes").delete().eq("id", id)); fire("notes"); },

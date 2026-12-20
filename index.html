@@ -561,7 +561,11 @@ html:not(.is-owner) .ownonly{display:none!important}
 .hl{display:inline}@media(max-width:520px){.hl{display:none}}
 @media(max-width:520px){#passes{display:none}.logo small{display:none}.logo{font-size:19px}.bar{gap:6px}.auth{padding:6px 9px;margin-left:4px}.modal{padding:18px}.wlogo{width:64px;height:64px;margin-bottom:8px}.modal h2{font-size:24px}.gp{gap:8px;margin:8px 0}.gp button{min-height:76px;padding:8px 4px}.gp svg{width:34px;height:34px}}
 .wbar{display:grid;grid-template-columns:7em minmax(0,1fr) 2.5em;gap:10px;align-items:center;padding:4px 0;font-size:14px}.wbar .bb{height:10px;background:var(--card2);border-radius:9px;overflow:hidden}.wbar .bb i{display:block;height:100%;background:linear-gradient(90deg,var(--gold3),var(--gold))}.wbar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
-.np-announce #annCard,.np-log #logCard{display:none!important}
+.np-announce #annCard{display:none!important}
+html.np-log.np-act_builds.np-act_comments.np-act_reports.np-act_accounts.np-act_social #actCard{display:none!important}
+#actF{max-width:100%}#actF button{white-space:nowrap;flex:none}
+.acl{display:grid;gap:0;max-height:620px;overflow:auto}.acr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:start;padding:9px 2px;border-bottom:1px solid var(--line)}.acr:last-child{border:0}.acr .ct{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap;color:var(--ink);background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);margin-top:2px}.acr time{font-size:12px;color:var(--mute);white-space:nowrap;margin-top:3px}.acr q{display:block;color:var(--mute);font-size:13.5px;margin-top:3px;quotes:'« ' ' »';overflow-wrap:anywhere}.acx{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+@media(max-width:520px){.acr{grid-template-columns:minmax(0,1fr) auto}.acr .ct{grid-column:1/-1;justify-self:start}}
 .pchk{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 2px 42px}
 .pchk label{display:flex;align-items:center;gap:6px;margin:0;color:var(--ink);font-size:14px;cursor:pointer;min-height:32px}
 .pchk input{width:18px;height:18px;accent-color:var(--gold)}
@@ -657,10 +661,16 @@ textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-rad
     <div class="dcg"><h4>Annonces publiques</h4><div id="dcPub"></div></div>
     <div class="dcg"><h4>Alertes de l'équipe <small class="note">(salons privés)</small></h4><div id="dcTeam"></div></div>
     <div class="srow"><button class="btn gold" id="dcSave" type="button">Enregistrer les salons</button><span class="note" id="dcMsg" role="status" aria-live="polite"></span></div></div>
-  <div class="grid g2" style="margin-top:14px">
+  <div class="grid" style="margin-top:14px">
     <div class="card"><h3>Équipe</h3><div id="admTeam"><p class="note">Chargement…</p></div></div>
-    <div class="card" id="logCard"><h3>Journal des actions</h3><div class="lg" id="admLog"><p class="note">Aucune action pour l'instant.</p></div></div>
   </div>
+  <div class="card" id="actCard" style="margin-top:14px"><h3>Journal d'activité</h3>
+    <p class="note" style="margin:0 0 10px">Tout ce qui se passe sur le site, du plus récent au plus ancien. Tu vois seulement les catégories permises par tes permissions. Rien n'est effacé automatiquement.</p>
+    <div class="filt" style="margin:0 0 10px"><div class="seg" id="actF" style="overflow-x:auto;flex-wrap:nowrap"></div><input type="search" id="actQ" placeholder="Filtrer par joueur ou par mot…" aria-label="Filtrer le journal" style="max-width:260px"></div>
+    <div class="acl" id="actList"><p class="note" style="margin:0">Chargement…</p></div>
+    <div class="srow"><button class="btn" id="actMore" type="button" hidden>Voir plus</button></div>
+    <div class="ownonly acx"><span class="note">Effacer le journal :</span><select id="actClrC" aria-label="Partie du journal à effacer" style="width:auto"></select><button class="btn" id="actClr" type="button" style="color:var(--mark)">Effacer</button><span class="note" id="actMsg" role="status"></span></div>
+    <div id="admLog" hidden></div></div>
 </section>
 
 <style>
@@ -858,7 +868,7 @@ function renderNav(){const T=ADMIN?[...TABS,['admin','Admin','shield2']]:TABS;$(
  $('nav').innerHTML=T.map(t=>`<button data-go="${t[0]}" class="${S.tab===t[0]?'on':''}${t[0]==='codes'&&newCodes()?' nw':''}${t[0]==='accueil'&&newChg()?' nw':''}" aria-current="${S.tab===t[0]?'page':'false'}">${ico(t[2])}${t[1]}</button>`).join('');
  const cur=S.tab==='admin'&&!ADMIN?'accueil':S.tab;document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===cur));
 }
-function go(t){S.tab=t;if(t==='codes')seeCodes();if(t==='codex')renderCodex();if(t==='reglages')renderSettings();if(t==='admin'){loadCR();loadNext();loadNotes();loadDa();fillBannerForm();renderClList();renderOrList()}if(t==='accueil'){renderDc();setTimeout(seeChg,4000)}if(t==='admin')renderDc();try{history.replaceState(null,'','#'+t)}catch(e){}renderNav();save();scrollTo(0,0)}
+function go(t){S.tab=t;if(t==='codes')seeCodes();if(t==='codex')renderCodex();if(t==='reglages')renderSettings();if(t==='admin'){loadAct();loadCR();loadNext();loadNotes();loadDa();fillBannerForm();renderClList();renderOrList()}if(t==='accueil'){renderDc();setTimeout(seeChg,4000)}if(t==='admin')renderDc();try{history.replaceState(null,'','#'+t)}catch(e){}renderNav();save();scrollTo(0,0)}
 
 function fillRaid(){const r=raid();
  $('rName').value=r.name;$('rMark').value=r.mark;$('rMarkMax').value=r.markMax||'';$('rCore').value=r.core;$('rBase').value=r.base;
@@ -1548,8 +1558,9 @@ async function initAdmin(db){const u=await window.claude?.use?.('user').catch(()
  try{db.collection('adminlog').orderBy('t','desc').limit(60).onSnapshot(sn=>{logs=sn.docs.map(d=>{const x=d.data();return{by:String(x.by||''),what:String(x.what||''),t:Number(x.t)||0}});renderAdmin()},()=>{})}catch(e){}
  renderAdmin();loadAdmin2()}
 /* ---------- Mise à jour 4 : onglet Réglages ---------- */
-var CHANGES_V=18;
+var CHANGES_V=19;
 const CHANGES=[
+ [19,'Mise à jour 19 : journal d\'activité',['Admin : un journal de tout ce qui se passe sur le site (builds, commentaires, signalements, avis, comptes, abonnements, votes et actions des admins).','Une permission par catégorie du journal, à cocher pour chaque admin.','Le propriétaire peut effacer tout le journal ou une seule catégorie.']],
  [18,'Mise à jour 18 : salons Discord',['Admin : un salon Discord différent pour chaque type de message (nouveaux builds, annonces, codes, signalements, avis).','Nouveau : les nouveaux codes peuvent être annoncés sur Discord.']],
  [17,'Mise à jour 17 : version anglaise complète',['Tout le site est traduit en anglais : onglets, fenêtres, messages, panel admin et journal des actions.','En anglais, les dates s\'affichent en anglais et les nombres au format anglais.','La recherche trouve aussi les cores par leur nom anglais.','Petites corrections d\'affichage dans la comparaison de builds et les fiches.']],
  [16,'Correctif : pass 2x Raid',['Avec le pass 2x Raid, les cartes des raids du jeu affichent aussi 2 Noyaux par tour.']],
@@ -1921,8 +1932,49 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-graid]');i
  S.cur=r.id;renderChips();typeof renderOffChips==='function'&&renderOffChips();fillRaid();renderCalc();renderGRaids();save();
  if(gt){toast('Raid '+n+' choisi avec une durée de '+dur(gt)+' par tour. Tu peux la corriger.');return}
  const m=$('rMin');if(!r.sec){m.scrollIntoView({behavior:'smooth',block:'center'});m.classList.remove('dur-hi');void m.offsetWidth;m.classList.add('dur-hi');setTimeout(()=>m.focus({preventScroll:true}),400);toast('Raid '+n+' choisi : indique la durée de tes tours.')}else toast('Raid '+n+' choisi.')});
+
+/* ---------- Journal d'activité ---------- */
+const ACTC=[['builds','Builds','#e0b040','act_builds'],['comments','Commentaires','#4fa9ff','act_comments'],['reports','Signalements et avis','#ff5a4a','act_reports'],['accounts','Comptes','#b57bff','act_accounts'],['social','Abonnements et votes','#3fc9b5','act_social'],['admin','Admins','#a8a8a8','log']];
+let ACT=[],actCat='',actEnd=false,actBusy=false;
+const actAllowed=()=>{const a=API();return ACTC.filter(c=>a?.perm(c[3]))};
+const FBK={bug:'Bug',idee:'Idée',autre:'Autre'};
+function actText(r){const d=r.detail||{},b=d.build||'un build';switch(r.cat+':'+r.act){
+ case 'builds:publish':return 'a publié le build '+b+(d.rarity?' ('+d.rarity+')':'');
+ case 'builds:delete':return 'a supprimé son build '+b;
+ case 'builds:delete_mod':return 'a supprimé le build '+b+' de '+(d.author||'Joueur');
+ case 'comments:comment':return 'a commenté le build '+b;
+ case 'comments:delete':return 'a supprimé son commentaire sur '+b;
+ case 'comments:delete_mod':return 'a supprimé le commentaire de '+(d.author||'Joueur')+' sur '+b;
+ case 'reports:report_build':return 'a signalé le build '+b;
+ case 'reports:report_comment':return 'a signalé un commentaire';
+ case 'reports:feedback':return 'a envoyé un avis ('+(FBK[d.kind]||'Autre')+')';
+ case 'accounts:signup':return 'a créé son compte';
+ case 'accounts:profile':{const p=[];if((d.nick_old||'')!==(d.nick_new||''))p.push('a changé son pseudo : '+(d.nick_old||'–')+' → '+(d.nick_new||'–'));if((d.roblox_old||'')!==(d.roblox_new||''))p.push('a changé son pseudo Roblox : '+(d.roblox_old||'–')+' → '+(d.roblox_new||'–'));return p.join(' · ')||'a modifié son profil'}
+ case 'social:follow':return 'suit maintenant '+(d.target||'un joueur');
+ case 'social:unfollow':return 'ne suit plus '+(d.target||'un joueur');
+ case 'social:tier':return 'a noté '+d.weapon+' : '+(['','D','C','B','A','S'][d.tier]||'?');
+ case 'social:tier_del':return 'a retiré sa note de '+d.weapon;
+ case 'admin:admin':return d.what||'';
+ default:return r.act}}
+function renderAct(){const box=$('actList');if(!box)return;const al=actAllowed();
+ $('actF').innerHTML=[['','Tout'],...al.map(c=>[c[0],c[1]])].map(c=>`<button type="button" data-actf="${c[0]}" class="${actCat===c[0]?'on':''}">${esc(c[1])}</button>`).join('');
+ const q=norm2($('actQ').value||''),C=Object.fromEntries(ACTC.map(c=>[c[0],c]));
+ const L=ACT.filter(r=>(!actCat||r.cat===actCat)&&(!q||norm2([r.who,actText(r),r.detail?.text,r.detail?.what].join(' ')).includes(q)));
+ box.innerHTML=L.length?L.map(r=>{const c=C[r.cat]||['','?','#888'],quote=r.detail?.text;return `<div class="acr"><span class="ct" style="--c:${c[2]}">${esc(c[1])}</span><div><b>${esc(r.who||'Joueur')}</b> <span>${esc(actText(r))}</span>${quote?`<q data-noi18n>${esc(quote)}</q>`:''}</div><time datetime="${esc(r.t)}">${esc(new Date(r.t).toLocaleString(LOC(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</time></div>`}).join(''):`<p class="note" style="margin:0">${ACT.length?'Rien ne correspond à ce filtre.':'Aucune activité pour l\'instant.'}</p>`;
+ $('actMore').hidden=actEnd||!ACT.length;
+ if($('actClrC')&&!$('actClrC').children.length)$('actClrC').innerHTML=[['','Tout le journal'],...ACTC.map(c=>[c[0],c[1]])].map(c=>`<option value="${c[0]}">${esc(c[1])}</option>`).join('')}
+async function loadAct(more){const a=API();if(!a||!ADMIN||actBusy)return;await a.ready;const al=actAllowed();if(!al.length)return;actBusy=true;
+ const cats=actCat?[actCat]:al.map(c=>c[0]);
+ try{const L=await a.activity(cats,more&&ACT.length?ACT[ACT.length-1].id:null,60);ACT=more?ACT.concat(L):L;actEnd=L.length<60}
+ catch(e){$('actList').innerHTML='<p class="note" style="margin:0">Le journal d\'activité n\'est pas encore disponible : lance mise-a-jour-8.sql dans Supabase.</p>';actBusy=false;return}
+ actBusy=false;renderAct()}
+$('actF').addEventListener('click',e=>{const b=e.target.closest('[data-actf]');if(!b)return;actCat=b.dataset.actf;ACT=[];actEnd=false;renderAct();loadAct()});
+$('actQ').addEventListener('input',renderAct);
+$('actMore').onclick=()=>loadAct(true);
+$('actClr').onclick=e=>{const c=$('actClrC').value,lbl=$('actClrC').selectedOptions[0].textContent;twoStep(e.currentTarget,async()=>{try{await API().clearActivity(c||null);$('actMsg').textContent=(c?'Partie effacée : ':'Effacé : ')+lbl+'.';ACT=[];loadAct()}catch(err){$('actMsg').textContent='Effacement impossible.'}})};
+let actT=null;function initAct(){const a=API();if(!a)return;a.on('activity',()=>{clearTimeout(actT);actT=setTimeout(()=>{if(S.tab==='admin'&&!$('actQ').value)loadAct()},800)});setTimeout(loadAct,1700)}
 const start=d=>{load(d);if(!location.hash&&PREF.home&&TABS.some(t=>t[0]===PREF.home))S.tab=PREF.home;if(!S.welcomed&&!localStorage.getItem('evr.chg'))try{localStorage.setItem('evr.chg',CHANGES_V)}catch(e){}applyPrefs();if(S.tab==='historique')S.tab='raid';if(S.tab==='publier')S.tab='build';if(!TABS.some(t=>t[0]===S.tab)&&S.tab!=='admin')S.tab='accueil';S.mine=Object.assign(newBuild(),S.mine||{});S.draft=Object.assign(newBuild(),S.draft||{});[S.mine,S.draft].forEach(b=>{b.acs=cleanAcs(b.acs,b.cores);b.cores=[];b.runes=cleanRunes(b.runes)});
- EDS.mine=editor('mine','mine',false);EDS.pub=editor('pub','draft',true);all();EDS.mine.fill();EDS.pub.fill();renderMyBuilds();renderCodex();renderPlayers();renderAnn();initDB();initCommunity();initV5();initV6();renderSettings();if(S.tab==='accueil')setTimeout(seeChg,4000)};
+ EDS.mine=editor('mine','mine',false);EDS.pub=editor('pub','draft',true);all();EDS.mine.fill();EDS.pub.fill();renderMyBuilds();renderCodex();renderPlayers();renderAnn();initDB();initCommunity();initV5();initV6();initAct();renderSettings();if(S.tab==='accueil')setTimeout(seeChg,4000)};
 const h=window.claude?.hot;h?.snapshot?.(()=>JSON.parse(JSON.stringify(S||{})));
 h?.ready?h.ready(start):start(h?.data??{});
 }
