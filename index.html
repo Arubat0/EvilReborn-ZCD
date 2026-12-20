@@ -879,7 +879,7 @@ function renderCalc(){typeof renderGRaids==='function'&&setTimeout(renderGRaids,
  const parts=[];if(r.base==='base'&&S.passes.raid)parts.push('2x Raid');if(r.base==='screen'&&S.passes.raid)parts.push('2x Raid déjà compté à l\'écran');if(S.boost>1)parts.push('bonus ×'+fmt(S.boost,2));
  $('multTxt').textContent='×'+fmt(mult(r),2)+(parts.length?' · '+parts.join(' · '):'');
  $('oMark').textContent=rngTxt(c.tmLo,c.tmHi);$('oMark').style.fontSize=c.tmHi>c.tmLo?'clamp(18px,2.2vw,24px)':'';$('oMark').style.whiteSpace=c.tmHi>c.tmLo?'nowrap':'';$('oCore').textContent=fmt(c.tc,1);$('oTime').textContent=dur(c.ts);
- $('oMh').textContent=rngTxt(c.mhLo,c.mhHi);$('oCh').textContent=fmt(c.ch,1);
+ $('oMh').textContent=rngTxt(c.mhLo,c.mhHi);$('oMh').style.fontSize=c.mhHi>c.mhLo?'clamp(17px,2vw,21px)':'24px';$('oMh').style.whiteSpace='nowrap';$('oCh').textContent=fmt(c.ch,1);
  renderHome();renderGoal();
 }
 function renderHome(){
@@ -1553,8 +1553,9 @@ async function initAdmin(db){const u=await window.claude?.use?.('user').catch(()
  try{db.collection('adminlog').orderBy('t','desc').limit(60).onSnapshot(sn=>{logs=sn.docs.map(d=>{const x=d.data();return{by:String(x.by||''),what:String(x.what||''),t:Number(x.t)||0}});renderAdmin()},()=>{})}catch(e){}
  renderAdmin();loadAdmin2()}
 /* ---------- Mise à jour 4 : onglet Réglages ---------- */
-var CHANGES_V=15;
+var CHANGES_V=16;
 const CHANGES=[
+ [16,'Correctif : pass 2x Raid',['Avec le pass 2x Raid, les cartes des raids du jeu affichent aussi 2 Noyaux par tour.']],
  [15,'Mise à jour 15 : raids du jeu',['Les 9 raids du jeu sont prêts dans l\'onglet Raid : Marques, Noyau, vie du boss et limite de temps.','Choisis ton raid, il ne reste qu\'à indiquer la durée de tes tours.','Chaque raid montre en combien de temps le build choisi bat le boss, moments où il est invisible entre ses 3 stades compris.','Bouton « Utiliser ce temps » pour remplir la durée du tour.','Case à cocher pour le pass 2x Raid directement dans l\'onglet Raid.']],
  [14,'Mise à jour 14 : Codex',['Le Codex a maintenant 3 catégories : Armes, Accessoires et Cores.','Armes : les 10 armes du jeu, leur type, leur description et leurs points forts.','Accessoires : les 14 stats possibles, leur rareté minimum et ce qu\'il faut savoir.']],
  [13,'Mise à jour 13 : panel admin',['Raids officiels proposés par l\'équipe dans le calculateur : un clic les ajoute à tes raids.','Bandeau d\'alerte en haut du site pour les infos importantes (maintenance, événement).','Notes de version écrites par l\'équipe directement sur l\'Accueil.','Admin : fiche de chaque joueur, bannissements temporaires, modification des builds, rôles tout prêts, notes de l\'équipe et alertes Discord privées.']],
@@ -1903,7 +1904,7 @@ function renderGRaids(){const box=$('gRaids');if(!box)return;const cur=raid();fi
  box.innerHTML=GRAIDS.map(g=>{const[n,ar,bo,lo,hi,hp,lim]=g,tl=killTxt(hp,lim),ke=killEst(hp),on=cur.gid===n;
   return `<article class="grc${on?' on':''}" role="listitem" style="--tc:${TIERC[n-1]}"><div class="grb" style="background-image:url(raids/boss${n}.webp)"><span class="grn">Raid ${n}</span><span class="grt" title="Noyau de niveau ${n}">${n}</span></div>
   <div class="grd"><div><h4>${esc(bo)}</h4><span class="ar2">${esc(ar)}</span></div>
-  <div class="grw"><div><span class="ci" style="flex:none">${badge('mark',22)}</span><div><b>${lo*x2} à ${hi*x2}</b><span>${x2>1?'Marques / tour (2x)':'Marques / tour'}</span></div></div><div><i class="hx" aria-hidden="true"></i><div><b>Niveau ${n}</b><span>1 Noyau / tour</span></div></div></div>
+  <div class="grw"><div><span class="ci" style="flex:none">${badge('mark',22)}</span><div><b>${lo*x2} à ${hi*x2}</b><span>${x2>1?'Marques / tour (2x)':'Marques / tour'}</span></div></div><div><i class="hx" aria-hidden="true"></i><div><b>Niveau ${n}</b><span>${x2>1?'2 Noyaux / tour (2x)':'1 Noyau / tour'}</span></div></div></div>
   <div class="grf"><span><b>${big(hp)}</b> PV</span><span>Limite <b>${mmss(lim)}</b></span><span>Réapparition <b>15 s</b></span></div>
   <div class="gre ${tl[0]}">${esc(tl[1])}</div>
   <div class="grk"><button class="btn ${on?'':'gold'}" type="button" data-graid="${n}">${on?'Choisi ✓':'Choisir ce raid'}</button>${ke&&ke.t<=86400&&tl[0]!=='bad'?`<button class="btn" type="button" data-graid="${n}" data-gtime="${Math.max(1,Math.round(ke.tot))}" title="Mettre ce temps comme durée d'un tour">Utiliser ce temps</button>`:''}</div></div></article>`}).join('')}

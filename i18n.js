@@ -627,6 +627,9 @@
     "Avec ce build : bien trop long (plus d'un jour).": "With this build: far too long (over a day).",
     "Chaque raid montre en combien de temps le build choisi bat le boss, moments où il est invisible entre ses 3 stades compris.": "Each raid shows how fast the chosen build beats the boss, including the invisible moments between its 3 stages.",
     "Bouton « Utiliser ce temps » pour remplir la durée du tour.": "\"Use this time\" button to fill in the run duration.",
+    "2 Noyaux / tour (2x)": "2 Cores / run (2x)",
+    "Correctif : pass 2x Raid": "Fix: 2x Raid pass",
+    "Avec le pass 2x Raid, les cartes des raids du jeu affichent aussi 2 Noyaux par tour.": "With the 2x Raid pass, game raid cards now also show 2 Cores per run.",
   };
 
   // Phrases avec des nombres ou des noms
