@@ -357,9 +357,33 @@ nav button.nw{position:relative}nav button.nw::after{content:"";position:absolut
 .prog{height:10px;background:var(--card2);border-radius:99px;overflow:hidden;margin:8px 0 4px}
 .prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold3),var(--gold2));border-radius:99px;width:0}
 </style>
+<style>
+.grbar{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line)}.grbar>label{margin:0;font-size:14px;color:var(--mute)}.grbar select{width:auto;min-width:220px;max-width:100%;min-height:40px}
+.grpass{display:inline-flex!important;align-items:center;gap:8px;cursor:pointer;color:var(--ink)!important;margin-left:auto!important;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}.grpass input{width:20px;height:20px;accent-color:var(--gold2);margin:0}.grpass b{color:var(--gold2)}
+@media(max-width:520px){.grbar select{flex:1 1 100%;min-width:0;width:100%}.grbar>label{flex:1 1 100%}.grpass{margin-left:0!important;flex:1 1 100%}}
+.grh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 0 8px}.grh h3{margin:0;font-size:17px}
+.grl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,270px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;margin:0 0 14px;scrollbar-width:thin}
+.grc{scroll-snap-align:start;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:border-color .15s,transform .15s}
+.grc:hover{border-color:color-mix(in srgb,var(--tc) 60%,var(--line))}.grc.on{border-color:var(--gold2);box-shadow:0 0 0 1px var(--gold2) inset}
+.grb{position:relative;height:118px;background:#000 center 30%/cover no-repeat}.grb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 30%,var(--card) 100%)}
+.grn{position:absolute;z-index:1;top:10px;left:10px;font-size:12px;font-weight:800;letter-spacing:.4px;padding:4px 9px;border-radius:99px;background:rgba(0,0,0,.6);color:#fff;backdrop-filter:blur(4px)}
+.grt{position:absolute;z-index:1;top:8px;right:10px;width:34px;height:38px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff;background:var(--tc);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.grd{padding:0 14px 14px;margin-top:-26px;position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;flex:1}
+.grd h4{margin:0;font-size:17px;line-height:1.2}.grd .ar2{font-size:12.5px;color:var(--mute)}
+.grw{display:grid;grid-template-columns:1fr 1fr;gap:6px}.grw>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 8px;display:flex;align-items:center;gap:8px;min-width:0}.grw>div>div{min-width:0}
+.grw b{font-size:15px;display:block;font-variant-numeric:tabular-nums;white-space:nowrap}.grw span{font-size:11.5px;color:var(--mute);display:block}.grw .hx{width:20px;height:22px;flex:none;background:var(--tc);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.grf{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}.grf b{color:var(--ink);font-weight:700}
+.gre{font-size:13px;padding:6px 9px;border-radius:9px;background:rgba(var(--g2),.08);border:1px solid rgba(var(--g2),.25)}.gre.bad{background:rgba(255,90,74,.08);border-color:rgba(255,90,74,.35)}.gre.no{background:none;border-style:dashed;border-color:var(--line);color:var(--mute)}
+.grk{margin-top:auto;display:grid;gap:6px}.grc .btn{min-height:40px}
+.dur-hi{animation:durhi 1.6s ease 2}@keyframes durhi{50%{box-shadow:0 0 0 3px var(--gold2)}}
+</style>
 <section data-v="raid">
   <h2>Calculateur de raid</h2>
   <p class="note" style="margin:0 0 16px">Choisis un raid ou crée le tien, puis règle le nombre de tours.</p>
+  <div class="grh"><h3>Raids du jeu</h3><span class="note">Tout est déjà rempli : choisis ton raid, puis indique la durée de tes tours.</span></div>
+  <div class="grbar"><label for="grBuild">Build utilisé</label><select id="grBuild" aria-label="Build utilisé pour le raid"></select>
+    <label class="grpass"><input type="checkbox" id="grPass"><span>J'ai le pass <b>2x Raid</b></span></label></div>
+  <div class="grl" id="gRaids" role="list"></div>
   <div class="chips" id="chips"></div>
   <div class="chips ofr" id="offChips" hidden></div>
   <div class="grid g2">
@@ -849,7 +873,7 @@ function renderChips(){
 function readRaid(){const r=raid();if(!r.id)return r;
  r.name=$('rName').value.trim();r.mark=+$('rMark').value||0;r.markMax=+$('rMarkMax').value||0;r.core=+$('rCore').value||0;r.base=$('rBase').value;
  r.sec=(+$('rMin').value||0)*60+(+$('rSec').value||0);return r}
-function renderCalc(){
+function renderCalc(){typeof renderGRaids==='function'&&setTimeout(renderGRaids,0);
  const r=raid();S.runs=Math.max(1,Math.round(+$('sRuns').value||1));S.boost=Math.max(1,+$('sBoost').value||1);
  const c=calc(r,S.runs);
  const parts=[];if(r.base==='base'&&S.passes.raid)parts.push('2x Raid');if(r.base==='screen'&&S.passes.raid)parts.push('2x Raid déjà compté à l\'écran');if(S.boost>1)parts.push('bonus ×'+fmt(S.boost,2));
@@ -883,7 +907,7 @@ function renderHist(){
  $('histBox').innerHTML=h.length?`<table class="hist stack"><thead><tr><th>Date</th><th>Raid</th><th>Tours</th><th>Marques</th><th>Noyaux</th><th>Durée</th><th></th></tr></thead><tbody>${h.map((x,i)=>`<tr><td>${esc(new Date(x.t).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))}</td><td>${esc(x.name)}</td><td>${fmt(x.n)}</td><td style="color:var(--mark)">${fmt(x.m,1)}</td><td style="color:var(--core)">${fmt(x.c,1)}</td><td>${dur(x.s)}</td><td><button class="x" data-del="${i}" aria-label="Supprimer cette session">×</button></td></tr>`).join('')}</tbody></table>`:'<p class="note" style="margin:0">Aucune session. Dans l\'onglet Raid, « Ajouter à l\'historique » enregistre ta session.</p>';
 }
 function all(){$('gMhave').value=S.goal.mh;$('gMwant').value=S.goal.mw;$('gChave').value=S.goal.ch;$('gCwant').value=S.goal.cw;
- renderPasses();renderNav();renderChips();typeof renderOffChips==='function'&&renderOffChips();fillRaid();renderCalc();renderHist();
+ renderPasses();renderNav();renderChips();typeof renderOffChips==='function'&&renderOffChips();fillRaid();renderCalc();renderHist();typeof renderGRaids==='function'&&renderGRaids();
  $('welcome').classList.toggle('on',!S.welcomed)}
 
 document.addEventListener('click',e=>{
@@ -1529,8 +1553,9 @@ async function initAdmin(db){const u=await window.claude?.use?.('user').catch(()
  try{db.collection('adminlog').orderBy('t','desc').limit(60).onSnapshot(sn=>{logs=sn.docs.map(d=>{const x=d.data();return{by:String(x.by||''),what:String(x.what||''),t:Number(x.t)||0}});renderAdmin()},()=>{})}catch(e){}
  renderAdmin();loadAdmin2()}
 /* ---------- Mise à jour 4 : onglet Réglages ---------- */
-var CHANGES_V=14;
+var CHANGES_V=15;
 const CHANGES=[
+ [15,'Mise à jour 15 : raids du jeu',['Les 9 raids du jeu sont prêts dans l\'onglet Raid : Marques, Noyau, vie du boss et limite de temps.','Choisis ton raid, il ne reste qu\'à indiquer la durée de tes tours.','Chaque raid montre en combien de temps le build choisi bat le boss, moments où il est invisible entre ses 3 stades compris.','Bouton « Utiliser ce temps » pour remplir la durée du tour.','Case à cocher pour le pass 2x Raid directement dans l\'onglet Raid.']],
  [14,'Mise à jour 14 : Codex',['Le Codex a maintenant 3 catégories : Armes, Accessoires et Cores.','Armes : les 10 armes du jeu, leur type, leur description et leurs points forts.','Accessoires : les 14 stats possibles, leur rareté minimum et ce qu\'il faut savoir.']],
  [13,'Mise à jour 13 : panel admin',['Raids officiels proposés par l\'équipe dans le calculateur : un clic les ajoute à tes raids.','Bandeau d\'alerte en haut du site pour les infos importantes (maintenance, événement).','Notes de version écrites par l\'équipe directement sur l\'Accueil.','Admin : fiche de chaque joueur, bannissements temporaires, modification des builds, rôles tout prêts, notes de l\'équipe et alertes Discord privées.']],
  [12,'Mise à jour 12 : fourchette de Marques',['Raid : indique un minimum et un maximum de Marques de raid par tour.','Les Marques de la session et les Marques par heure s\'affichent en fourchette. L\'objectif donne un nombre de tours minimum et maximum.']],
@@ -1848,6 +1873,48 @@ async function loadSiteContent(){const a=API();if(!a)return;
  BANNER=b&&typeof b==='object'?b:null;CHL=Array.isArray(c)?c.filter(x=>x&&x.title&&Array.isArray(x.items)):[];OFFR=Array.isArray(o)?o.filter(x=>x&&x.id&&x.name):[];
  renderBanner();renderOffChips();renderPrefs();renderNav();if(ADMIN){fillBannerForm();renderClList();renderOrList()}}
 async function initV6(){const a=API();if(!a)return;await a.ready;loadSiteContent();a.on('site',loadSiteContent);a.on('notes',loadNotes);a.on('bans',()=>{if(pfileUid)openPfile(pfileUid)});setTimeout(()=>{loadNotes();loadDa()},1600)}
+
+/* ---------- Raids du jeu (préremplis) ---------- */
+const TIERC=['#4fa86a','#3fb5b5','#c9963f','#e0573c','#8a5cf0','#7a8aa8','#3f6fe0','#9fd0f0','#e0507a'];
+const GRAIDS=[
+ [1,'Arène de la forêt','Le gardien des tombes',4,6,53e6,180],
+ [2,'Arène du port','Le géant des ancres',6,9,530e6,180],
+ [3,'Arène du désert','Le plongeur de sable',10,14,5.4e9,180],
+ [4,'Arène du volcan','Le dragon de feu',15,22,74e9,210],
+ [5,'Arène du néant','Le cœur fragmenté',23,35,890e9,240],
+ [6,'Arène des étoiles filantes','Le souverain des étoiles',36,54,11e12,270],
+ [7,'Arène de la citadelle','Le roi immortel',55,83,92e12,300],
+ [8,'Arène du glacier','La dent de givre',86,129,340e12,300],
+ [9,'Arène de la jungle','La fleur cramoisie',133,200,1.2e15,300]];
+$('grBuild').addEventListener('change',e=>{S.raidBuild=e.target.value;save();renderGRaids()});
+$('grPass').addEventListener('change',e=>{S.passes.raid=e.target.checked;renderPasses();renderCalc();save();toast(e.target.checked?'Pass 2x Raid activé : tes Marques sont doublées.':'Pass 2x Raid désactivé.')});
+const mmss=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+function raidBuild(){const v=S.raidBuild||'mine';if(v!=='mine'){const x=S.myBuilds.find(y=>y.id===v);if(x)return Object.assign(newBuild(),x)}return S.mine}
+function fillGrBar(){const o=[['mine','Mon build actuel'],...S.myBuilds.map(x=>[x.id,x.name||'Sans nom'])];if(!o.some(x=>x[0]===(S.raidBuild||'mine')))S.raidBuild='mine';
+ $('grBuild').innerHTML=o.map(x=>`<option value="${esc(x[0])}"${(S.raidBuild||'mine')===x[0]?' selected':''}>${esc(x[1])} · ${big(dps(x[0]==='mine'?S.mine:Object.assign(newBuild(),S.myBuilds.find(y=>y.id===x[0])||{})).boss)}</option>`).join('');$('grPass').checked=!!S.passes.raid}
+const INV_T=5.8;/* temps total où le boss est invisible entre ses 3 stades (calé sur : Raid 5 en 6 s avec ~4,4 T de DPS boss) */
+const secTxt=t=>t<60?fmt(t,t<10?1:0)+' s':mmss(t);
+function killEst(hp){const d=dps(raidBuild()).boss;if(!d)return null;const t=hp/d;return{t,tot:t+INV_T}}
+function killTxt(hp,lim){const k=killEst(hp);if(!k)return['no','Remplis Mon build pour voir en combien de temps tu bats ce boss.'];
+ if(k.t>86400)return['bad','Avec ce build : bien trop long (plus d\'un jour).'];
+ const txt='Avec ce build : environ '+secTxt(k.tot)+' par tour, dont '+fmt(INV_T,1)+' s où le boss est invisible entre ses 3 stades.';
+ return k.tot>lim?['bad',txt+' La limite est de '+mmss(lim)+'.']:['',txt]}
+function renderGRaids(){const box=$('gRaids');if(!box)return;const cur=raid();fillGrBar();const bd=dps(raidBuild()).boss,x2=S.passes.raid?2:1;
+ box.innerHTML=GRAIDS.map(g=>{const[n,ar,bo,lo,hi,hp,lim]=g,tl=killTxt(hp,lim),ke=killEst(hp),on=cur.gid===n;
+  return `<article class="grc${on?' on':''}" role="listitem" style="--tc:${TIERC[n-1]}"><div class="grb" style="background-image:url(raids/boss${n}.webp)"><span class="grn">Raid ${n}</span><span class="grt" title="Noyau de niveau ${n}">${n}</span></div>
+  <div class="grd"><div><h4>${esc(bo)}</h4><span class="ar2">${esc(ar)}</span></div>
+  <div class="grw"><div><span class="ci" style="flex:none">${badge('mark',22)}</span><div><b>${lo*x2} à ${hi*x2}</b><span>${x2>1?'Marques / tour (2x)':'Marques / tour'}</span></div></div><div><i class="hx" aria-hidden="true"></i><div><b>Niveau ${n}</b><span>1 Noyau / tour</span></div></div></div>
+  <div class="grf"><span><b>${big(hp)}</b> PV</span><span>Limite <b>${mmss(lim)}</b></span><span>Réapparition <b>15 s</b></span></div>
+  <div class="gre ${tl[0]}">${esc(tl[1])}</div>
+  <div class="grk"><button class="btn ${on?'':'gold'}" type="button" data-graid="${n}">${on?'Choisi ✓':'Choisir ce raid'}</button>${ke&&ke.t<=86400&&tl[0]!=='bad'?`<button class="btn" type="button" data-graid="${n}" data-gtime="${Math.max(1,Math.round(ke.tot))}" title="Mettre ce temps comme durée d'un tour">Utiliser ce temps</button>`:''}</div></div></article>`}).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-graid]');if(!b)return;const n=+b.dataset.graid,g=GRAIDS[n-1];if(!g)return;readRaid();
+ let r=S.raids.find(x=>x.gid===n);
+ if(!r){r={id:'r'+Date.now(),gid:n,name:'Raid '+n+' · '+g[2],mark:g[3],markMax:g[4],core:1,base:'base',sec:0};S.raids.push(r)}
+ else{Object.assign(r,{mark:g[3],markMax:g[4],core:1,base:'base'})}
+ const gt=+b.dataset.gtime||0;if(gt)r.sec=gt;
+ S.cur=r.id;renderChips();typeof renderOffChips==='function'&&renderOffChips();fillRaid();renderCalc();renderGRaids();save();
+ if(gt){toast('Raid '+n+' choisi avec une durée de '+dur(gt)+' par tour. Tu peux la corriger.');return}
+ const m=$('rMin');if(!r.sec){m.scrollIntoView({behavior:'smooth',block:'center'});m.classList.remove('dur-hi');void m.offsetWidth;m.classList.add('dur-hi');setTimeout(()=>m.focus({preventScroll:true}),400);toast('Raid '+n+' choisi : indique la durée de tes tours.')}else toast('Raid '+n+' choisi.')});
 const start=d=>{load(d);if(!location.hash&&PREF.home&&TABS.some(t=>t[0]===PREF.home))S.tab=PREF.home;if(!S.welcomed&&!localStorage.getItem('evr.chg'))try{localStorage.setItem('evr.chg',CHANGES_V)}catch(e){}applyPrefs();if(S.tab==='historique')S.tab='raid';if(S.tab==='publier')S.tab='build';if(!TABS.some(t=>t[0]===S.tab)&&S.tab!=='admin')S.tab='accueil';S.mine=Object.assign(newBuild(),S.mine||{});S.draft=Object.assign(newBuild(),S.draft||{});[S.mine,S.draft].forEach(b=>{b.acs=cleanAcs(b.acs,b.cores);b.cores=[];b.runes=cleanRunes(b.runes)});
  EDS.mine=editor('mine','mine',false);EDS.pub=editor('pub','draft',true);all();EDS.mine.fill();EDS.pub.fill();renderMyBuilds();renderCodex();renderPlayers();renderAnn();initDB();initCommunity();initV5();initV6();renderSettings();if(S.tab==='accueil')setTimeout(seeChg,4000)};
 const h=window.claude?.hot;h?.snapshot?.(()=>JSON.parse(JSON.stringify(S||{})));
