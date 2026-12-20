@@ -1126,9 +1126,8 @@ function edHTML(p,pub){return `<div class="edw"><div class="edf">
   <div class="tp" data-pp="o" hidden><p class="note" style="margin:0 0 8px">Quel DPS boss vises-tu ? Écris par ex. 5 B ou 1,2 T.</p>
    <div class="goalrow"><input id="${p}-gt" type="text" placeholder="DPS visé" aria-label="DPS boss visé"><select id="${p}-gk" aria-label="Stat à monter">${KEYSTAT.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('')}</select></div>
    <p id="${p}-gr" style="margin:10px 0 0"></p></div>
-  <div class="tp" data-pp="x" hidden><p class="note" style="margin:0 0 8px">La meilleure combinaison de cores pour ton DPS boss, avec les cores du tier choisi.</p>
+  <div class="tp" data-pp="x" hidden><p class="note" style="margin:0 0 8px">La meilleure combinaison de cores pour ton DPS boss, avec les cores du tier choisi. Chaque core ne peut être mis qu'une seule fois dans un build.</p>
    <div class="optr"><label>Tier <select id="${p}-ot">${[1,2,3,4,5,6,7,8,9].map(t=>`<option value="${t}"${t===8?' selected':''}>T${t}</option>`).join('')}</select></label><label>Accessoires <select id="${p}-on">${[1,2,3,4,5,6,7].map(t=>`<option value="${t}"${t===7?' selected':''}>${t}</option>`).join('')}</select></label></div>
-   <label class="chk"><input type="checkbox" id="${p}-od" checked> Le même core peut être mis sur plusieurs accessoires</label>
    <div id="${p}-or"></div></div>
   <div class="tp" data-pp="c" hidden><select id="${p}-cmp" aria-label="Comparer avec"></select><div id="${p}-cmpres"></div></div>
   <details class="more" style="margin-top:14px"><summary>Détail du calcul</summary><div class="kv2" style="margin-top:8px">
@@ -1157,13 +1156,13 @@ function editor(p,key,pub){
   {const bc=bestCores(b,+$(p+'-ct').value||8),m2=Math.max(...bc.map(x=>x[1]),1e-9);$(p+'-bc').innerHTML=bc.length?bc.map(([l,v,c])=>`<div class="bcr">${coreImg(c,30)}<span>${esc(l)}</span><em>+${fmt(v*100,1)} %</em><div class="bb"><i style="width:${Math.max(0,v/m2*100)}%"></i></div></div>`).join(''):'<p class="note" style="margin:0">Remplis les stats d\'abord.</p>'}
   goalE();cmpE();optE();if(key==='mine')renderHomeBuild()};
   const optE=()=>{const out=$(p+'-or');if(!out||out.closest('[data-pp]').hidden)return;const b=B(),cur=dps(b).boss;if(!cur){out.innerHTML='<p class="note" style="margin:8px 0 0">Remplis les stats d\'abord.</p>';return}
-   const r=optCores(b,+$(p+'-ot').value,+$(p+'-on').value,$(p+'-od').checked);
+   const r=optCores(b,+$(p+'-ot').value,+$(p+'-on').value,false);
    if(!r.length){out.innerHTML='<p class="note" style="margin:8px 0 0">Aucun core de DPS n\'existe à ce tier.</p>';return}
    const best=r[0],chips=x=>x.set.map(([c,n])=>`<span class="ocp">${coreImg(c,22)}${esc(c[1])}${n>1?` <b>×${n}</b>`:''}</span>`).join('');
    out.innerHTML=`<div class="obest"><div class="ochips">${chips(best)}</div><div class="oval"><b>${big(best.boss)}</b><span class="${best.boss>=cur?'up':'down'}">${best.boss>=cur?'+':''}${fmt((best.boss/cur-1)*100,1)} % par rapport à tes cores actuels</span></div></div>
     ${r.length>1?`<p class="note" style="margin:10px 0 4px">Autres bonnes combinaisons :</p>${r.slice(1,4).map(x=>`<div class="oalt"><div class="ochips">${chips(x)}</div><em>${big(x.boss)}</em></div>`).join('')}`:''}
     <p class="note" style="margin:8px 0 0">Seuls les cores qui changent le DPS contre un boss sont utilisés.${(b.dist||'mid')==='mid'?' Tir lointain et Combat rapproché comptent seulement avec la distance « près » ou « loin ».':''} Pour garder de la place pour Vitalité ou Chance de largage, baisse le nombre d'accessoires.</p>`};
-  [p+'-ot',p+'-on',p+'-od'].forEach(id=>$(id).addEventListener('change',optE));
+  [p+'-ot',p+'-on'].forEach(id=>$(id).addEventListener('change',optE));
   root.addEventListener('click',e=>{if(e.target.closest('[data-pt="x"]'))setTimeout(optE,0)});
   $(p+'-cexp').onclick=async()=>{const b=B();if(!dps(b).boss){$(p+'-msg').textContent='Remplis au moins les dégâts et la cadence.';return}const code=await buildCode(b);try{await navigator.clipboard.writeText(code);$(p+'-msg').textContent='Code copié : colle-le sur Discord ou envoie-le à un ami.'}catch(err){prompt?.('Code de build :',code)}};
   $(p+'-cimp').onclick=()=>openCodeM(async c=>{const x=await readBuildCode(c);if(!x)return false;const keep=pub?{pseudo:B().pseudo,usage:B().usage,note:B().note}:{};S[key]=Object.assign(newBuild(),x,keep);S[key].acs=cleanAcs(S[key].acs,S[key].cores);S[key].runes=cleanRunes(S[key].runes);fill();save();$(p+'-msg').textContent=pub?'Code importé : vérifie les stats puis publie.':'Code importé : vérifie les stats puis clique sur Enregistrer.';return true});
@@ -1672,8 +1671,9 @@ async function initAdmin(db){const u=await window.claude?.use?.('user').catch(()
  try{db.collection('adminlog').orderBy('t','desc').limit(60).onSnapshot(sn=>{logs=sn.docs.map(d=>{const x=d.data();return{by:String(x.by||''),what:String(x.what||''),t:Number(x.t)||0}});renderAdmin()},()=>{})}catch(e){}
  renderAdmin();loadAdmin2()}
 /* ---------- Mise à jour 4 : onglet Réglages ---------- */
-var CHANGES_V=20;
+var CHANGES_V=21;
 const CHANGES=[
+ [21,'Correctif : optimiseur de cores',['L\'optimiseur utilise chaque core une seule fois, comme dans le jeu.']],
  [20,'Mise à jour 20 : communauté et appli',['Mon build : un optimiseur trouve la meilleure combinaison de cores pour ton DPS boss.','Code de build : copie ton build en un code à envoyer, et importe celui d\'un ami.','Raid : recherche de groupe pour trouver des coéquipiers (annonces de 2 heures).','Sondages sur l\'Accueil, et l\'auteur d\'un build peut répondre aux commentaires.','Profil : bio, couleur du pseudo, avatar au choix et 6 nouveaux badges.','Appli sur téléphone à installer, et le site marche hors ligne pour les calculs.','Admin : mode maintenance, joueurs les plus actifs, mots interdits, avertissements et restauration d\'une sauvegarde.']],
  [19,'Mise à jour 19 : journal d\'activité',['Admin : un journal de tout ce qui se passe sur le site (builds, commentaires, signalements, avis, comptes, abonnements, votes et actions des admins).','Une permission par catégorie du journal, à cocher pour chaque admin.','Le propriétaire peut effacer tout le journal ou une seule catégorie.']],
  [18,'Mise à jour 18 : salons Discord',['Admin : un salon Discord différent pour chaque type de message (nouveaux builds, annonces, codes, signalements, avis).','Nouveau : les nouveaux codes peuvent être annoncés sur Discord.']],

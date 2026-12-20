@@ -813,6 +813,8 @@
     "Admin : mode maintenance, joueurs les plus actifs, mots interdits, avertissements et restauration d'une sauvegarde.": "Admin: maintenance mode, most active players, banned words, warnings and backup restore.",
     "a activé le mode maintenance": "turned on maintenance mode", "a désactivé le mode maintenance": "turned off maintenance mode",
     "Aucune": "None", "ou": "or", "ex. Raid 8\nRaid 9": "e.g. Raid 8\nRaid 9",
+    "La meilleure combinaison de cores pour ton DPS boss, avec les cores du tier choisi. Chaque core ne peut être mis qu'une seule fois dans un build.": "The best core combination for your boss DPS, using cores of the chosen tier. Each core can only be used once in a build.",
+    "Correctif : optimiseur de cores": "Fix: core optimizer", "L'optimiseur utilise chaque core une seule fois, comme dans le jeu.": "The optimizer uses each core only once, like in the game.",
   };
 
   // Phrases avec des nombres ou des noms
