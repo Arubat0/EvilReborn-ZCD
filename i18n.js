@@ -80,7 +80,7 @@
     "Bonus complet après 5 secondes. Une courte pause ou une nouvelle cible le remet à zéro.": "Full bonus after 5 seconds. A short break or a new target starts it over.",
     "Une chance qu'un coup ne te fasse aucun dégât.": "A chance that a hit does no damage to you.", "Fort contre les boss qui frappent fort.": "Strong against bosses that hit hard.",
     // Joueurs
-    "Builds des joueurs": "Players' builds", "Builds": "Builds", "Classement": "Leaderboard", "Toutes les armes": "All weapons", "Rareté max": "Max rarity", "toutes": "all",
+    "Builds des joueurs": "Players' builds", "Builds": "Builds", "Classement": "Leaderboard", "Toutes les armes": "All weapons", "Rareté max": "Max rarity", "toutes": "All",
     "Plus fort": "Strongest", "Plus aimés": "Most liked", "Plus récents": "Newest", "Signaler": "Report", "Signalé": "Reported", "Signalement impossible": "Couldn't report",
     "Aucun build ne correspond à ces filtres.": "No build matches these filters.", "Aucun build publié pour l'instant. Sois le premier, depuis l'onglet Publier.": "No build published yet. Be the first, from the Publish tab.",
     "Impossible de charger les builds. Vérifie ta connexion.": "Couldn't load the builds. Check your connection.", "Chargement des builds…": "Loading builds…",
@@ -229,7 +229,7 @@
     "Mise à jour 8 : Réglages": "Update 8: Settings",
     "Mise à jour 7 : partage et communauté": "Update 7: sharing and community",
     "Mise à jour 6 : Mes builds": "Update 6: My builds",
-    "Mise à jour 5 : captures et accessoires": "Update 5: screenshots and accessories",
+    "Mise à jour 5 : captures et accessoires": "Update 5: screenshots and attachments",
     "Mise à jour 4 : connexion par e-mail": "Update 4: email login",
     "Mise à jour 3 : joueurs et codes": "Update 3: players and codes",
     "Mise à jour 2 : comptes et panel admin": "Update 2: accounts and admin panel",
@@ -251,8 +251,8 @@
     "Renommer, dupliquer ou supprimer un build.": "Rename, duplicate or delete a build.",
     "Bouton « Publier le build » directement sous Mon build.": "\"Publish build\" button right under My build.",
     "L'onglet Publier est remplacé par ce bouton.": "The Publish tab is replaced by this button.",
-    "Lecture automatique des captures d'accessoires : emplacement, rareté, stats, rank et core.": "Automatic reading of accessory screenshots: slot, rarity, stats, rank and core.",
-    "Icône de chaque core sur les accessoires.": "Each core's icon on accessories.",
+    "Lecture automatique des captures d'accessoires : emplacement, rareté, stats, rank et core.": "Automatic reading of attachment screenshots: slot, rarity, stats, rank and core.",
+    "Icône de chaque core sur les accessoires.": "Each core's icon on attachments.",
     "Nouvelle rareté Omega.": "New Omega rarity.",
     "3 emplacements de runes dans le build.": "3 rune slots in the build.",
     "Connexion avec un e-mail et un mot de passe, en plus de Discord.": "Log in with an email and password, as well as Discord.",
@@ -270,7 +270,7 @@
     "Le propriétaire choisit les permissions de chaque admin.": "The owner chooses each admin's permissions.",
     "Calculateur de raid avec objectifs et historique.": "Raid calculator with goals and history.",
     "Mon build : calcul du DPS boss de ton arme.": "My build: boss DPS of your weapon.",
-    "Accessoires avec 3 stats, leur rank (F à SSS) et leur core.": "Accessories with 3 stats, their rank (F to SSS) and their core.",
+    "Accessoires avec 3 stats, leur rank (F à SSS) et leur core.": "Attachments with 3 stats, their rank (F to SSS) and their core.",
     "Remplissage automatique avec une capture de la carte d'arme.": "Auto-fill from a weapon card screenshot.",
     "Onglet Joueurs avec la fiche détaillée de chaque build.": "Players tab with a detailed page for each build.",
     "Écran de bienvenue et gamepasses.": "Welcome screen and gamepasses.",
@@ -282,7 +282,7 @@
     "Comment changer mon pseudo ?": "How do I change my name?",
     "Un code ne marche pas ?": "A code doesn't work?",
     "Le site est-il officiel ?": "Is the site official?",
-    "Dans Mon build, clique sur la zone des captures ou colle une image avec Ctrl + V. Le site lit la carte d'arme et les fiches d'accessoires. Vérifie les valeurs ensuite : une image floue peut être mal lue.": "In My build, click the screenshot area or paste an image with Ctrl + V. The site reads the weapon card and accessory cards. Check the values afterwards: a blurry image can be misread.",
+    "Dans Mon build, clique sur la zone des captures ou colle une image avec Ctrl + V. Le site lit la carte d'arme et les fiches d'accessoires. Vérifie les valeurs ensuite : une image floue peut être mal lue.": "In My build, click the screenshot area or paste an image with Ctrl + V. The site reads the weapon card and attachment cards. Check the values afterwards: a blurry image can be misread.",
     "À partir des dégâts, de la cadence, du chargeur, du rechargement, des critiques, du double tir et du Tueur de géants. Les cores Combo, Économiseur de munitions, Brûler, Tir lointain et Combat rapproché sont comptés. C'est une estimation : le jeu peut donner un résultat un peu différent.": "From damage, fire rate, magazine, reload, crits, double shot and Giant slayer. The Combo, Ammo saver, Burn, Long shot and Close combat cores are counted. It's an estimate: the game may give a slightly different result.",
     "Tout le site marche sans compte. Le compte sert à publier, voter, commenter, signaler un build et retrouver Mes builds sur tous tes appareils.": "The whole site works without an account. An account lets you publish, vote, comment, report a build and find My builds on all your devices.",
     "Non. Seuls les builds que tu publies avec « Publier le build » apparaissent dans l'onglet Joueurs.": "No. Only builds you publish with \"Publish build\" appear in the Players tab.",
@@ -495,7 +495,7 @@
     "Chercher une stat…": "Search a stat…",
     "Toutes": "All",
     "Les 10 armes du jeu et leurs points forts.": "The game's 10 weapons and their strengths.",
-    "Les 14 stats que tu peux trouver sur tes accessoires, et la rareté à partir de laquelle elles apparaissent.": "The 14 stats you can find on your accessories, and the rarity they start appearing from.",
+    "Les 14 stats que tu peux trouver sur tes accessoires, et la rareté à partir de laquelle elles apparaissent.": "The 14 stats you can find on your attachments, and the rarity they start appearing from.",
     "Points forts": "Strengths",
     "Bon à savoir": "Good to know",
     "Voir les builds": "View builds",
@@ -576,9 +576,9 @@
     "Marche sur tous les objets lâchés, boss compris.": "Works on every item drop, bosses too.",
     "Seulement pour tes propres objets.": "Only for your own drops.",
     "Mise à jour 14 : Codex": "Update 14: Codex",
-    "Le Codex a maintenant 3 catégories : Armes, Accessoires et Cores.": "The Codex now has 3 categories: Weapons, Accessories and Cores.",
+    "Le Codex a maintenant 3 catégories : Armes, Accessoires et Cores.": "The Codex now has 3 categories: Weapons, Attachments and Cores.",
     "Armes : les 10 armes du jeu, leur type, leur description et leurs points forts.": "Weapons: the game's 10 weapons, their type, description and strengths.",
-    "Accessoires : les 14 stats possibles, leur rareté minimum et ce qu'il faut savoir.": "Accessories: the 14 possible stats, their minimum rarity and what to know.",
+    "Accessoires : les 14 stats possibles, leur rareté minimum et ce qu'il faut savoir.": "Attachments: the 14 possible stats, their minimum rarity and what to know.",
     "Aucun build publié": "No builds published",
     "Chargeur": "Magazine",
     "Raids du jeu": "Game raids",
@@ -630,10 +630,85 @@
     "2 Noyaux / tour (2x)": "2 Cores / run (2x)",
     "Correctif : pass 2x Raid": "Fix: 2x Raid pass",
     "Avec le pass 2x Raid, les cartes des raids du jeu affichent aussi 2 Noyaux par tour.": "With the 2x Raid pass, game raid cards now also show 2 Cores per run.",
+    "2x Niveau": "2x Level",
+    "Suprême": "Supreme",
+    "Éternel": "Eternal",
+    "Divin": "Divine",
+    "Transcendant": "Transcendent",
+    "Avec tes cores :": "With your cores:",
+    "Lecture refusée : remplis les stats à la main.": "Reading was refused: fill in the stats by hand.",
+    "Image refusée : essaie une autre capture (PNG ou JPEG).": "Image refused: try another screenshot (PNG or JPEG).",
+    "La capture a été mal lue. Réessaie.": "The screenshot was misread. Try again.",
+    "La capture n'a pas pu être lue. Réessaie ou remplis à la main.": "The screenshot couldn't be read. Try again or fill in by hand.",
+    "La publication n'est pas disponible ici (connecte-toi à Claude).": "Publishing isn't available here (log in to Claude).",
+    "Aucun build ne correspond.": "No build matches.",
+    "Échec : tu n'as pas les droits.": "Failed: you don't have permission.",
+    "Sans titre": "Untitled",
+    "DPS boss ·": "Boss DPS ·",
+    "un admin": "an admin",
+    "aucune": "none",
+    "aucune permission": "no permissions",
+    "a changé le lien du serveur Discord": "changed the Discord server link",
+    "a retiré le lien du serveur Discord": "removed the Discord server link",
+    "a modifié un réglage du site": "changed a site setting",
+    "a relié le site à un salon Discord": "linked the site to a Discord channel",
+    "a coupé les annonces Discord": "turned off Discord announcements",
+    "a réglé les alertes Discord de l'équipe": "set up the team's Discord alerts",
+    "a coupé les alertes Discord de l'équipe": "turned off the team's Discord alerts",
+    "a téléchargé une sauvegarde du site": "downloaded a site backup",
+    "a retiré le bandeau": "removed the banner",
+    "a supprimé une note de version": "deleted a release note",
+    "a annulé l'annonce programmée": "cancelled the scheduled announcement",
+    "(facultatif : laisse vide pour publier tout de suite)": "(optional: leave empty to publish now)",
+    "J'ai le pass 2x Raid": "I have the 2x Raid pass",
+    "2x Or": "2x Gold",
+    "2x Chance": "2x Luck",
+    "(stat · valeur · rank)": "(stat · value · rank)",
+    "(choisis le core et son tier)": "(pick the core and its tier)",
+    "Mise à jour 17 : version anglaise complète": "Update 17: full English version",
+    "Tout le site est traduit en anglais : onglets, fenêtres, messages, panel admin et journal des actions.": "The whole site is translated into English: tabs, windows, messages, admin panel and action log.",
+    "En anglais, les dates s'affichent en anglais et les nombres au format anglais.": "In English, dates are shown in English and numbers in English format.",
+    "La recherche trouve aussi les cores par leur nom anglais.": "Search also finds cores by their English name.",
+    "Petites corrections d'affichage dans la comparaison de builds et les fiches.": "Small display fixes in the build comparison and build pages.",
   };
 
   // Phrases avec des nombres ou des noms
   const PAT = [
+    // Journal des actions du panel admin
+    [/^a ajouté le code (.+)$/, (m) => `added the code ${m[1]}`],
+    [/^a supprimé le code (.+)$/, (m) => `deleted the code ${m[1]}`],
+    [/^a marqué le code (.+) (expiré|actif)$/, (m) => `marked the code ${m[1]} as ${m[2] === "expiré" ? "expired" : "active"}`],
+    [/^a banni (.+?)(?: pour (1 jour|7 jours|30 jours|toujours))?(?: \((.+)\))?$/, (m) => `banned ${m[1]}${m[2] ? " " + ({ "1 jour": "for 1 day", "7 jours": "for 7 days", "30 jours": "for 30 days", toujours: "forever" })[m[2]] : ""}${m[3] ? " (" + m[3] + ")" : ""}`],
+    [/^a débanni (.+)$/, (m) => `unbanned ${m[1]}`],
+    [/^a nommé (.+) admin \((.+)\)$/, (m) => `made ${m[1]} an admin (${m[2].split(", ").map(trx).join(", ")})`],
+    [/^a retiré (.+) des admins$/, (m) => `removed ${m[1]} from the admins`],
+    [/^a (donné|retiré) la permission « (.+) » à (.+)$/, (m) => m[1] === "donné" ? `gave the "${trx(m[2])}" permission to ${m[3]}` : `removed the "${trx(m[2])}" permission from ${m[3]}`],
+    [/^a donné le rôle « (.+) » à (.+)$/, (m) => `gave the "${trx(m[1])}" role to ${m[2]}`],
+    [/^a gardé un commentaire signalé : « (.*) »$/, (m) => `kept a reported comment: "${m[1]}"`],
+    [/^a supprimé un commentaire signalé : « (.*) »$/, (m) => `deleted a reported comment: "${m[1]}"`],
+    [/^a modifié l'annonce : (.+)$/, (m) => `edited the announcement: ${m[1]}`],
+    [/^a validé le build (.+) de (.+) \(signalement ignoré\)$/, (m) => `approved the build ${m[1]} by ${m[2] === "anonyme" ? "anonymous" : m[2]} (report dismissed)`],
+    [/^a supprimé le build (.+) de (.+)$/, (m) => `deleted the build ${m[1]} by ${m[2] === "anonyme" ? "anonymous" : m[2]}`],
+    [/^a modifié le build (.+) de (.+)$/, (m) => `edited the build ${m[1]} by ${m[2] === "anonyme" ? "anonymous" : m[2]}`],
+    [/^a programmé l'annonce « (.+) » pour le (.+)$/, (m) => `scheduled the announcement "${m[1]}" for ${m[2].replace(" à ", " at ")}`],
+    [/^a affiché le bandeau « (.+) »$/, (m) => `showed the banner "${m[1]}"`],
+    [/^a publié la note de version « (.+) »$/, (m) => `published the release note "${m[1]}"`],
+    [/^a ajouté le raid officiel « (.+) »$/, (m) => `added the official raid "${m[1]}"`],
+    [/^a supprimé le raid officiel « (.*) »$/, (m) => `deleted the official raid "${m[1]}"`],
+    [/^a retiré (.+) de la une$/, (m) => `unfeatured ${m[1]}`],
+    [/^a mis en avant le build (.+) de (.+)$/, (m) => `featured the build ${m[1]} by ${m[2] === "anonyme" ? "anonymous" : m[2]}`],
+    // Bannis : « raison · par X [le date] · jusqu'au / terminé le / pour toujours »
+    [/^(.+) · par (.+?)(?: le (.+?))? · (pour toujours|jusqu'au (.+)|terminé le (.+))$/, (m) => `${trx(m[1])} · by ${m[2] === "un admin" ? "an admin" : m[2]}${m[3] ? " on " + m[3] : ""} · ${m[4] === "pour toujours" ? "forever" : m[5] ? "until " + m[5] : "ended on " + m[6]}`],
+    [/^Banni (jusqu'au (.+)|pour toujours|terminé le (.+))$/, (m) => m[2] ? `Banned until ${m[2]}` : m[3] ? `Ban ended on ${m[3]}` : "Banned forever"],
+    [/^Lecture de (\d+) captures… \(jusqu'à une minute\)$/, (m) => `Reading ${m[1]} screenshots… (up to a minute)`],
+    [/^Mon build \((.+)\)$/, (m) => `My build (${m[1]})`],
+    [/^Mon build actuel · (.+)$/, (m) => `My current build · ${m[1]}`],
+    [/^anonyme · (.+)$/, (m) => `anonymous · ${m[1]}`],
+    [/^· (.+) · épinglée$/, (m) => `· ${m[1]} · pinned`],
+    [/^inscrit le (.+)$/, (m) => `joined on ${m[1]}`],
+    [/^Roblox : (.+) · inscrit le (.+)$/, (m) => `Roblox: ${m[1]} · joined on ${m[2]}`],
+    [/^(.+) Marques · (.+) Noyaux? · (.+) par tour$/, (m) => `${m[1]} Marks · ${m[2]} Core${m[2] === "1" ? "" : "s"} · ${m[3]} per run`],
+    [/^(.+) Marques par tour$/, (m) => `${m[1]} Marks per run`],
     [/^Avec ce build : environ (.+) par tour, dont (.+) s où le boss est invisible entre ses 3 stades\.(.*)$/, (m) => `With this build: about ${m[1]} per run, including ${m[2]} s while the boss is invisible between its 3 stages.${m[3].replace(" La limite est de ", " The limit is ")}`],
     [/^Raid (\d) choisi avec une durée de (.+) par tour\. Tu peux la corriger\.$/, (m) => `Raid ${m[1]} picked with ${m[2]} per run. You can change it.`],
     [/^Raid (\d) · (.+)$/, (m) => `Raid ${m[1]} · ${trx(m[2])}`],
@@ -660,9 +735,8 @@
     [/^(\d+) abonnés? · tu suis (\d+) joueurs?$/, (m) => `${m[1]} follower${m[1] === "1" ? "" : "s"} · you follow ${m[2]} player${m[2] === "1" ? "" : "s"}`],
     [/^(\d+) votes?$/, (m) => `${m[1]} vote${m[1] === "1" ? "" : "s"}`],
     [/^Moyenne des notes des joueurs · (\d+) votes? au total\.$/, (m) => `Average of player ratings · ${m[1]} vote${m[1] === "1" ? "" : "s"} in total.`],
-    [/^(\d+) build\(s\)$/, (m) => `${m[1]} build(s)`],
     [/^· (\d+) signalements?(.*)$/, (m) => `· ${m[1]} report${m[1] === "1" ? "" : "s"}${m[2].replace(" · sur ", " · on ")}`],
-    [/^(.+) est devant de (.+) %\.$/, (m) => `${m[1]} is ahead by ${m[2]} %.`],
+    [/^(.+) est devant de (.+) %\.$/, (m) => `${trx(m[1])} is ahead by ${m[2]}%.`],
     [/^Mes builds · (.+)$/, (m) => `My builds · ${m[1]}`],
     [/^Code (.+) copié\.$/, (m) => `Code ${m[1]} copied.`],
     [/^· (Choisi par l'équipe|Le plus aimé de la semaine|Le plus fort de la semaine)$/, (m) => `· ${trx(m[1])}`],
@@ -670,14 +744,13 @@
     [/^Roblox : (.+)$/, (m) => `Roblox: ${m[1]}`],
     [/^(C'est ton profil|Joueur) · Roblox : (.+)$/, (m) => `${m[1] === "Joueur" ? "Player" : "This is your profile"} · Roblox: ${m[2]}`],
     [/^Le site s'ouvrira sur : (.+)\.$/, (m) => `The site will open on: ${trx(m[1])}.`],
-    [/^(\d+) builds? publiés?$/, (m) => `${m[1]} build${m[1] === "1" ? "" : "s"} published`],
     [/^\+(\d+) cette semaine$/, (m) => `+${m[1]} this week`],
     [/^(\d+) \/ 7 remplis$/, (m) => `${m[1]} / 7 filled`],
     [/^(.+) Marques et (.+) Noyaux par tour de (.+?)(, avec 2x Raid)?\.$/, (m) => `${m[1]} Marks and ${m[2]} Cores per run of ${m[3]}${m[4] ? ", with 2x Raid" : ""}.`],
     [/^(.+) Marques\/h · (.+) Noyaux\/h$/, (m) => `${m[1]} Marks/h · ${m[2]} Cores/h`],
     [/^(.+) Marques de raid\/h · (.+) Noyaux\/h$/, (m) => `${m[1]} Raid Marks/h · ${m[2]} Cores/h`],
     [/^(\d[\d\s,.]*) tours?$/, (m) => `${m[1]} run${m[1] === "1" ? "" : "s"}`],
-    [/^(\d+) tours?, environ$/, (m) => `${m[1]} runs, about`],
+    [/^(\d+) tours?, environ$/, (m) => `${m[1]} run${m[1] === "1" ? "" : "s"}, about`],
     [/^(\d+) signalements?$/, (m) => `${m[1]} report${m[1] === "1" ? "" : "s"}`],
     [/^\(actuellement (.+)\)$/, (m) => `(currently ${m[1]})`],
     [/^Il manque (.+) (Noyaux|Marques de raid), mais ce raid n'en donne pas\.$/, (m) => `${m[1]} ${m[2] === "Noyaux" ? "Cores" : "Raid Marks"} missing, but this raid doesn't give any.`],
@@ -692,7 +765,7 @@
     [/^(.+) · par (.+)$/, (m) => `${trx(m[1])} · by ${m[2]}`],
     [/^Avec tes cores : $/, () => "With your cores: "],
     [/^de DPS boss \(sans cores : (.+)\)\.$/, (m) => `boss DPS (without cores: ${m[1]}).`],
-    [/^Rempli automatiquement : (.+)\. Les champs en vert viennent de la capture : vérifie-les avant d'enregistrer\.$/, (m) => `Filled in automatically: ${m[1].replace("arme", "weapon").replace("rareté", "rarity").replace(/stats?/, "stats").replace(/accessoires?/, "attachments")}. Green fields come from the screenshot: check them before saving.`],
+    [/^Rempli automatiquement : (.+)\. Les champs en vert viennent de la capture : vérifie-les avant d'enregistrer\.$/, (m) => `Filled in automatically: ${m[1].split(", ").map((x) => x === "arme" ? "weapon" : x === "rareté" ? "rarity" : x.replace(/^(\d+) stats?$/, (s, n) => n + (n === "1" ? " stat" : " stats")).replace(/^(\d+) accessoires?$/, (s, n) => n + (n === "1" ? " attachment" : " attachments"))).join(", ")}. Green fields come from the screenshot: check them before saving.`],
     [/^Lecture de (la capture|\d+ captures)… \(jusqu'à une minute\)$/, () => "Reading the screenshot… (up to a minute)"],
     [/^Impossible d'atteindre (.+) avec (.+) seule\.$/, (m) => `Can't reach ${m[1]} with ${trx(m[2].charAt(0).toUpperCase() + m[2].slice(1))} alone.`],
     [/^· (.+) de jeu$/, (m) => `· ${m[1]} of play`],
@@ -716,7 +789,7 @@
     [/^(.+) \(copie\)$/, (m) => `${m[1]} (copy)`],
     [/^« (.+) » supprimé\.$/, (m) => `"${m[1]}" deleted.`],
     [/^Dès le tier (\d)$/, (m) => `From tier ${m[1]}`],
-    [/^Sauvegarde téléchargée : (\d+) builds?, (\d+) codes, (\d+) commentaires\.$/, (m) => `Backup downloaded: ${m[1]} builds, ${m[2]} codes, ${m[3]} comments.`],
+    [/^Sauvegarde téléchargée : (\d+) builds?, (\d+) codes?, (\d+) commentaires?\.$/, (m) => `Backup downloaded: ${m[1]} build${m[1] === "1" ? "" : "s"}, ${m[2]} code${m[2] === "1" ? "" : "s"}, ${m[3]} comment${m[3] === "1" ? "" : "s"}.`],
     [/^Raid (.+)$/, (m) => `Raid ${m[1]}`],
   ];
 
@@ -726,7 +799,7 @@
 
   function nums(t) {
     // 1 234,5 → 1,234.5 (seulement entre chiffres)
-    return t.replace(/(\d),(\d)/g, "$1.$2").replace(/(\d)[\u202f\u00a0 ](?=\d{3}\b)/g, "$1,");
+    return t.replace(/(\d),(\d)/g, "$1.$2").replace(/(\d)[\u202f\u00a0 ](?=\d{3}\b)/g, "$1,").replace(/(\d)[\u202f\u00a0 ]%/g, "$1%");
   }
   function trx(t) { const r = tr(t); return r == null ? t : r; }
   function tr(t) {
@@ -738,13 +811,11 @@
     const lead = raw.match(/^\s*/)[0], trail = raw.match(/\s*$/)[0], core = raw.trim().replace(/\s+/g, " ");
     if (!core) return raw;
     let out = tr(core);
-    if (out == null) {
-      if (!/\d/.test(core)) return raw;
-      out = core;
-    }
+    if (out == null) out = core;
     out = out.replace(MRE, (s, d, mo) => `${MONTHS[mo]} ${d}`);
-    out = out.replace(/\bHybride\b/g, "Hybrid");
+    out = out.replace(/\bHybride\b/g, "Hybrid").replace(/(^|[^\p{L}])(Suprême|Éternel|Divin|Transcendant)(?![\p{L}])/gu, (s, a, w) => a + ({ "Suprême": "Supreme", "Éternel": "Eternal", "Divin": "Divine", "Transcendant": "Transcendent" })[w]);
     if (/\d/.test(out)) out = nums(out);
+    if (out === core) return raw;
     return lead + out + trail;
   }
 
@@ -755,7 +826,7 @@
     if (root.nodeType !== 1 || SKIP[root.tagName]) return;
     if (root.matches?.("[data-noi18n], .cc")) return;
     doAttrs(root);
-    root.querySelectorAll?.("[placeholder],[aria-label],[title]").forEach(doAttrs);
+    root.querySelectorAll?.("[placeholder],[aria-label],[title],[alt]").forEach(doAttrs);
     const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     let n; while ((n = tw.nextNode())) doText(n);
   }
@@ -767,7 +838,7 @@
     done.set(n, n.nodeValue);
   }
   function doAttrs(el) {
-    for (const a of ["placeholder", "aria-label", "title"]) {
+    for (const a of ["placeholder", "aria-label", "title", "alt"]) {
       const v = el.getAttribute?.(a); if (!v) continue;
       const key = "i18n" + a; if (el[key] === v) continue;
       const t = translateText(v); if (t !== v) el.setAttribute(a, t); el[key] = el.getAttribute(a);
@@ -795,8 +866,9 @@
         else if (m.type === "attributes") doAttrs(m.target);
         else m.addedNodes.forEach(walk);
       }
-    }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["placeholder", "aria-label", "title"] });
+    }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["placeholder", "aria-label", "title", "alt"] });
   }
   window.EVR_LANG = lang;
+  window.EVR_tr = trx;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
