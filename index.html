@@ -74,6 +74,7 @@ h2{font-size:28px;margin-bottom:6px}h3{font-size:18px;margin-bottom:12px}
   <div class="logo"><img src="logo.jpg" alt="" width="36" height="36" class="lg">EvilReborn<small>ZCD</small></div><div class="sp"></div>
   <div class="pill" id="passes"></div><button class="btn auth" id="srBtn" type="button" aria-label="Rechercher" title="Rechercher (Ctrl + K)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="hl">Rechercher</span></button><button class="btn auth" id="fbBtn" type="button" hidden aria-label="Donner mon avis"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="hl">Avis</span></button><button class="btn auth" id="authBtn" type="button" hidden></button>
 </div></header>
+<div class="tbn" id="topBanner" role="status" hidden></div>
 
 <main>
 
@@ -335,6 +336,7 @@ nav button.nw{position:relative}nav button.nw::after{content:"";position:absolut
   <h2>Calculateur de raid</h2>
   <p class="note" style="margin:0 0 16px">Choisis un raid ou crée le tien, puis règle le nombre de tours.</p>
   <div class="chips" id="chips"></div>
+  <div class="chips ofr" id="offChips" hidden></div>
   <div class="grid g2">
     <div class="card">
       <h3>Le raid</h3>
@@ -486,8 +488,8 @@ nav button.nw{position:relative}nav button.nw::after{content:"";position:absolut
 .auth.dc{background:#5865f2;border-color:#5865f2;color:#fff}
 .pubauth{background:rgba(88,101,242,.12);border:1px solid rgba(88,101,242,.45);border-radius:12px;padding:12px 14px;margin:10px 0 0}
 .tm{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.tm:last-child{border:0}.tm img,.tm .av{width:32px;height:32px;border-radius:50%;background:var(--card2);flex:none}.tm b{flex:1}
-.np-builds_delete [data-adel],.np-reports [data-aok],.np-reports .crh,.np-reports #crList,.np-announce [data-feat]{display:none!important}
-.np-feedback #fbCard,.np-ban #banCard,.np-codes #codeCard{display:none!important}
+.np-builds_edit [data-bedit],.np-builds_delete [data-adel],.np-reports [data-aok],.np-reports .crh,.np-reports #crList,.np-announce [data-feat]{display:none!important}
+.np-feedback #fbCard,.np-ban #banCard,.np-codes #codeCard,.np-announce #tbCard,.np-announce #orCard,.np-announce #clCard{display:none!important}
 .acode{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.acode:last-child{border:0}.acode b{font-family:ui-monospace,Consolas,monospace;font-size:17px;color:var(--gold2);word-break:break-all}.acode.exp b{color:var(--mute);text-decoration:line-through}.acode .acts{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
 html:not(.is-owner) .ownonly{display:none!important}
 .np-announce #invCard{display:none!important}
@@ -545,13 +547,43 @@ textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-rad
       <div class="grid" style="gap:10px">
         <div class="row"><div><label for="anVer">Version</label><input id="anVer" type="text" maxlength="20"></div><div><label for="anDate">Date</label><input id="anDate" type="text" maxlength="40"></div></div>
         <div><label for="anTitle">Titre</label><input id="anTitle" type="text" maxlength="80"></div>
-        <div><label for="anItems">Nouveautés <small class="note">une par ligne</small></label><textarea id="anItems" maxlength="1500"></textarea></div>
+        <div><label for="anItems">Nouveautés <small class="note">(une par ligne)</small></label><textarea id="anItems" maxlength="1500"></textarea></div>
         <div><label for="anAt">Publier le <small class="note">facultatif : laisse vide pour publier tout de suite</small></label><input id="anAt" type="datetime-local"></div>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn gold" id="anSave">Publier l'annonce</button><span class="note" id="anMsg" aria-live="polite"></span></div>
         <div id="anNext"></div>
       </div></div>
   </div>
   <div class="card" style="margin-top:14px"><h3>Tous les builds <input id="admQ" type="search" placeholder="Chercher un pseudo, une arme…" style="max-width:280px" aria-label="Chercher un build"></h3><div id="admAll"></div></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card" id="tbCard"><h3>Bandeau d'alerte</h3>
+      <p class="note" style="margin:0 0 10px">Un message court affiché en haut de toutes les pages : maintenance, événement, problème connu…</p>
+      <label for="tbText">Message</label><textarea id="tbText" maxlength="200" rows="2" placeholder="ex. Maintenance du jeu ce soir de 20 h à 22 h"></textarea>
+      <div class="srow"><div class="seg" id="tbKind"><button type="button" data-tbk="info" class="on">Info</button><button type="button" data-tbk="warn">Attention</button><button type="button" data-tbk="event">Événement</button></div></div>
+      <label for="tbUntil" style="margin-top:10px">Retirer automatiquement à cette date <small class="note">(facultatif)</small></label><input id="tbUntil" type="datetime-local">
+      <div class="srow"><button class="btn gold" id="tbSave" type="button">Afficher le bandeau</button><button class="btn" id="tbOff" type="button">Retirer</button><span class="note" id="tbMsg" role="status"></span></div></div>
+    <div class="card" id="orCard"><h3>Raids officiels</h3>
+      <p class="note" style="margin:0 0 10px">Ces raids sont proposés à tous les joueurs dans le calculateur. Un clic les ajoute à leurs raids.</p>
+      <div class="grid" style="gap:10px">
+        <div><label for="orName">Nom</label><input id="orName" type="text" maxlength="40" placeholder="ex. P T5"></div>
+        <div class="row"><div><label for="orMark">Marques par tour</label><div class="rng"><input id="orMark" type="number" min="0" placeholder="min" aria-label="Marques par tour, minimum"><span>à</span><input id="orMax" type="number" min="0" placeholder="max" aria-label="Marques par tour, maximum (facultatif)"></div></div><div><label for="orCore">Noyaux par tour</label><input id="orCore" type="number" min="0" step="0.1"></div></div>
+        <div class="row"><div><label for="orMin">Durée (min)</label><input id="orMin" type="number" min="0"></div><div><label for="orSec">et secondes</label><input id="orSec" type="number" min="0" max="59"></div></div>
+        <div><label for="orBase">Ces gains sont…</label><select id="orBase"><option value="screen">ceux de l'écran de fin, sans 2x Raid</option><option value="base">les gains de base, sans gamepass</option></select></div>
+        <div class="srow" style="margin:0"><button class="btn gold" id="orAdd" type="button">Ajouter le raid</button><span class="note" id="orMsg" role="status"></span></div>
+      </div><div id="orList" style="margin-top:10px"></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card" id="clCard"><h3>Notes de version</h3>
+      <p class="note" style="margin:0 0 10px">Écris les nouveautés du site : elles s'affichent sur l'Accueil, dans « Nouveautés du site », avec le point vert.</p>
+      <label for="clTitle">Titre</label><input id="clTitle" type="text" maxlength="80" placeholder="ex. Nouveaux raids officiels">
+      <label for="clItems" style="margin-top:10px">Nouveautés <small class="note">une par ligne</small></label><textarea id="clItems" rows="4" maxlength="1500" placeholder="ex. Ajout du raid P T6"></textarea>
+      <div class="srow"><button class="btn gold" id="clAdd" type="button">Publier la note</button><span class="note" id="clMsg" role="status"></span></div>
+      <div id="clList" style="margin-top:6px"></div></div>
+    <div class="card" id="ntCard"><h3>Notes de l'équipe</h3>
+      <p class="note" style="margin:0 0 10px">Un bloc-notes partagé, visible seulement par les admins.</p>
+      <textarea id="ntText" rows="2" maxlength="1000" placeholder="ex. Vérifier les builds de Pote demain" aria-label="Nouvelle note"></textarea>
+      <div class="srow"><button class="btn gold" id="ntAdd" type="button">Ajouter la note</button><span class="note" id="ntMsg" role="status"></span></div>
+      <div id="ntList" style="margin-top:6px"></div></div>
+  </div>
   <div class="card" id="codeCard" style="margin-top:14px"><h3>Codes du jeu <span class="badge ok" id="admCodeN">0</span></h3>
     <p class="note" style="margin:0 0 10px">Les codes ajoutés ici apparaissent tout de suite dans l'onglet Codes pour tous les joueurs.</p>
     <div class="cadm"><div><label for="aNew">Code</label><input id="aNew" type="text" maxlength="60" autocomplete="off" placeholder="ex. ZOMBIE2026"></div><div><label for="aRew">Récompense <small class="note">facultatif</small></label><input id="aRew" type="text" maxlength="120" placeholder="ex. 500 gemmes"></div><button class="btn gold" id="aAdd">Ajouter le code</button></div>
@@ -574,7 +606,12 @@ textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-rad
     <p style="margin:0 0 8px">Le site poste un message dans un salon de ton serveur à chaque nouveau build et à chaque annonce publiée.</p>
     <ol class="steps" style="margin-bottom:12px"><li>Sur Discord, ouvre les <b>Paramètres du salon</b> > <b>Intégrations</b> > <b>Webhooks</b>.</li><li>Clique sur <b>Nouveau webhook</b>, puis sur <b>Copier l'URL du webhook</b>.</li><li>Colle-la ici et clique sur <b>Enregistrer</b>, puis sur <b>Tester</b>.</li></ol>
     <div style="display:flex;gap:10px;flex-wrap:wrap"><input id="dcUrl" type="url" placeholder="https://discord.com/api/webhooks/…" style="flex:1;min-width:220px" autocomplete="off"><button class="btn gold" id="dcSave">Enregistrer</button><button class="btn" id="dcTest">Tester</button><button class="btn" id="dcOff">Couper</button></div>
-    <p class="note" id="dcMsg" style="margin:8px 0 0" aria-live="polite"></p></div>
+    <p class="note" id="dcMsg" style="margin:8px 0 0" aria-live="polite"></p>
+    <h3 style="margin-top:20px">Alertes de l'équipe <small class="note">salon privé</small></h3>
+    <p style="margin:0 0 8px">Un message dans un salon réservé à ton équipe à chaque signalement ou avis. Crée un webhook dans ce salon privé, de la même façon.</p>
+    <div class="pchk" style="margin:0 0 10px" id="daEv"><label><input type="checkbox" value="reports" checked> Builds signalés</label><label><input type="checkbox" value="comments" checked> Commentaires signalés</label><label><input type="checkbox" value="feedback" checked> Avis des joueurs</label></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><input id="daUrl" type="url" placeholder="https://discord.com/api/webhooks/…" style="flex:1;min-width:220px" autocomplete="off" aria-label="Webhook du salon privé"><button class="btn gold" id="daSave" type="button">Enregistrer</button><button class="btn" id="daTest" type="button">Tester</button><button class="btn ghost" id="daOff" type="button">Couper</button></div>
+    <p class="note" id="daMsg" style="margin:8px 0 0" aria-live="polite"></p></div>
   <div class="grid g2" style="margin-top:14px">
     <div class="card"><h3>Équipe</h3><div id="admTeam"><p class="note">Chargement…</p></div></div>
     <div class="card" id="logCard"><h3>Journal des actions</h3><div class="lg" id="admLog"><p class="note">Aucune action pour l'instant.</p></div></div>
@@ -650,6 +687,23 @@ nav button.on{color:var(--gold2);text-shadow:0 0 10px rgba(var(--g2),.5)}
 .anx{margin-top:4px;border:1px dashed var(--gold2);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
 @media(max-width:520px){.feat .fb{grid-template-columns:1fr}.feat .fv span{text-align:left}.c2v b{font-size:20px}.srm{margin-top:0}}
 </style>
+<style>
+.tbn{display:flex;align-items:center;gap:10px;justify-content:center;padding:9px 44px 9px 16px;position:relative;font-weight:600;font-size:14.5px;text-align:center;background:color-mix(in srgb,var(--c) 22%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 55%,transparent);color:var(--ink)}
+.tbn svg{width:18px;height:18px;flex:none;stroke:var(--c);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.tbn button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--mute);font-size:20px;width:36px;height:36px;cursor:pointer;border-radius:8px}.tbn button:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.ofr{margin-top:6px}.ofr .lab{font-size:13px;color:var(--mute);align-self:center;margin-right:2px}.ofr .chip{border-style:dashed}.ofr .chip svg{width:13px;height:13px;fill:var(--gold2);vertical-align:-1px;margin-right:4px}
+.roles{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 0 42px}.roles .chip{padding:4px 10px;min-height:32px;font-size:13px}
+.ar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.ar:last-child{border:0}.ar p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.ar ul{margin:4px 0 0;padding-left:18px;color:var(--mute);font-size:14px}
+.ar.pin{background:rgba(var(--g2),.06);border-radius:10px;padding:9px 10px;border:1px solid rgba(var(--g2),.35);margin-bottom:6px}
+.pfh{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.pfh img,.pfh .av{width:56px;height:56px;border-radius:50%;background:var(--card2)}.pfh b{font-size:20px;display:block}
+.pfs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}.pfs div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}.pfs b{display:block;font-size:20px}.pfs span{font-size:12px;color:var(--mute)}
+.pfb{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:var(--bg)}.pfb h4{margin:0 0 8px}
+.bst{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;border:1px solid}
+.bst.on{color:var(--mark);border-color:var(--mark)}.bst.off{color:var(--ok);border-color:var(--ok)}
+.befg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.pfs{grid-template-columns:repeat(2,minmax(0,1fr))}.befg{grid-template-columns:1fr}.roles{margin-left:0}}
+</style>
+<div class="ov" id="pfile" role="dialog" aria-modal="true" aria-labelledby="pfiT"><div class="modal det" style="max-width:720px"><div class="dhd"><h2 id="pfiT">Fiche du joueur</h2><button class="dcl" id="pfiClose" aria-label="Fermer">×</button></div><div class="dbd" id="pfBox"></div></div></div>
+<div class="ov" id="bedit" role="dialog" aria-modal="true" aria-labelledby="beT"><div class="modal det" style="max-width:640px"><div class="dhd"><h2 id="beT">Modifier le build</h2><button class="dcl" id="beClose" aria-label="Fermer">×</button></div><div class="dbd" id="beBox"></div></div></div>
 <div class="ov" id="cmp2" role="dialog" aria-modal="true" aria-labelledby="c2T"><div class="modal det" style="max-width:760px"><div class="dhd"><h2 id="c2T">Comparer 2 builds</h2><button class="dcl" id="c2Close" aria-label="Fermer">×</button>
   <div class="c2s"><select id="c2A" aria-label="Premier build"></select><span>contre</span><select id="c2B" aria-label="Deuxième build"></select></div></div><div class="dbd" id="c2Box"></div></div></div>
 <div class="ov" id="srM" role="dialog" aria-modal="true" aria-label="Recherche"><div class="modal srm"><div class="srh"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="srQ" placeholder="Chercher un joueur, un build, un core, un code…" aria-label="Rechercher" autocomplete="off"><button class="dcl" id="srClose" aria-label="Fermer" style="position:static">×</button></div><div id="srBox" class="srb"></div></div></div>
@@ -758,7 +812,7 @@ function renderNav(){const T=ADMIN?[...TABS,['admin','Admin','shield2']]:TABS;$(
  $('nav').innerHTML=T.map(t=>`<button data-go="${t[0]}" class="${S.tab===t[0]?'on':''}${t[0]==='codes'&&newCodes()?' nw':''}${t[0]==='accueil'&&newChg()?' nw':''}" aria-current="${S.tab===t[0]?'page':'false'}">${ico(t[2])}${t[1]}</button>`).join('');
  const cur=S.tab==='admin'&&!ADMIN?'accueil':S.tab;document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===cur));
 }
-function go(t){S.tab=t;if(t==='codes')seeCodes();if(t==='codex')renderCodex();if(t==='reglages')renderSettings();if(t==='admin'){loadCR();loadNext()}if(t==='accueil'){renderDc();setTimeout(seeChg,4000)}if(t==='admin')renderDc();try{history.replaceState(null,'','#'+t)}catch(e){}renderNav();save();scrollTo(0,0)}
+function go(t){S.tab=t;if(t==='codes')seeCodes();if(t==='codex')renderCodex();if(t==='reglages')renderSettings();if(t==='admin'){loadCR();loadNext();loadNotes();loadDa();fillBannerForm();renderClList();renderOrList()}if(t==='accueil'){renderDc();setTimeout(seeChg,4000)}if(t==='admin')renderDc();try{history.replaceState(null,'','#'+t)}catch(e){}renderNav();save();scrollTo(0,0)}
 
 function fillRaid(){const r=raid();
  $('rName').value=r.name;$('rMark').value=r.mark;$('rMarkMax').value=r.markMax||'';$('rCore').value=r.core;$('rBase').value=r.base;
@@ -804,7 +858,7 @@ function renderHist(){
  $('histBox').innerHTML=h.length?`<table class="hist stack"><thead><tr><th>Date</th><th>Raid</th><th>Tours</th><th>Marques</th><th>Noyaux</th><th>Durée</th><th></th></tr></thead><tbody>${h.map((x,i)=>`<tr><td>${esc(new Date(x.t).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))}</td><td>${esc(x.name)}</td><td>${fmt(x.n)}</td><td style="color:var(--mark)">${fmt(x.m,1)}</td><td style="color:var(--core)">${fmt(x.c,1)}</td><td>${dur(x.s)}</td><td><button class="x" data-del="${i}" aria-label="Supprimer cette session">×</button></td></tr>`).join('')}</tbody></table>`:'<p class="note" style="margin:0">Aucune session. Dans l\'onglet Raid, « Ajouter à l\'historique » enregistre ta session.</p>';
 }
 function all(){$('gMhave').value=S.goal.mh;$('gMwant').value=S.goal.mw;$('gChave').value=S.goal.ch;$('gCwant').value=S.goal.cw;
- renderPasses();renderNav();renderChips();fillRaid();renderCalc();renderHist();
+ renderPasses();renderNav();renderChips();typeof renderOffChips==='function'&&renderOffChips();fillRaid();renderCalc();renderHist();
  $('welcome').classList.toggle('on',!S.welcomed)}
 
 document.addEventListener('click',e=>{
@@ -1157,7 +1211,7 @@ function openDetail(id){const x=pubs.find(p=>p.id===id);if(!x)return;const b=x.b
   <div id="cmList" class="cml"><p class="note" style="margin:0">Chargement…</p></div>
   <div class="cmf"><textarea id="cmText" maxlength="500" placeholder="Écris un commentaire…" aria-label="Ton commentaire"></textarea><button class="btn gold" id="cmSend" type="button">Envoyer</button></div>
   <p class="note" id="cmMsg" style="margin:6px 0 0" aria-live="polite"></p>
-  <div class="dft">${voteBtn(x.id)}${favBtn(x.id)}<button class="btn" data-share="${esc(x.id)}" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Partager</button><button class="btn gold" data-cmp="${esc(x.id)}">Comparer avec mon build</button><button class="btn" data-c2="${esc(x.id)}" type="button">Comparer à un autre build</button>${ADMIN?`<button class="btn" data-feat="${esc(x.id)}" type="button">${FEAT?.id===x.id?'Retirer de la une':'Mettre en avant'}</button>`:''}${ADMIN?`<button class="btn" data-adel="${esc(x.id)}" style="color:var(--mark)">Supprimer (admin)</button>`:''}<button class="btn" id="dClose2">Fermer</button></div>
+  <div class="dft">${voteBtn(x.id)}${favBtn(x.id)}<button class="btn" data-share="${esc(x.id)}" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Partager</button><button class="btn gold" data-cmp="${esc(x.id)}">Comparer avec mon build</button><button class="btn" data-c2="${esc(x.id)}" type="button">Comparer à un autre build</button>${ADMIN?`<button class="btn" data-bedit="${esc(x.id)}" type="button">Modifier</button>`:''}${ADMIN?`<button class="btn" data-feat="${esc(x.id)}" type="button">${FEAT?.id===x.id?'Retirer de la une':'Mettre en avant'}</button>`:''}${ADMIN?`<button class="btn" data-adel="${esc(x.id)}" style="color:var(--mark)">Supprimer (admin)</button>`:''}<button class="btn" id="dClose2">Fermer</button></div>
  </div>`;
  $('detail').classList.add('on');$('dClose').focus();lastOpen=id;loadComments(id);try{history.replaceState(null,'','#b-'+id)}catch(e){}}
 let lastOpen=null;const closeDetail=()=>{$('detail').classList.remove('on');try{history.replaceState(null,'','#'+S.tab)}catch(e){}const r=lastOpen&&document.querySelector(`[data-open-b="${CSS.escape(lastOpen)}"]`);r?.focus?.()};
@@ -1216,7 +1270,7 @@ async function openProfile(uid){profOpen=uid;await needNames([uid]);const n=NAME
  <div class="dbd"><div class="res" style="margin:0 0 6px"><div class="stat"><b>${l.length}</b><span>Builds publiés</span></div><div class="stat c"><b>${big(best)}</b><span>Meilleur DPS boss</span></div><div class="stat m"><b>${likes}</b><span>J'aime reçus</span></div></div>
   <h3>Ses builds</h3>${l.length?l.map(x=>`<div class="arow"><div style="cursor:pointer" data-open-b="${esc(x.id)}" tabindex="0" role="button"><b>${esc(bName(x.b))}</b> <span class="note">${esc(x.b.rarity)}</span><div class="meta">${big(dps(x.b).boss)} · ${VOTES.counts[x.id]||0} j'aime${x.b.t?' · '+esc(new Date(x.b.t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})):''}</div></div>
    <div class="acts">${mine?`<button class="lnk d" data-mydel="${esc(x.id)}">Supprimer</button>`:''}</div></div>`).join(''):'<p class="note" style="margin:0">Aucun build publié.</p>'}
-  ${mine?'<div class="dft"><button class="btn" id="pfOut">Se déconnecter</button></div>':''}</div>`;
+  ${mine?'<div class="dft"><button class="btn" id="pfOut">Se déconnecter</button></div>':ADMIN?`<div class="dft"><button class="btn" data-pfile="${esc(uid)}" type="button">Fiche admin</button></div>`:''}</div>`;
  $('prof').classList.add('on');$('pfClose').focus()}
 const closeProf=()=>{$('prof').classList.remove('on');profOpen=null};
 window.EVR_openProfile=uid=>openProfile(uid);
@@ -1281,14 +1335,14 @@ function renderAdmin2(){if(!ADMIN)return;
   <div class="acts" style="justify-content:flex-start;display:flex;gap:4px"><button class="lnk" data-fbs="${f.id}" data-v="${f.status==='done'?'new':'done'}">${f.status==='done'?'Remettre à lire':'Marquer traité'}</button><button class="lnk d" data-fbd="${f.id}">Supprimer</button></div></div>`).join(''):`<p class="note" style="margin:0">${fbFilter==='new'?'Aucun avis à lire.':'Aucun avis.'}</p>`;
  const admIds=new Set(ADMS.map(a=>a.user_id)),banIds=new Set(BANS.map(b=>b.user_id)),q=($('banQ').value||'').toLowerCase();
  const found=q?MEMBERS.filter(m=>(m.name||'').toLowerCase().includes(q)&&!banIds.has(m.id)).slice(0,8):[];
- $('banFind').innerHTML=found.map(m=>`<div class="tm">${avImg({avatar:/^https:\/\//.test(m.avatar||'')?m.avatar:''})}<b>${esc(m.name||'Sans nom')}</b>${admIds.has(m.id)?'<span class="note">Admin</span>':`<input type="text" data-banr="${esc(m.id)}" placeholder="Raison (facultatif)" maxlength="120" style="max-width:180px;min-height:38px;padding:6px 10px"><button class="lnk d" data-ban="${esc(m.id)}" data-name="${esc(m.name||'')}">Bannir</button>`}</div>`).join('')||(q?'<p class="note">Aucun joueur trouvé.</p>':'');
- $('banList').innerHTML=BANS.length?BANS.map(b=>`<div class="tm">${avImg(NAMES[b.user_id])}<b>${esc(NAMES[b.user_id]?.name||'Joueur')}<div class="note" style="font-weight:400">${esc(b.reason||'Sans raison')} · par ${esc(NAMES[b.by]?.name||'un admin')}</div></b><button class="lnk" data-unban="${esc(b.user_id)}" data-name="${esc(NAMES[b.user_id]?.name||'')}">Débannir</button></div>`).join(''):'<p class="note" style="margin:0">Aucun joueur banni.</p>'}
+ $('banFind').innerHTML=found.map(m=>`<div class="tm">${avImg({avatar:/^https:\/\//.test(m.avatar||'')?m.avatar:''})}<b>${esc(m.name||'Sans nom')}</b>${admIds.has(m.id)?'<span class="note">Admin</span>':`<button class="lnk" data-pfile="${esc(m.id)}" type="button">Fiche</button><input type="text" data-banr="${esc(m.id)}" placeholder="Raison (facultatif)" maxlength="120" style="max-width:160px;min-height:38px;padding:6px 10px"><select data-band="${esc(m.id)}" aria-label="Durée du bannissement" style="width:auto;min-height:38px;padding:6px 8px">${BAN_D.map(d=>`<option value="${d[0]}">${d[1]}</option>`).join('')}</select><button class="lnk d" data-ban="${esc(m.id)}" data-name="${esc(m.name||'')}">Bannir</button>`}</div>`).join('')||(q?'<p class="note">Aucun joueur trouvé.</p>':'');
+ $('banList').innerHTML=BANS.length?BANS.map(b=>`<div class="tm">${avImg(NAMES[b.user_id])}<b>${esc(NAMES[b.user_id]?.name||'Joueur')}<div class="note" style="font-weight:400">${esc(b.reason||'Sans raison')} · par ${esc(NAMES[b.by]?.name||'un admin')} · ${banEnd(b)}</div></b><button class="lnk" data-pfile="${esc(b.user_id)}" type="button">Fiche</button><button class="lnk" data-unban="${esc(b.user_id)}" data-name="${esc(NAMES[b.user_id]?.name||'')}">Débannir</button></div>`).join(''):'<p class="note" style="margin:0">Aucun joueur banni.</p>'}
 $('banQ').addEventListener('input',renderAdmin2);
 document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;const a=API();
  if(t.dataset.fbf){fbFilter=t.dataset.fbf;renderAdmin2()}
  if(t.dataset.fbs){try{await a.setFeedback(+t.dataset.fbs,t.dataset.v);loadAdmin2()}catch(err){toast('Action impossible.')}}
  if(t.dataset.fbd){twoStep(t,async()=>{try{await a.delFeedback(+t.dataset.fbd);loadAdmin2()}catch(err){toast('Suppression impossible.')}})}
- if(t.dataset.ban){const id=t.dataset.ban,r=document.querySelector(`[data-banr="${CSS.escape(id)}"]`)?.value.trim()||'';twoStep(t,async()=>{try{await a.ban(id,r,t.dataset.name);$('banQ').value='';toast('Joueur banni.');loadAdmin2()}catch(err){toast('Bannissement impossible.')}})}
+ if(t.dataset.ban){const id=t.dataset.ban,r=document.querySelector(`[data-banr="${CSS.escape(id)}"]`)?.value.trim()||'',dd=+(document.querySelector(`[data-band="${CSS.escape(id)}"]`)?.value||0);twoStep(t,async()=>{try{await a.ban(id,r,t.dataset.name,dd?new Date(Date.now()+dd*864e5).toISOString():null,BAN_D.find(x=>x[0]===dd)?.[2]);$('banQ').value='';toast('Joueur banni.');loadAdmin2()}catch(err){toast('Bannissement impossible.')}})}
  if(t.dataset.unban){twoStep(t,async()=>{try{await a.unban(t.dataset.unban,t.dataset.name);toast('Joueur débanni.');loadAdmin2()}catch(err){toast('Action impossible.')}})}
 });
 $('dcSave').onclick=async()=>{const u=$('dcUrl').value.trim();if(u&&!/^https:\/\/(ptb\.|canary\.)?(discord|discordapp)\.com\/api\/webhooks\//.test(u)){$('dcMsg').textContent='Ce n\'est pas une adresse de webhook Discord.';return}
@@ -1402,8 +1456,9 @@ async function initAdmin(db){const u=await window.claude?.use?.('user').catch(()
  try{db.collection('adminlog').orderBy('t','desc').limit(60).onSnapshot(sn=>{logs=sn.docs.map(d=>{const x=d.data();return{by:String(x.by||''),what:String(x.what||''),t:Number(x.t)||0}});renderAdmin()},()=>{})}catch(e){}
  renderAdmin();loadAdmin2()}
 /* ---------- Mise à jour 4 : onglet Réglages ---------- */
-var CHANGES_V=12;
+var CHANGES_V=13;
 const CHANGES=[
+ [13,'Mise à jour 13 : panel admin',['Raids officiels proposés par l\'équipe dans le calculateur : un clic les ajoute à tes raids.','Bandeau d\'alerte en haut du site pour les infos importantes (maintenance, événement).','Notes de version écrites par l\'équipe directement sur l\'Accueil.','Admin : fiche de chaque joueur, bannissements temporaires, modification des builds, rôles tout prêts, notes de l\'équipe et alertes Discord privées.']],
  [12,'Mise à jour 12 : fourchette de Marques',['Raid : indique un minimum et un maximum de Marques de raid par tour.','Les Marques de la session et les Marques par heure s\'affichent en fourchette. L\'objectif donne un nombre de tours minimum et maximum.']],
  [11,'Mise à jour 11 : communauté',['Favoris : garde les builds des autres joueurs avec l\'étoile.','Suis tes joueurs préférés et retrouve leurs builds dans le filtre « Abonnements ».','Compare 2 builds côte à côte, stat par stat.','Tier list des armes votée par les joueurs, dans l\'onglet Joueurs.','Build de la semaine sur l\'Accueil.','Badges sur le profil des joueurs.','Recherche dans tout le site : joueurs, builds, cores et codes (Ctrl + K).','Signaler un commentaire aux admins.','Admin : annonces programmées à une date choisie.']],
  [10,'Mise à jour 10 : accueil',['Le lien du serveur Discord et les nouveautés du site sont maintenant sur l\'Accueil.','Le résumé du raid quitte l\'Accueil : le calculateur reste dans l\'onglet Raid.']],
@@ -1432,8 +1487,8 @@ const savePrefs=()=>{try{localStorage.setItem('evr.prefs',JSON.stringify(PREF))}
 function applyPrefs(){const H=document.documentElement,t=TH[PREF.theme]?PREF.theme:'';if(t)H.dataset.th=t;else delete H.dataset.th;
  H.classList.toggle('fs-s',PREF.size==='s');H.classList.toggle('fs-l',PREF.size==='l');H.classList.toggle('calm',!!PREF.calm);
  document.querySelector('meta[name=theme-color]')?.setAttribute('content',TH[t][1])}
-function newChg(){try{return (+localStorage.getItem('evr.chg')||0)<CHANGES_V}catch(e){return false}}
-function seeChg(){try{localStorage.setItem('evr.chg',CHANGES_V)}catch(e){}renderNav()}
+function newChg(){try{const pt=Math.max(0,...(typeof CHL!=='undefined'?CHL:[]).map(c=>c.t));return (+localStorage.getItem('evr.chg')||0)<CHANGES_V||(+localStorage.getItem('evr.chgT')||0)<pt}catch(e){return false}}
+function seeChg(){try{localStorage.setItem('evr.chg',CHANGES_V);localStorage.setItem('evr.chgT',Math.max(0,...(typeof CHL!=='undefined'?CHL:[]).map(c=>c.t)))}catch(e){}renderNav()}
 let chgAll=false;
 function renderPrefs(){const t=TH[PREF.theme]?PREF.theme:'';
  if(!$('thSet').children.length)$('thSet').innerHTML=TH_G.map(g=>`<div><h5>${g[0]}</h5><div class="ths">${g[1].map(k=>`<button type="button" data-th="${k}" style="--a:${TH[k][1]};--b:${TH[k][2]}" aria-label="${TH[k][0]}" title="${TH[k][0]}"></button>`).join('')}</div></div>`).join('');
@@ -1442,7 +1497,7 @@ function renderPrefs(){const t=TH[PREF.theme]?PREF.theme:'';
  document.querySelectorAll('#fsSet [data-fs]').forEach(b=>b.classList.toggle('on',b.dataset.fs===(PREF.size||'m')));
  $('calmSet').setAttribute('aria-checked',PREF.calm?'true':'false');
  $('homeSet').innerHTML=[['last','Le dernier onglet utilisé'],...TABS.map(t=>[t[0],t[1]])].map(o=>`<option value="${o[0]}"${(PREF.home||'last')===o[0]?' selected':''}>${esc(o[1])}</option>`).join('');
- $('chgBox').innerHTML=CHANGES.slice(0,chgAll?CHANGES.length:1).map((c,i)=>`<div class="chg${i?'':' new'}"><h4>${esc(c[1])}${i?'':'<span>Nouveau</span>'}</h4><ul>${c[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+ $('chgBox').innerHTML=allChg().slice(0,chgAll?99:1).map((c,i)=>`<div class="chg${i?'':' new'}"><h4>${esc(c[1])}${i?'':'<span>Nouveau</span>'}</h4><ul>${c[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
  $('chgMore').textContent=chgAll?'Masquer les anciennes mises à jour':'Voir les mises à jour précédentes';
  if(!$('faqBox').children.length)$('faqBox').innerHTML=FAQ.map(q=>`<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}
 async function renderAccount(){const box=$('acBox'),a=API();if(!a){box.innerHTML='<p class="note">La connexion n\'est pas disponible.</p>';return}await a.ready;
@@ -1615,8 +1670,112 @@ async function initV5(){const a=API();if(!a)return;await a.ready;
  a.on('follows',loadFollows);a.on('tiers',async()=>{try{TIERS=await a.tiers()}catch(e){}renderTier()});a.on('site',()=>{loadFeat();loadNext()});a.on('comreports',loadCR);a.on('votes',renderFeat);
  try{if(await a.publishScheduled())toast('Nouvelle annonce publiée.')}catch(e){}
  setTimeout(()=>{loadCR();loadNext()},1500)}
+/* ---------- Mise à jour 6 : panel admin ---------- */
+const BAN_D=[[1,'1 jour','pour 1 jour'],[7,'7 jours','pour 7 jours'],[30,'30 jours','pour 30 jours'],[0,'Pour toujours','pour toujours']];
+const fdt=(d,o)=>new Date(d).toLocaleString('fr-FR',o||{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+function banActive(b){return b&&(!b.until||Date.parse(b.until)>Date.now())}
+function banEnd(b){return !b.until?'pour toujours':Date.parse(b.until)>Date.now()?'jusqu\'au '+fdt(b.until):'terminé le '+fdt(b.until)}
+let BANNER=null,CHL=[],OFFR=[],NOTES=[];
+const TBK={info:['#4fa9ff','<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.1"/>'],warn:['#ffb23f','<path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17v.1"/>'],event:['var(--gold2)','<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/>']};
+const hashS=t=>{let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))|0;return String(h)};
+/* bandeau */
+function renderBanner(){const el=$('topBanner'),b=BANNER;let hid='';try{hid=localStorage.getItem('evr.tbHide')||''}catch(e){}
+ const on=b&&typeof b==='object'&&b.text&&(!b.until||Date.parse(b.until)>Date.now())&&hid!==hashS(b.text+b.t);
+ el.hidden=!on;if(!on){el.innerHTML='';return}const k=TBK[b.kind]||TBK.info;el.style.setProperty('--c',k[0]);
+ el.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${k[1]}</svg><span>${esc(b.text)}</span><button type="button" id="tbClose" aria-label="Masquer le bandeau">×</button>`;
+ $('tbClose').onclick=()=>{try{localStorage.setItem('evr.tbHide',hashS(b.text+b.t))}catch(e){}renderBanner()}}
+let tbKind='info';
+function fillBannerForm(){const b=BANNER&&typeof BANNER==='object'?BANNER:null;if(document.activeElement!==$('tbText'))$('tbText').value=b?.text||'';tbKind=b?.kind||'info';
+ document.querySelectorAll('[data-tbk]').forEach(x=>x.classList.toggle('on',x.dataset.tbk===tbKind));$('tbMsg').textContent=b?.text?(b.until?'Affiché jusqu\'au '+fdt(b.until)+'.':'Affiché en ce moment.'):'Aucun bandeau affiché.'}
+$('tbKind').onclick=e=>{const b=e.target.closest('[data-tbk]');if(!b)return;tbKind=b.dataset.tbk;document.querySelectorAll('[data-tbk]').forEach(x=>x.classList.toggle('on',x===b))};
+$('tbSave').onclick=async()=>{const t=$('tbText').value.trim(),u=$('tbUntil').value;if(!t){$('tbMsg').textContent='Écris un message.';return}if(u&&new Date(u)<=new Date()){$('tbMsg').textContent='La date de retrait doit être dans le futur.';return}
+ const v={text:t.slice(0,200),kind:tbKind,t:Date.now(),...(u?{until:new Date(u).toISOString()}:{})};
+ try{await API().siteSet('banner',v,'a affiché le bandeau « '+t.slice(0,60)+' »');BANNER=v;renderBanner();fillBannerForm();$('tbUntil').value='';toast('Bandeau affiché.')}catch(e){$('tbMsg').textContent='Enregistrement impossible.'}};
+$('tbOff').onclick=async()=>{try{await API().siteSet('banner',null,'a retiré le bandeau');BANNER=null;renderBanner();$('tbText').value='';fillBannerForm()}catch(e){$('tbMsg').textContent='Action impossible.'}};
+/* notes de version écrites depuis le panel */
+const allChg=()=>[...CHL.slice().sort((a,b)=>b.t-a.t).map(c=>['p'+c.t,c.title,c.items]),...CHANGES];
+function renderClList(){$('clList').innerHTML=CHL.length?CHL.slice().sort((a,b)=>b.t-a.t).map(c=>`<div class="ar"><div><b>${esc(c.title)}</b> <span class="note">· ${esc(fdt(c.t,{day:'numeric',month:'short'}))}</span><ul>${c.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><button class="lnk d" data-cldel="${c.t}" type="button">Supprimer</button></div>`).join(''):'<p class="note" style="margin:0">Aucune note écrite depuis le panel.</p>'}
+$('clAdd').onclick=async()=>{const ti=$('clTitle').value.trim(),it=$('clItems').value.split('\n').map(x=>x.trim().replace(/^[-•*]\s*/,'')).filter(Boolean).slice(0,15);
+ if(!ti||!it.length){$('clMsg').textContent='Écris un titre et au moins une nouveauté.';return}
+ const L=[...CHL,{t:Date.now(),title:ti.slice(0,80),items:it.map(x=>x.slice(0,200))}].slice(-30);
+ try{await API().siteSet('changelog',L,'a publié la note de version « '+ti.slice(0,60)+' »');CHL=L;$('clTitle').value='';$('clItems').value='';$('clMsg').textContent='Note publiée sur l\'Accueil.';renderClList();renderPrefs();renderNav()}catch(e){$('clMsg').textContent='Publication impossible.'}};
+/* raids officiels */
+function renderOffChips(){const el=$('offChips');if(!el)return;el.hidden=!OFFR.length;
+ el.innerHTML=OFFR.length?`<span class="lab">Raids officiels :</span>${OFFR.map(o=>`<button class="chip${raid().off===o.id?' on':''}" data-off="${esc(o.id)}" type="button" title="${esc(rngTxt(o.mark,o.markMax,0))} Marques par tour">${STAR}${esc(o.name)}</button>`).join('')}`:''}
+function renderOrList(){$('orList').innerHTML=OFFR.length?OFFR.map(o=>`<div class="ar"><div><b>${esc(o.name)}</b><div class="note">${esc(rngTxt(o.mark,o.markMax,0))} Marques · ${fmt(o.core,1)} Noyaux · ${dur(o.sec)} par tour</div></div><button class="lnk d" data-ordel="${esc(o.id)}" type="button">Supprimer</button></div>`).join(''):'<p class="note" style="margin:0">Aucun raid officiel.</p>'}
+$('orAdd').onclick=async()=>{const n=$('orName').value.trim(),mk=+$('orMark').value||0,mx=+$('orMax').value||0,co=+$('orCore').value||0,sec=(+$('orMin').value||0)*60+(+$('orSec').value||0);
+ if(!n||!(mk||co)||!sec){$('orMsg').textContent='Indique un nom, des gains et une durée.';return}
+ const L=[...OFFR,{id:'o'+Date.now(),name:n.slice(0,40),mark:mk,markMax:mx>mk?mx:0,core:co,base:$('orBase').value,sec}].slice(0,20);
+ try{await API().siteSet('raids_official',L,'a ajouté le raid officiel « '+n.slice(0,40)+' »');OFFR=L;['orName','orMark','orMax','orCore','orMin','orSec'].forEach(i=>$(i).value='');$('orMsg').textContent='Raid ajouté : les joueurs le voient dans le calculateur.';renderOrList();renderOffChips()}catch(e){$('orMsg').textContent='Ajout impossible.'}};
+/* notes de l'équipe */
+async function loadNotes(){const a=API();if(!a||!ADMIN)return;try{NOTES=await a.notes()}catch(e){$('ntList').innerHTML='<p class="note" style="margin:0">Les notes de l\'équipe ne sont pas encore disponibles : lance mise-a-jour-6.sql.</p>';return}
+ await needNames(NOTES.map(n=>n.user_id));const me=meId(),own=document.documentElement.classList.contains('is-owner');
+ const L=NOTES.slice().sort((x,y)=>(y.pinned-x.pinned)||Date.parse(y.t)-Date.parse(x.t));
+ $('ntList').innerHTML=L.length?L.map(n=>`<div class="ar${n.pinned?' pin':''}"><div><b>${esc(NAMES[n.user_id]?.name||'Admin')}</b> <span class="note">· ${esc(fdt(n.t,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}${n.pinned?' · épinglée':''}</span><p>${esc(n.text)}</p></div><div class="acts"><button class="lnk" data-ntpin="${n.id}" data-v="${n.pinned?0:1}" type="button">${n.pinned?'Désépingler':'Épingler'}</button>${n.user_id===me||own?`<button class="lnk d" data-ntdel="${n.id}" type="button">Supprimer</button>`:''}</div></div>`).join(''):'<p class="note" style="margin:0">Aucune note pour l\'instant.</p>'}
+$('ntAdd').onclick=async()=>{const t=$('ntText').value.trim();if(!t){$('ntMsg').textContent='Écris ta note.';return}try{await API().addNote(t.slice(0,1000));$('ntText').value='';$('ntMsg').textContent='';loadNotes()}catch(e){$('ntMsg').textContent='Ajout impossible : lance mise-a-jour-6.sql.'}};
+/* alertes Discord de l'équipe */
+async function loadDa(){const a=API();if(!a?.isOwner)return;try{const w=await a.adminWebhook();$('daUrl').value=w.url;$('daEv').querySelectorAll('input').forEach(x=>x.checked=w.events.split(',').includes(x.value))}catch(e){}}
+$('daSave').onclick=async()=>{const u=$('daUrl').value.trim(),ev=[...$('daEv').querySelectorAll('input:checked')].map(x=>x.value).join(',');
+ if(u&&!/^https:\/\/(ptb\.|canary\.)?(discord|discordapp)\.com\/api\/webhooks\//.test(u)){$('daMsg').textContent='Ce n\'est pas une adresse de webhook Discord.';return}
+ try{await API().setAdminWebhook(u,ev);$('daMsg').textContent=u?'Enregistré. Clique sur « Tester » pour vérifier.':'Alertes de l\'équipe coupées.'}catch(e){$('daMsg').textContent='Enregistrement impossible.'}};
+$('daTest').onclick=async()=>{try{await API().testAdminWebhook();$('daMsg').textContent='Message d\'essai envoyé : regarde ton salon privé.'}catch(e){$('daMsg').textContent='Test impossible : lance mise-a-jour-6.sql dans Supabase.'}};
+$('daOff').onclick=()=>{$('daUrl').value='';$('daSave').click()};
+/* fiche d'un joueur */
+let pfileUid=null;
+async function openPfile(uid){const a=API();if(!a||!ADMIN)return;pfileUid=uid;$('pfile').classList.add('on');$('pfBox').innerHTML='<p class="note">Chargement…</p>';
+ await needNames([uid]);const n=NAMES[uid]||{},l=pubs.filter(x=>x.b.by===uid),likes=l.reduce((t,x)=>t+(VOTES.counts[x.id]||0),0),rep=l.reduce((t,x)=>t+(+x.reports||0),0);
+ let cms=[],ban=null,crN=null;try{cms=await a.userComments(uid)}catch(e){}
+ if(a.perm('ban')){try{ban=(await a.bans()).find(b=>b.user_id===uid)||null}catch(e){}}
+ if(a.perm('reports')){try{const ids=new Set(cms.map(c=>c.id));crN=(await a.commentReports()).filter(r=>ids.has(r.comment_id)).length}catch(e){}}
+ const isAdm=ADMS.some(x=>x.user_id===uid),active=banActive(ban);
+ $('pfBox').innerHTML=`<div class="pfh">${avImg(n)}<div><b>${esc(n.name||'Joueur')}</b><span class="note">${n.roblox?'Roblox : '+esc(n.roblox)+' · ':''}${n.since?'inscrit le '+esc(fdt(n.since,{day:'numeric',month:'long',year:'numeric'})):''}</span></div>
+  <div style="margin-left:auto">${isAdm?'<span class="bst off">Admin</span>':a.perm('ban')?(active?`<span class="bst on">Banni ${esc(banEnd(ban))}</span>`:`<span class="bst off">${ban?'Ancien ban terminé':'Aucun ban'}</span>`):''}</div></div>
+  ${badgesHtml(uid)}
+  <div class="pfs"><div><b>${l.length}</b><span>Builds publiés</span></div><div><b>${likes}</b><span>J'aime reçus</span></div><div><b>${cms.length}</b><span>Commentaires</span></div><div><b style="color:${rep||crN?'var(--mark)':'inherit'}">${rep+(crN||0)}</b><span>Signalements reçus</span></div></div>
+  ${ban?`<div class="pfb"><h4>Bannissement</h4><p style="margin:0">${esc(ban.reason||'Sans raison')} · par ${esc(NAMES[ban.by]?.name||'un admin')} le ${esc(fdt(ban.t,{day:'numeric',month:'long'}))} · ${esc(banEnd(ban))}</p></div>`:''}
+  ${!isAdm&&a.perm('ban')?`<div class="pfb"><h4>${active?'Modifier le bannissement':'Bannir ce joueur'}</h4><div class="srow" style="margin:0"><input type="text" id="pfR" placeholder="Raison (facultatif)" maxlength="120" style="flex:1;min-width:160px" value="${esc(ban?.reason||'')}"><select id="pfD" aria-label="Durée" style="width:auto">${BAN_D.map(d=>`<option value="${d[0]}">${d[1]}</option>`).join('')}</select><button class="btn" id="pfBan" style="color:var(--mark)" type="button">${active?'Changer':'Bannir'}</button>${active?'<button class="btn" id="pfUnban" type="button">Débannir</button>':''}</div></div>`:''}
+  <div class="pfb"><h4>Builds publiés (${l.length})</h4>${l.length?l.map(x=>`<div class="ar"><div><b>${esc(bName(x.b))}</b> <span class="note">· ${big(dps(x.b).boss)} · ${VOTES.counts[x.id]||0} j'aime${x.reports?` · <span style="color:var(--mark)">${x.reports} signalement${x.reports>1?'s':''}</span>`:''}</span></div><div class="acts"><button class="lnk" data-open-b="${esc(x.id)}" type="button">Voir</button>${a.perm('builds_edit')?`<button class="lnk" data-bedit="${esc(x.id)}" type="button">Modifier</button>`:''}</div></div>`).join(''):'<p class="note" style="margin:0">Aucun build.</p>'}</div>
+  <div class="pfb"><h4>Derniers commentaires (${cms.length})</h4>${cms.length?cms.slice(0,30).map(c=>{const p=pubs.find(x=>x.id===c.build_id);return `<div class="ar"><div><span class="note">${esc(fdt(c.t,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}${p?' · sur '+esc(bName(p.b)):''}</span><p>${esc(c.text)}</p></div>${a.perm('reports')||a.perm('builds_delete')?`<button class="lnk d" data-pfcd="${c.id}" type="button">Supprimer</button>`:''}</div>`}).join(''):'<p class="note" style="margin:0">Aucun commentaire.</p>'}</div>`;
+ const bb=$('pfBan');if(bb)bb.onclick=()=>twoStep(bb,async()=>{const d=+$('pfD').value;try{await a.ban(uid,$('pfR').value.trim(),n.name||'Joueur',d?new Date(Date.now()+d*864e5).toISOString():null,BAN_D.find(x=>x[0]===d)?.[2]);toast('Joueur banni '+BAN_D.find(x=>x[0]===d)[2]+'.');loadAdmin2?.();openPfile(uid)}catch(e){toast('Bannissement impossible.')}});
+ const ub=$('pfUnban');if(ub)ub.onclick=()=>twoStep(ub,async()=>{try{await a.unban(uid,n.name||'Joueur');toast('Joueur débanni.');loadAdmin2?.();openPfile(uid)}catch(e){toast('Action impossible.')}})}
+$('pfile').addEventListener('click',e=>{if(e.target.id==='pfile'||e.target.id==='pfiClose'){$('pfile').classList.remove('on');pfileUid=null}});
+/* modifier un build */
+function openBedit(id){const x=pubs.find(p=>p.id===id);if(!x)return;const b=x.b;
+ if($('detail').classList.contains('on'))closeDetail();$('bedit').classList.add('on');
+ $('beBox').innerHTML=`<p class="note" style="margin:0 0 12px">Build de ${esc(NAMES[b.by]?.name||b.pseudo||'anonyme')}. La modification est notée dans le journal.</p>
+ <div class="befg"><div><label for="beW">Arme</label><select id="beW">${WEAP.map(w=>`<option${w===b.weapon?' selected':''}>${esc(w)}</option>`).join('')}</select></div>
+ <div><label for="beS">Skin</label><input id="beS" type="text" maxlength="40" value="${esc(b.skin||'')}"></div>
+ <div><label for="beR">Rareté</label><select id="beR">${RAR.map(r=>`<option${r[0]===b.rarity?' selected':''}>${esc(r[0])}</option>`).join('')}</select></div>
+ <div><label for="beP">Pseudo affiché</label><input id="beP" type="text" maxlength="40" value="${esc(b.pseudo||'')}"></div>
+ ${STATS.map(([k,l,u])=>`<div><label for="be_${k}">${esc(l)}${u?' <small class="note">('+esc(u)+')</small>':''}</label><input id="be_${k}" type="number" step="any" min="0" value="${+b[k]||0}"></div>`).join('')}</div>
+ <label for="beN" style="margin-top:10px">Note</label><textarea id="beN" rows="2" maxlength="300">${esc(b.note||'')}</textarea>
+ <div class="dft" style="margin-top:12px"><span class="note" id="beMsg" role="status" style="margin-right:auto"></span><button class="btn" type="button" id="beCancel">Annuler</button><button class="btn gold" type="button" id="beSave">Enregistrer</button></div>`;
+ $('beCancel').onclick=()=>$('bedit').classList.remove('on');
+ $('beSave').onclick=async()=>{const d=Object.assign({},b);delete d.by;d.weapon=$('beW').value;d.skin=$('beS').value.trim();d.rarity=$('beR').value;d.pseudo=$('beP').value.trim();d.note=$('beN').value.trim();
+  STATS.forEach(([k])=>d[k]=Math.max(0,+$('be_'+k).value||0));$('beSave').disabled=true;$('beMsg').textContent='Enregistrement…';
+  try{await API().editBuild(id,d,bName(d)+' de '+(NAMES[b.by]?.name||b.pseudo||'anonyme'));Object.assign(x.b,d);toast('Build modifié.');$('bedit').classList.remove('on');renderPlayers();if(pfileUid)openPfile(pfileUid)}
+  catch(e){$('beSave').disabled=false;$('beMsg').textContent=/permission|builds_edit/i.test(e?.message||'')?'Il faut la permission « Modifier des builds » (et mise-a-jour-6.sql).':'Modification impossible.'}};
+ $('beW').focus()}
+$('bedit').addEventListener('click',e=>{if(e.target.id==='bedit'||e.target.id==='beClose')$('bedit').classList.remove('on')});
+document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;const a=API();
+ if(t.dataset.pfile){e.stopPropagation();if($('prof').classList.contains('on'))$('prof').classList.remove('on');openPfile(t.dataset.pfile)}
+ if(t.dataset.bedit){e.stopPropagation();if($('pfile').classList.contains('on'))$('pfile').classList.remove('on');openBedit(t.dataset.bedit)}
+ if(t.dataset.off){const o=OFFR.find(x=>x.id===t.dataset.off);if(!o)return;readRaid();let r=S.raids.find(x=>x.off===o.id);
+  if(!r){r={id:'r'+Date.now(),off:o.id,name:o.name,mark:o.mark,markMax:o.markMax||0,core:o.core,base:o.base,sec:o.sec};S.raids.push(r);toast('Raid « '+o.name+' » ajouté à tes raids.')}
+  S.cur=r.id;renderChips();fillRaid();renderCalc();renderOffChips();save()}
+ if(t.dataset.ordel){const o=OFFR.find(x=>x.id===t.dataset.ordel);twoStep(t,async()=>{const L=OFFR.filter(x=>x.id!==t.dataset.ordel);try{await a.siteSet('raids_official',L,'a supprimé le raid officiel « '+(o?.name||'')+' »');OFFR=L;renderOrList();renderOffChips()}catch(err){toast('Suppression impossible.')}})}
+ if(t.dataset.cldel){const k=+t.dataset.cldel;twoStep(t,async()=>{const L=CHL.filter(x=>x.t!==k);try{await a.siteSet('changelog',L,'a supprimé une note de version');CHL=L;renderClList();renderPrefs();renderNav()}catch(err){toast('Suppression impossible.')}})}
+ if(t.dataset.ntpin){try{await a.pinNote(+t.dataset.ntpin,t.dataset.v==='1');loadNotes()}catch(err){toast('Action impossible.')}}
+ if(t.dataset.ntdel){twoStep(t,async()=>{try{await a.delNote(+t.dataset.ntdel);loadNotes()}catch(err){toast('Suppression impossible.')}})}
+ if(t.dataset.pfcd){twoStep(t,async()=>{try{await a.modDelComment(+t.dataset.pfcd,'');openPfile(pfileUid)}catch(err){toast('Suppression impossible.')}})}
+},true);
+async function loadSiteContent(){const a=API();if(!a)return;
+ const [b,c,o]=await Promise.all(['banner','changelog','raids_official'].map(k=>a.siteGet(k).catch(()=>null)));
+ BANNER=b&&typeof b==='object'?b:null;CHL=Array.isArray(c)?c.filter(x=>x&&x.title&&Array.isArray(x.items)):[];OFFR=Array.isArray(o)?o.filter(x=>x&&x.id&&x.name):[];
+ renderBanner();renderOffChips();renderPrefs();renderNav();if(ADMIN){fillBannerForm();renderClList();renderOrList()}}
+async function initV6(){const a=API();if(!a)return;await a.ready;loadSiteContent();a.on('site',loadSiteContent);a.on('notes',loadNotes);a.on('bans',()=>{if(pfileUid)openPfile(pfileUid)});setTimeout(()=>{loadNotes();loadDa()},1600)}
 const start=d=>{load(d);if(!location.hash&&PREF.home&&TABS.some(t=>t[0]===PREF.home))S.tab=PREF.home;if(!S.welcomed&&!localStorage.getItem('evr.chg'))try{localStorage.setItem('evr.chg',CHANGES_V)}catch(e){}applyPrefs();if(S.tab==='historique')S.tab='raid';if(S.tab==='publier')S.tab='build';if(!TABS.some(t=>t[0]===S.tab)&&S.tab!=='admin')S.tab='accueil';S.mine=Object.assign(newBuild(),S.mine||{});S.draft=Object.assign(newBuild(),S.draft||{});[S.mine,S.draft].forEach(b=>{b.acs=cleanAcs(b.acs,b.cores);b.cores=[];b.runes=cleanRunes(b.runes)});
- EDS.mine=editor('mine','mine',false);EDS.pub=editor('pub','draft',true);all();EDS.mine.fill();EDS.pub.fill();renderMyBuilds();renderCodex();renderPlayers();renderAnn();initDB();initCommunity();initV5();renderSettings();if(S.tab==='accueil')setTimeout(seeChg,4000)};
+ EDS.mine=editor('mine','mine',false);EDS.pub=editor('pub','draft',true);all();EDS.mine.fill();EDS.pub.fill();renderMyBuilds();renderCodex();renderPlayers();renderAnn();initDB();initCommunity();initV5();initV6();renderSettings();if(S.tab==='accueil')setTimeout(seeChg,4000)};
 const h=window.claude?.hot;h?.snapshot?.(()=>JSON.parse(JSON.stringify(S||{})));
 h?.ready?h.ready(start):start(h?.data??{});
 }

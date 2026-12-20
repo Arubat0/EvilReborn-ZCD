@@ -18,12 +18,19 @@
   let session = null, me = null, isAdmin = false, isOwner = false, perms = [], banned = false;
   const PERMS = [
     ["builds_delete", "Supprimer des builds"],
+    ["builds_edit", "Modifier des builds"],
     ["reports", "Gérer les signalements"],
     ["announce", "Modifier les annonces"],
     ["log", "Voir le journal"],
     ["codes", "Gérer les codes"],
     ["feedback", "Lire les avis"],
     ["ban", "Bannir des joueurs"],
+  ];
+  const ROLES = [
+    ["mod", "Modérateur", ["reports", "builds_delete", "ban", "feedback", "log"]],
+    ["redac", "Rédacteur", ["announce", "codes"]],
+    ["builds", "Gestion des builds", ["builds_edit", "builds_delete", "reports"]],
+    ["all", "Tout", PERMS.map((p) => p[0])],
   ];
   const permLabel = (p) => PERMS.find((x) => x[0] === p)?.[1] || p;
 
@@ -229,6 +236,8 @@
     .on("postgres_changes", { event: "*", schema: "public", table: "weapon_votes" }, () => fire("tiers"))
     .on("postgres_changes", { event: "*", schema: "public", table: "comment_reports" }, () => fire("comreports"))
     .on("postgres_changes", { event: "*", schema: "public", table: "site" }, () => fire("site"))
+    .on("postgres_changes", { event: "*", schema: "public", table: "admin_notes" }, () => fire("notes"))
+    .on("postgres_changes", { event: "*", schema: "public", table: "bans" }, () => fire("bans"))
     .subscribe();
 
   const authErr = () => Object.assign(new Error("auth"), { code: "auth" });
@@ -335,10 +344,32 @@
     async setFeedback(id, status) { ok(await sb.from("feedback").update({ status }).eq("id", id)); },
     async delFeedback(id) { ok(await sb.from("feedback").delete().eq("id", id)); },
     /* bannissements */
-    async bans() { return ok(await sb.from("bans").select("user_id,reason,by,t").order("t", { ascending: false })); },
+    async bans() {
+      const r = await sb.from("bans").select("user_id,reason,by,t,until").order("t", { ascending: false });
+      if (r.error && /until/.test(r.error.message || "")) return ok(await sb.from("bans").select("user_id,reason,by,t").order("t", { ascending: false }));
+      return ok(r);
+    },
     async members() { return ok(await sb.from("profiles").select("id,name,avatar,created_at").order("created_at", { ascending: false }).limit(500)); },
     async admins() { return ok(await sb.from("admins").select("user_id,role")); },
-    async ban(uid, reason, name) { ok(await sb.from("bans").insert({ user_id: uid, reason })); logTeam(`a banni ${name}${reason ? " (" + reason + ")" : ""}`); },
+    async ban(uid, reason, name, until, label) {
+      await sb.from("bans").delete().eq("user_id", uid);
+      ok(await sb.from("bans").insert(until ? { user_id: uid, reason, until } : { user_id: uid, reason }));
+      logTeam(`a banni ${name}${label ? " " + label : ""}${reason ? " (" + reason + ")" : ""}`);
+    },
+    async editBuild(id, data, label) { ok(await sb.from("builds").update({ data }).eq("id", id)); logTeam(`a modifié le build ${label}`); },
+    /* notes internes */
+    async notes() { return ok(await sb.from("admin_notes").select("id,user_id,text,pinned,t").order("t", { ascending: false }).limit(200)); },
+    async addNote(text) { ok(await sb.from("admin_notes").insert({ text })); fire("notes"); },
+    async delNote(id) { ok(await sb.from("admin_notes").delete().eq("id", id)); fire("notes"); },
+    async pinNote(id, v) { ok(await sb.from("admin_notes").update({ pinned: v }).eq("id", id)); fire("notes"); },
+    /* alertes Discord de l'équipe */
+    async adminWebhook() { const d = ok(await sb.from("secrets").select("key,value").in("key", ["discord_admin_webhook", "discord_admin_events"])); const o = Object.fromEntries(d.map((x) => [x.key, x.value])); return { url: o.discord_admin_webhook || "", events: o.discord_admin_events == null ? "reports,comments,feedback" : o.discord_admin_events }; },
+    async setAdminWebhook(url, events) {
+      if (url) ok(await sb.from("secrets").upsert([{ key: "discord_admin_webhook", value: url }, { key: "discord_admin_events", value: events }]));
+      else ok(await sb.from("secrets").delete().in("key", ["discord_admin_webhook"]));
+      logTeam(url ? "a réglé les alertes Discord de l'équipe" : "a coupé les alertes Discord de l'équipe");
+    },
+    async testAdminWebhook() { ok(await sb.rpc("discord_admin_test")); },
     async unban(uid, name) { ok(await sb.from("bans").delete().eq("user_id", uid)); logTeam(`a débanni ${name}`); },
     /* statistiques */
     async stats() { return ok(await sb.rpc("site_stats")); },
@@ -401,6 +432,7 @@
       const { data } = await sb.from("profiles").select("id,name,avatar,nick").or(`name.ilike.%${q}%,nick.ilike.%${q}%`).limit(12);
       return (data || []).map((p) => ({ id: p.id, name: p.nick || p.name || "Joueur", avatar: /^https:\/\//.test(p.avatar || "") ? p.avatar : "" }));
     },
+    async userComments(uid) { return ok(await sb.from("comments").select("id,build_id,text,t").eq("user_id", uid).order("t", { ascending: false }).limit(100)); },
     async comments(bid) { return ok(await sb.from("comments").select("id,user_id,text,t").eq("build_id", bid).order("t", { ascending: true }).limit(200)); },
     async addComment(bid, text) { await ready; need(); ok(await sb.from("comments").insert({ build_id: bid, text })); fire("comments"); },
     async delComment(id) { ok(await sb.from("comments").delete().eq("id", id)); fire("comments"); },
@@ -424,7 +456,7 @@
 
   /* ---------- Équipe (panel admin) ---------- */
   const DEF = PERMS.map((p) => p[0]);
-  const chk = (uid, list, ro) => `<div class="pchk${ro ? " ro" : ""}">${PERMS.map(([p, l]) => `<label><input type="checkbox" data-perm="${p}" data-uid="${esc(uid)}"${list.includes(p) ? " checked" : ""}${ro ? " disabled" : ""}> ${l}</label>`).join("")}</div>`;
+  const chk = (uid, list, ro) => `${ro ? "" : `<div class="roles"><span class="note">Rôle tout prêt :</span>${ROLES.map((r) => `<button type="button" class="chip" data-role="${r[0]}" data-ruid="${esc(uid)}">${r[1]}</button>`).join("")}</div>`}<div class="pchk${ro ? " ro" : ""}">${PERMS.map(([p, l]) => `<label><input type="checkbox" data-perm="${p}" data-uid="${esc(uid)}"${list.includes(p) ? " checked" : ""}${ro ? " disabled" : ""}> ${l}</label>`).join("")}</div>`;
   async function renderTeam() {
     const box = $("admTeam"); if (!box || !isAdmin) return;
     const [a, p] = await Promise.all([
@@ -463,6 +495,18 @@
   });
   document.addEventListener("click", async (e) => {
     const t = e.target;
+    if (t.dataset?.role && t.dataset.ruid) {
+      const role = ROLES.find((r) => r[0] === t.dataset.role), wrap = t.closest(".roles")?.nextElementSibling;
+      if (!role || !wrap) return;
+      wrap.querySelectorAll("input").forEach((x) => (x.checked = role[2].includes(x.dataset.perm)));
+      if (t.dataset.ruid.startsWith("new-") || !isOwner) return;
+      wrap.querySelectorAll("input").forEach((x) => (x.disabled = true));
+      const { error } = await sb.from("admins").update({ perms: role[2] }).eq("user_id", t.dataset.ruid);
+      wrap.querySelectorAll("input").forEach((x) => (x.disabled = false));
+      if (error) { renderTeam(); return; }
+      logTeam(`a donné le rôle « ${role[1]} » à ${nameOf(t)}`);
+      return;
+    }
     if (t.dataset?.pick) { const f = document.querySelector(`.newperm[data-for="${CSS.escape(t.dataset.pick)}"]`); if (f) { f.hidden = false; t.hidden = true; } }
     if (t.dataset?.cancel) { const f = document.querySelector(`.newperm[data-for="${CSS.escape(t.dataset.cancel)}"]`); if (f) { f.hidden = true; f.closest(".tmw").querySelector("[data-pick]").hidden = false; } }
     if (t.dataset?.addadm) {
