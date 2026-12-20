@@ -306,10 +306,35 @@ nav button.nw{position:relative}nav button.nw::after{content:"";position:absolut
 .vb i{width:100%;max-width:34px;background:linear-gradient(var(--gold),var(--gold3));border-radius:5px 5px 2px 2px;display:block}
 .vb b{font-size:11px;font-variant-numeric:tabular-nums}.vb span{font-size:11px;color:var(--mute)}
 </style>
+<style>
+[hidden]{display:none!important}
+.cxc{margin-top:4px}.cxc button{font-size:15px;padding:9px 18px}#cxR{max-width:100%;overflow-x:auto;flex-wrap:nowrap}#cxR button{white-space:nowrap;flex:none}
+.pgl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:14px}
+.wcd{display:flex;flex-direction:column;gap:12px}.wcd .hd,.acd .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.wcd h3,.acd h3{margin:0;font-size:21px}.wty{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:4px 10px;border-radius:99px;border:1px solid rgba(var(--g2),.45);color:var(--gold2);background:rgba(var(--g2),.08);white-space:nowrap}
+.wst{position:relative;height:150px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse 60% 70% at 50% 55%,rgba(var(--g1),.28),transparent 70%),linear-gradient(180deg,var(--bg),color-mix(in srgb,var(--bg) 60%,var(--card2)));border:1px solid var(--line);overflow:hidden}
+.wst::after{content:"";position:absolute;left:12%;right:12%;bottom:18px;height:10px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.55),transparent 70%)}
+.wst img{position:relative;z-index:1;max-width:84%;max-height:112px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.wcd .ds{margin:0;color:var(--mute);font-size:15px}
+.wsr{display:grid;grid-template-columns:22px minmax(0,1fr) minmax(120px,44%) 28px;align-items:center;gap:6px 10px;font-size:14.5px}
+.wsr svg{width:20px;height:20px;stroke:var(--gold2);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wsg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.wsg i{height:9px;border-radius:99px;background:var(--card2);box-shadow:inset 0 0 0 1px var(--line)}.wsg i.on{background:linear-gradient(90deg,var(--gold),var(--gold2));box-shadow:none}
+.wsr em{font-style:normal;font-size:12px;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.wft{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;margin-top:2px}.wft span{font-size:13px;color:var(--mute)}.wft .lnk{padding:0}
+.acd{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 16px;align-items:start}
+.aic{grid-row:span 3;width:96px;height:96px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--rc) 30%,transparent),transparent 70%),var(--bg);border:1px solid color-mix(in srgb,var(--rc) 55%,transparent);box-shadow:0 0 18px -6px var(--rc)}
+.aic img{max-width:66px;max-height:66px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.arc{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px;color:var(--ink);background:color-mix(in srgb,var(--rc) 18%,transparent);border:1px solid color-mix(in srgb,var(--rc) 60%,transparent);white-space:nowrap}.arc::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rc)}
+.acd .hd{flex-direction:column;align-items:flex-start;gap:6px}.acd .ds{margin:6px 0 0;font-size:15px}.acd .dps{margin-top:6px}
+.bas{grid-column:1/-1;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.bas b{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--mute)}
+.bas ul{list-style:none;margin:6px 0 0;padding:0}.bas li{position:relative;padding-left:24px;margin:7px 0;font-size:14.5px;line-height:1.4}.bas li::before{content:"";position:absolute;left:4px;top:.45em;width:9px;height:9px;border-radius:3px;background:var(--gold2);transform:rotate(45deg);opacity:.85}
+@media(max-width:520px){.wst{height:120px}.wst img{max-height:88px}.wsr{grid-template-columns:20px minmax(0,1fr) 42% 24px;font-size:13.5px}.acd{grid-template-columns:72px minmax(0,1fr)}.aic{width:72px;height:72px;border-radius:16px}.aic img{max-width:50px;max-height:50px}}
+</style>
 <section data-v="codex">
-  <h2>Codex des cores</h2>
-  <p class="note" style="margin:0 0 14px">Les 16 cores du jeu, leur effet et leur valeur à chaque tier.</p>
-  <div class="filt" style="margin-top:0"><input type="search" id="cxQ" placeholder="Chercher un core…" aria-label="Chercher un core" style="max-width:280px"><div class="seg" id="cxF"><button data-cxf="all" class="on">Tous</button><button data-cxf="boss">Comptent dans le DPS</button><button data-cxf="other">Autres</button></div></div>
+  <h2>Codex</h2>
+  <div class="seg cxc" id="cxC" role="tablist" aria-label="Catégories du codex"><button data-cxc="armes" role="tab">Armes</button><button data-cxc="acc" role="tab">Accessoires</button><button data-cxc="cores" role="tab">Cores</button></div>
+  <p class="note" id="cxSub" style="margin:10px 0 14px">Les 16 cores du jeu, leur effet et leur valeur à chaque tier.</p>
+  <div class="filt" style="margin-top:0"><input type="search" id="cxQ" placeholder="Chercher un core…" aria-label="Chercher dans le codex" style="max-width:280px"><div class="seg" id="cxR" hidden></div><div class="seg" id="cxF"><button data-cxf="all" class="on">Tous</button><button data-cxf="boss">Comptent dans le DPS</button><button data-cxf="other">Autres</button></div></div>
   <div class="cxl" id="cxList"></div>
 </section>
 
@@ -1391,7 +1416,55 @@ const newCodes=()=>typeof CODES!=='undefined'&&CODES&&maxCode()>codesSeen();
 function seeCodes(){if(!CODES)return;try{localStorage.setItem('evr.codesSeen',String(maxCode()))}catch(e){}}
 /* codex des cores */
 let cxQ='',cxF='all';
-function renderCodex(){const box=$('cxList');if(!box)return;const q=norm2(cxQ);
+const WPN=[
+ ['Pistol','Pistolet','Pistolet','pistol','Ton pistolet de départ fidèle. Le rechargement le plus rapide de tous.',[2,4,2,5,4]],
+ ['Deagle','Deagle','Pistolet','deagle','Un pistolet lourd. Peu de tirs, mais chacun frappe fort.',[5,2,1,4,4]],
+ ['SCAR','Cicatrice','Fusil d\'assaut','scar','Un fusil polyvalent en tir automatique.',[1,4,4,4,4]],
+ ['AK47','AK47','Fusil d\'assaut','ak47','Un fusil classique en tir automatique. Aussi fort que le SCAR et le M16.',[1,4,4,4,4]],
+ ['M16','M16','Fusil d\'assaut','m16','Un fusil propre en tir automatique. Aussi fort que le SCAR et l\'AK47.',[1,4,4,4,4]],
+ ['P90','P90','Mitraillette','p90','La cadence la plus élevée. De petits coups, mais beaucoup.',[1,5,4,3,4]],
+ ['LMG','Mitrailleuse légère','Mitrailleuse','lmg','Un énorme chargeur pour les grosses vagues. Le rechargement prend du temps.',[2,4,5,1,4]],
+ ['Barrett','Barrett','Sniper','barrett','Visée parfaite et coups énormes. Lent entre deux tirs.',[5,1,1,2,5]],
+ ['Pumpgun','Pistolet à pompe','Fusil à pompe','pump','Tire une large gerbe de plombs. Brutal de près.',[5,1,1,2,1]],
+ ['SPAS-12','SPAS-12','Fusil à pompe','spas','Un fusil à pompe plus rapide. Des gerbes plus petites, mais plus nombreuses.',[4,3,2,2,2]]];
+const WSTAT=[['Dégâts','<path d="M14.5 3.5l6 6-9.5 9.5-6-6zM5 13l6 6M3 21l3-3"/>'],['Cadence de tir','<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'],['Chargeur','<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M7 8h10M7 13h10"/>'],['Rechargement','<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 3v5h5M4 13a8 8 0 0 0 14.3 4.9L20 16M20 21v-5h-5"/>'],['Précision','<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/>']];
+const ARAR=[['Commun','#aab0c0'],['Peu commun','#7cc46a'],['Rare','#5b9be8'],['Épique','#b57be8'],['Légendaire','#f0b030']];
+const ACCX=[
+ ['dmg','Dégâts',0,'Chaque balle frappe plus fort.',['Fonctionne sur tous les coups, les rebonds et les tirs perforants.','Le choix sûr qui aide toujours.']],
+ ['rate','Cadence de tir',0,'Tu tires plus vite.',['Ton chargeur se vide aussi plus vite.','Va bien avec Taille du chargeur.']],
+ ['mag','Taille du chargeur',0,'Plus de balles avant de devoir recharger.',['Moins de pauses pour recharger pendant les longues vagues.']],
+ ['rel','Vitesse de rechargement',0,'Tu recharges plus vite.',['+100 % divise le temps de rechargement par deux.']],
+ ['acc','Précision',0,'Moins de dispersion et moins de recul.',['Aide surtout avec les fusils à pompe et quand tu tires sans viser.','Les fusils visés touchent déjà presque à chaque tir.']],
+ ['move','Vitesse de déplacement',1,'Tu cours plus vite tant que tu tiens cette arme.',['Seulement pendant une partie, pas dans le lobby.','T\'aide à esquiver les attaques.']],
+ ['cc','Chance critique',1,'Plus de chances qu\'un coup soit critique.',['Chaque arme commence avec 5 % de chance critique.','Plus fort avec Dégâts critiques.']],
+ ['cd','Dégâts critiques',2,'Les coups critiques font encore plus de dégâts.',['Un critique normal fait ×1,5 dégâts.','Plus fort avec Chance critique.']],
+ ['dbl','Double tir',2,'Une chance de tirer une balle bonus gratuite.',['Ne coûte pas de munitions.','Au-delà de 100 %, tu en as toujours une, le reste est la chance d\'en avoir une autre.','Les fusils à pompe tirent toute la gerbe une seconde fois.']],
+ ['bnc','Rebond',2,'Une chance que ta balle rebondisse sur un ennemi proche.',['Chaque rebond fait un peu moins de dégâts.','Au-delà de 100 %, elle peut rebondir encore et va plus loin.','Excellent contre les vagues, inutile contre un boss seul.']],
+ ['gold','Goutte d\'or',2,'Les ennemis lâchent plus d\'or.',['Seulement l\'or des ennemis, pas celui des ventes ou des primes.']],
+ ['prc','Perforation',3,'Une chance que ta balle traverse l\'ennemi et touche celui qui est derrière.',['Chaque ennemi derrière prend un peu moins de dégâts.','Au-delà de 100 %, elle en traverse toujours un, le reste est la chance d\'en traverser un autre.','S\'arrête sur les murs et le sol.']],
+ ['gs','Tueur de géants',3,'Plus de dégâts contre les boss et les tanks.',['Effet complet sur les boss et les parties de boss.','Effet complet aussi sur les boss de raid.','Moitié de l\'effet sur les tanks et les échos.']],
+ ['drop','Chance de largage',4,'Les ennemis lâchent plus souvent des objets pour toi.',['Marche sur tous les objets lâchés, boss compris.','Seulement pour tes propres objets.']]];
+let cxC='armes',cxR=-1;
+const CXSUB={armes:'Les 10 armes du jeu et leurs points forts.',acc:'Les 14 stats que tu peux trouver sur tes accessoires, et la rareté à partir de laquelle elles apparaissent.',cores:'Les 16 cores du jeu, leur effet et leur valeur à chaque tier.'};
+const CXPH={armes:'Chercher une arme…',acc:'Chercher une stat…',cores:'Chercher un core…'};
+const ACC_DPS=new Set(['dmg','rate','mag','rel','cc','cd','dbl','gs']);
+function renderCodexArmes(q){const L=WPN.filter(w=>!q||norm2(w.join(' ')).includes(q));
+ return L.length?`<div class="pgl">${L.map(w=>{const n=pubs.filter(x=>x.b.weapon===w[0]).length;return `<article class="card wcd"><div class="hd"><h3>${esc(w[1])}</h3><span class="wty">${esc(w[2])}</span></div>
+  <div class="wst"><img src="codex/${w[3]}.webp" alt="${esc(w[1])}" loading="lazy"></div><p class="ds">${esc(w[4])}</p>
+  <div>${WSTAT.map((s,i)=>`<div class="wsr" role="img" aria-label="${esc(s[0])} : ${w[5][i]} sur 5"><svg viewBox="0 0 24 24" aria-hidden="true">${s[1]}</svg><span>${esc(s[0])}</span><div class="wsg">${[0,1,2,3,4].map(j=>`<i class="${j<w[5][i]?'on':''}"></i>`).join('')}</div><em>${w[5][i]}/5</em></div>`).join('')}</div>
+  <div class="wft"><span>${n?`${n} build${n>1?'s':''} publié${n>1?'s':''}`:'Aucun build publié'}</span>${n?`<button class="lnk" type="button" data-cxw="${esc(w[0])}">Voir les builds</button>`:''}</div></article>`}).join('')}</div>`:'<p class="note">Aucune arme ne correspond.</p>'}
+function renderCodexAcc(q){const L=ACCX.filter(a=>(cxR<0||a[2]===cxR)&&(!q||norm2(a[1]+' '+a[3]+' '+a[4].join(' ')).includes(q)));
+ return L.length?`<div class="pgl">${L.map(a=>{const rc=ARAR[a[2]][1];return `<article class="card acd" style="--rc:${rc}"><div class="aic"><img src="codex/${a[0]}.webp" alt="" loading="lazy"></div>
+  <div class="hd"><h3>${esc(a[1])}</h3><span class="arc">${'Dès '+esc(ARAR[a[2]][0])}</span></div><p class="ds">${esc(a[3])}</p>${ACC_DPS.has(a[0])?'<div class="dps"><span class="badge ok">Compte dans le DPS</span></div>':'<div></div>'}
+  <div class="bas"><b>Bon à savoir</b><ul>${a[4].map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></article>`}).join('')}</div>`:'<p class="note">Aucune stat ne correspond.</p>'}
+function renderCxCat(){document.querySelectorAll('[data-cxc]').forEach(b=>{b.classList.toggle('on',b.dataset.cxc===cxC);b.setAttribute('aria-selected',b.dataset.cxc===cxC)});
+ $('cxSub').textContent=CXSUB[cxC];$('cxQ').placeholder=CXPH[cxC];$('cxF').hidden=cxC!=='cores';$('cxR').hidden=cxC!=='acc';
+ $('cxR').innerHTML=[[-1,'Toutes'],...ARAR.map((r,i)=>[i,r[0]])].map(r=>`<button type="button" data-cxr="${r[0]}" class="${cxR===r[0]?'on':''}">${esc(r[1])}</button>`).join('')}
+$('cxC').addEventListener('click',e=>{const b=e.target.closest('[data-cxc]');if(!b)return;cxC=b.dataset.cxc;try{localStorage.setItem('evr.cxc',cxC)}catch(err){}renderCodex()});
+$('cxR').addEventListener('click',e=>{const b=e.target.closest('[data-cxr]');if(!b)return;cxR=+b.dataset.cxr;renderCodex()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cxw]');if(!b)return;S.pf.w=b.dataset.cxw;S.pf.v='';S.jv='list';go('joueurs');showJV();renderPlayers();save()});
+try{const c=localStorage.getItem('evr.cxc');if(c&&CXSUB[c])cxC=c}catch(e){}
+function renderCodex(){const box=$('cxList');if(!box)return;const q=norm2(cxQ);renderCxCat();if(cxC==='armes'){box.className='';box.innerHTML=renderCodexArmes(q);return}if(cxC==='acc'){box.className='';box.innerHTML=renderCodexAcc(q);return}box.className='cxl';
  const L=CORES.filter(c=>(cxF==='all'||(cxF==='boss'&&c[7])||(cxF==='other'&&!c[7]))&&(!q||norm2(c[1]+' '+c[5]+' '+c[6]).includes(q)));
  const TC=['#4fa86a','#3fb5b5','#c9963f','#e0573c','#8a5cf0','#7a8aa8','#3f6fe0','#9fd0f0','#e0507a'];
  box.innerHTML=L.length?L.map(c=>{const from=c[3].findIndex(v=>v!=null)+1;return `<article class="card cx"><div class="cxh">${coreImg(c,56)}<div><h3>${esc(c[1])}</h3><span class="cxt" style="--tc:${TC[from-1]}">Dès le tier ${from}</span>${c[7]?'<span class="badge ok" style="margin-left:6px">Compte dans le DPS</span>':''}</div></div>
@@ -1456,8 +1529,9 @@ async function initAdmin(db){const u=await window.claude?.use?.('user').catch(()
  try{db.collection('adminlog').orderBy('t','desc').limit(60).onSnapshot(sn=>{logs=sn.docs.map(d=>{const x=d.data();return{by:String(x.by||''),what:String(x.what||''),t:Number(x.t)||0}});renderAdmin()},()=>{})}catch(e){}
  renderAdmin();loadAdmin2()}
 /* ---------- Mise à jour 4 : onglet Réglages ---------- */
-var CHANGES_V=13;
+var CHANGES_V=14;
 const CHANGES=[
+ [14,'Mise à jour 14 : Codex',['Le Codex a maintenant 3 catégories : Armes, Accessoires et Cores.','Armes : les 10 armes du jeu, leur type, leur description et leurs points forts.','Accessoires : les 14 stats possibles, leur rareté minimum et ce qu\'il faut savoir.']],
  [13,'Mise à jour 13 : panel admin',['Raids officiels proposés par l\'équipe dans le calculateur : un clic les ajoute à tes raids.','Bandeau d\'alerte en haut du site pour les infos importantes (maintenance, événement).','Notes de version écrites par l\'équipe directement sur l\'Accueil.','Admin : fiche de chaque joueur, bannissements temporaires, modification des builds, rôles tout prêts, notes de l\'équipe et alertes Discord privées.']],
  [12,'Mise à jour 12 : fourchette de Marques',['Raid : indique un minimum et un maximum de Marques de raid par tour.','Les Marques de la session et les Marques par heure s\'affichent en fourchette. L\'objectif donne un nombre de tours minimum et maximum.']],
  [11,'Mise à jour 11 : communauté',['Favoris : garde les builds des autres joueurs avec l\'étoile.','Suis tes joueurs préférés et retrouve leurs builds dans le filtre « Abonnements ».','Compare 2 builds côte à côte, stat par stat.','Tier list des armes votée par les joueurs, dans l\'onglet Joueurs.','Build de la semaine sur l\'Accueil.','Badges sur le profil des joueurs.','Recherche dans tout le site : joueurs, builds, cores et codes (Ctrl + K).','Signaler un commentaire aux admins.','Admin : annonces programmées à une date choisie.']],
@@ -1635,7 +1709,7 @@ $('srQ').addEventListener('input',e=>renderSearch(e.target.value));
 $('srQ').addEventListener('keydown',e=>{if(e.key==='Enter'){const f=$('srBox').querySelector('.sri');if(f){e.preventDefault();f.click()}}if(e.key==='ArrowDown'){e.preventDefault();$('srBox').querySelector('.sri')?.focus()}});
 $('srM').addEventListener('click',e=>{if(e.target.id==='srM'||e.target.id==='srClose'){closeSearch();return}const b=e.target.closest('.sri');if(!b)return;const k=b.dataset.sr,v=b.dataset.srv;closeSearch();
  if(k==='tab')go(v);if(k==='player')openProfile(v);if(k==='build'){if(S.tab!=='joueurs')go('joueurs');openDetail(v)}
- if(k==='core'){go('codex');$('cxQ').value=v;$('cxQ').dispatchEvent(new Event('input'))}if(k==='code'){go('codes');try{navigator.clipboard.writeText(v);toast('Code '+v+' copié.')}catch(err){}}});
+ if(k==='core'){cxC='cores';go('codex');$('cxQ').value=v;$('cxQ').dispatchEvent(new Event('input'))}if(k==='code'){go('codes');try{navigator.clipboard.writeText(v);toast('Code '+v+' copié.')}catch(err){}}});
 $('srBox').addEventListener('keydown',e=>{const L=[...$('srBox').querySelectorAll('.sri')],i=L.indexOf(document.activeElement);if(e.key==='ArrowDown'&&i>=0){e.preventDefault();L[Math.min(i+1,L.length-1)].focus()}if(e.key==='ArrowUp'&&i>=0){e.preventDefault();i?L[i-1].focus():$('srQ').focus()}});
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}else if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')&&!document.querySelector('.ov.on')){e.preventDefault();openSearch()}
  if(e.key==='Escape'){if($('srM').classList.contains('on'))closeSearch();if($('cmp2').classList.contains('on'))$('cmp2').classList.remove('on')}});
