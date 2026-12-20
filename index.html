@@ -814,6 +814,7 @@ nav button.on{color:var(--gold2);text-shadow:0 0 10px rgba(var(--g2),.5)}
 .wnl .ar p{margin:2px 0 0}.rsb .drop{display:flex;flex-direction:column;align-items:center;gap:2px}.rsb{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.rsb h4{margin:0 0 4px}
 .np-announce #mtCard,.np-announce #plCard,.np-words #bwCard{display:none!important}
 .bcode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}.bcode .btn{min-height:38px;font-size:13.5px;padding:6px 8px;gap:6px}.bcode svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.oadv{margin-top:12px}.oacc{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}.odup{margin:8px 0 0;padding:8px 10px;border-radius:10px;font-size:13px;background:rgba(255,179,71,.08);border:1px solid rgba(255,179,71,.35)}.oadv h4{margin:0 0 6px}.osteps{list-style:none;margin:0;padding:0;display:grid;gap:6px}.osteps li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:13.5px}.osteps li em{font-style:normal;font-weight:700;white-space:nowrap}.osteps .note{font-size:12px}.ook{margin:0;padding:8px 10px;border-radius:10px;background:rgba(var(--g2),.08);color:var(--gold2);font-weight:600}.optb{display:flex!important;align-items:center;gap:6px;margin:0 0 8px!important;font-size:14px;color:var(--mute)}.optb select{flex:1;min-width:0;min-height:36px;padding:4px 8px}
 .optr{display:flex;gap:10px;flex-wrap:wrap}.optr label{display:flex;align-items:center;gap:6px;margin:0;font-size:14px;color:var(--mute)}.optr select{width:auto;min-height:36px;padding:4px 8px}
 .chk{display:flex!important;align-items:center;gap:8px;margin:10px 0 4px!important;font-size:13.5px;color:var(--mute)!important;cursor:pointer}.chk input{width:18px;height:18px;margin:0;accent-color:var(--gold2);flex:none}
 .obest{margin-top:10px;border:1px solid rgba(var(--g2),.4);background:rgba(var(--g2),.06);border-radius:12px;padding:10px}.oval{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:8px}.oval b{font-size:22px}.oval span{font-size:13px}
@@ -1062,7 +1063,8 @@ const coreVal=(c,t)=>{const v=c?.[3]?.[(+t||0)-1];return v==null?null:v};
 const coreTxt=(c,t)=>{const v=coreVal(c,t);return v==null?'':(c[4]==='+'&&v>0?'+':'')+v+' %'};
 const DIST=[['near','Près du boss (20 studs ou moins)'],['mid','Distance moyenne'],['far','Loin du boss (50 studs ou plus)']];
 function coreFx(b){const fx={burn:0,combo:0,far:0,close:0,ammo:0};if(!b?.acs)return fx;
- ACC.forEach(([k])=>{const a=b.acs[k];const c=coreOf(a?.stat);if(!c||!c[7])return;const v=coreVal(c,a.tier);if(v!=null)fx[c[7]]+=v/100});return fx}
+ const best={};ACC.forEach(([k])=>{const a=b.acs[k];const c=coreOf(a?.stat);if(!c||!c[7])return;const v=coreVal(c,a.tier);if(v!=null&&(!(c[0] in best)||v>best[c[0]][1]))best[c[0]]=[c,v]});
+ Object.values(best).forEach(([c,v])=>fx[c[7]]+=v/100);return fx}
 function dps(b,ov={}){const g=k=>{const v=k in ov?ov[k]:b[k];return +v||0};
  const fx=ov.fx||coreFx(b),dist=b.dist||'mid',ammo=Math.min(.95,fx.ammo);
  const M=(1+fx.combo)*(1+(dist==='far'?fx.far:0)+(dist==='near'?fx.close:0));
@@ -1127,6 +1129,7 @@ function edHTML(p,pub){return `<div class="edw"><div class="edf">
    <div class="goalrow"><input id="${p}-gt" type="text" placeholder="DPS visé" aria-label="DPS boss visé"><select id="${p}-gk" aria-label="Stat à monter">${KEYSTAT.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('')}</select></div>
    <p id="${p}-gr" style="margin:10px 0 0"></p></div>
   <div class="tp" data-pp="x" hidden><p class="note" style="margin:0 0 8px">La meilleure combinaison de cores pour ton DPS boss, avec les cores du tier choisi. Chaque core ne peut être mis qu'une seule fois dans un build.</p>
+   ${pub?'':`<label class="optb">Build analysé <select id="${p}-ob"></select></label>`}
    <div class="optr"><label>Tier <select id="${p}-ot">${[1,2,3,4,5,6,7,8,9].map(t=>`<option value="${t}"${t===8?' selected':''}>T${t}</option>`).join('')}</select></label><label>Accessoires <select id="${p}-on">${[1,2,3,4,5,6,7].map(t=>`<option value="${t}"${t===7?' selected':''}>${t}</option>`).join('')}</select></label></div>
    <div id="${p}-or"></div></div>
   <div class="tp" data-pp="c" hidden><select id="${p}-cmp" aria-label="Comparer avec"></select><div id="${p}-cmpres"></div></div>
@@ -1155,14 +1158,22 @@ function editor(p,key,pub){
   $(p+'-gains').innerHTML=gs.length?gs.map(([l,v])=>`<div class="gain"><span>${l}</span><div class="bb"><i style="width:${Math.max(0,v/mx*100)}%"></i></div><em>+${fmt(v*100,1)} %</em></div>`).join(''):'<p class="note" style="margin:0">Remplis les stats pour voir quoi améliorer en priorité.</p>';
   {const bc=bestCores(b,+$(p+'-ct').value||8),m2=Math.max(...bc.map(x=>x[1]),1e-9);$(p+'-bc').innerHTML=bc.length?bc.map(([l,v,c])=>`<div class="bcr">${coreImg(c,30)}<span>${esc(l)}</span><em>+${fmt(v*100,1)} %</em><div class="bb"><i style="width:${Math.max(0,v/m2*100)}%"></i></div></div>`).join(''):'<p class="note" style="margin:0">Remplis les stats d\'abord.</p>'}
   goalE();cmpE();optE();if(key==='mine')renderHomeBuild()};
-  const optE=()=>{const out=$(p+'-or');if(!out||out.closest('[data-pp]').hidden)return;const b=B(),cur=dps(b).boss;if(!cur){out.innerHTML='<p class="note" style="margin:8px 0 0">Remplis les stats d\'abord.</p>';return}
-   const r=optCores(b,+$(p+'-ot').value,+$(p+'-on').value,false);
+  const optB=()=>{const sel=$(p+'-ob');if(!sel||!sel.value)return B();return (S.myBuilds||[]).find(x=>x.id===sel.value)||B()};
+  const optL=()=>{const sel=$(p+'-ob');if(!sel)return;const v=sel.value;const L=(S.myBuilds||[]).filter(x=>x.id!==S.cur);sel.innerHTML='<option value="">Build ouvert</option>'+L.map(x=>`<option value="${esc(x.id)}">${esc(x.name||bName(x)||'Build')}</option>`).join('');sel.value=L.some(x=>x.id===v)?v:'';sel.closest('label').hidden=!L.length};
+  const optE=()=>{const out=$(p+'-or');if(!out||out.closest('[data-pp]').hidden)return;optL();const b=optB(),cur=dps(b).boss;if(!cur){out.innerHTML='<p class="note" style="margin:8px 0 0">Remplis les stats d\'abord.</p>';return}
+   const tier=+$(p+'-ot').value,r=optCores(b,tier,+$(p+'-on').value,false);
    if(!r.length){out.innerHTML='<p class="note" style="margin:8px 0 0">Aucun core de DPS n\'existe à ce tier.</p>';return}
    const best=r[0],chips=x=>x.set.map(([c,n])=>`<span class="ocp">${coreImg(c,22)}${esc(c[1])}${n>1?` <b>×${n}</b>`:''}</span>`).join('');
-   out.innerHTML=`<div class="obest"><div class="ochips">${chips(best)}</div><div class="oval"><b>${big(best.boss)}</b><span class="${best.boss>=cur?'up':'down'}">${best.boss>=cur?'+':''}${fmt((best.boss/cur-1)*100,1)} % par rapport à tes cores actuels</span></div></div>
+   const adv=coreAdvice(b,tier,best),fin=adv.end;
+   const stepTxt=st=>`<span class="oacc">${esc(st.acc)}</span>`+(st.type==='up'?`<span>Monte <b>${esc(st.c[1])}</b> du T${st.from} au T${tier}</span>`:st.old?`<span>Remplace <b>${esc(st.old[1])}</b>${st.oldT?' T'+st.oldT:''} par <b>${esc(st.c[1])}</b> T${tier}</span>`:`<span>Mets <b>${esc(st.c[1])}</b> T${tier}</span>`);
+   out.innerHTML=`<div class="obest"><div class="note" style="margin:0 0 6px">Meilleure combinaison</div><div class="ochips">${chips(best)}</div><div class="oval"><b>${big(best.boss)}</b><span class="${best.boss>=cur?'up':'down'}">${best.boss>=cur?'+':''}${fmt((best.boss/cur-1)*100,1)} % par rapport à tes cores actuels</span></div></div>
+    <div class="oadv"><h4>Cores à changer</h4>${adv.steps.length?`<ol class="osteps">${adv.steps.map(st=>`<li><span>${coreImg(st.c,22)}</span><div>${stepTxt(st)}${st.old&&!st.old[7]?'<div class="note">Ce core ne change pas le DPS contre un boss.</div>':st.dup?'<div class="note">Ce core est en double dans ton build.</div>':''}</div><em class="up">+${fmt(st.gain*100,1)} %</em></li>`).join('')}</ol>
+     <p class="note" style="margin:6px 0 0">Après ces changements : <b>${big(fin)}</b> de DPS boss au lieu de ${big(cur)}.</p>`:`<p class="ook">Tes cores sont déjà les meilleurs pour le DPS boss à ce tier.</p>`}
+     ${adv.dups.map(x=>`<p class="odup"><span class="oacc">${esc(x.acc)}</span>${esc(x.c[1])} est en double et ne compte qu'une fois. Mets un autre core à la place, par exemple Vitalité ou Chance de largage.</p>`).join('')}
+     ${adv.keep.length?`<p class="note" style="margin:8px 0 0">À garder : ${adv.keep.map(k=>`${esc(k.c[1])} (${esc(k.acc)})`).join(', ')}.</p>`:''}</div>
     ${r.length>1?`<p class="note" style="margin:10px 0 4px">Autres bonnes combinaisons :</p>${r.slice(1,4).map(x=>`<div class="oalt"><div class="ochips">${chips(x)}</div><em>${big(x.boss)}</em></div>`).join('')}`:''}
     <p class="note" style="margin:8px 0 0">Seuls les cores qui changent le DPS contre un boss sont utilisés.${(b.dist||'mid')==='mid'?' Tir lointain et Combat rapproché comptent seulement avec la distance « près » ou « loin ».':''} Pour garder de la place pour Vitalité ou Chance de largage, baisse le nombre d'accessoires.</p>`};
-  [p+'-ot',p+'-on'].forEach(id=>$(id).addEventListener('change',optE));
+  [p+'-ot',p+'-on',p+'-ob'].forEach(id=>$(id)?.addEventListener('change',optE));
   root.addEventListener('click',e=>{if(e.target.closest('[data-pt="x"]'))setTimeout(optE,0)});
   $(p+'-cexp').onclick=async()=>{const b=B();if(!dps(b).boss){$(p+'-msg').textContent='Remplis au moins les dégâts et la cadence.';return}const code=await buildCode(b);try{await navigator.clipboard.writeText(code);$(p+'-msg').textContent='Code copié : colle-le sur Discord ou envoie-le à un ami.'}catch(err){prompt?.('Code de build :',code)}};
   $(p+'-cimp').onclick=()=>openCodeM(async c=>{const x=await readBuildCode(c);if(!x)return false;const keep=pub?{pseudo:B().pseudo,usage:B().usage,note:B().note}:{};S[key]=Object.assign(newBuild(),x,keep);S[key].acs=cleanAcs(S[key].acs,S[key].cores);S[key].runes=cleanRunes(S[key].runes);fill();save();$(p+'-msg').textContent=pub?'Code importé : vérifie les stats puis publie.':'Code importé : vérifie les stats puis clique sur Enregistrer.';return true});
@@ -1378,6 +1389,19 @@ function renderHomeBuild(){const b=S.mine,d=dps(b),r=RAR[rIdx(b.rarity)],box=$('
  <div class="note" style="margin:10px 0 4px">Ce qui rapporte le plus</div>${gs.map(([l,v])=>`<div class="gain"><span>${l}</span><div class="bb"><i style="width:${v/gs[0][1]*100}%"></i></div><em>+${fmt(v*100,1)} %</em></div>`).join('')}`}
 
 /* ---------- Optimiseur de cores et code de build ---------- */
+function coreAdvice(b,tier,best){const acs=JSON.parse(JSON.stringify(b.acs||{})),D=()=>dps(b,{fx:coreFx({acs})}).boss;
+ const slots=ACC.map(([k,name])=>{const a=acs[k]||{};return{k,acc:name,c:coreOf(a.stat)||null,t:parseInt(a.tier)||0}});
+ const want=best.set.map(([c])=>c),used=new Set(),keep=[],steps=[];
+ want.forEach(c=>{const m=slots.filter(x=>x.c&&x.c[0]===c[0]&&!used.has(x.k)).sort((x,y)=>y.t-x.t)[0];if(!m)return;used.add(m.k);if(m.t&&m.t<tier)steps.push({type:'up',k:m.k,acc:m.acc,c,from:m.t});else keep.push({c,acc:m.acc})});
+ const seen=new Set();slots.forEach(x=>{x.dup=!!x.c&&seen.has(x.c[0]);if(x.c)seen.add(x.c[0])});
+ const rank=x=>!x.c?0:x.dup?1:x.c[7]?2:3;
+ const free=slots.filter(x=>!used.has(x.k)).sort((x,y)=>rank(x)-rank(y));
+ want.filter(c=>!slots.some(x=>used.has(x.k)&&x.c&&x.c[0]===c[0])).forEach((c,i)=>{const x=free[i];if(x)steps.push({type:'set',k:x.k,acc:x.acc,c,old:x.c,oldT:x.t,dup:x.dup})});
+ let prev=D();const done=[];
+ steps.map(st=>{const a0={...acs[st.k]};acs[st.k]={...(acs[st.k]||{}),stat:st.c[0],tier:String(tier)};st.gain0=D()/prev-1;acs[st.k]=a0;return st}).sort((x,y)=>y.gain0-x.gain0)
+  .forEach(st=>{acs[st.k]={...(acs[st.k]||{}),stat:st.c[0],tier:String(tier)};const v=D();st.gain=prev?v/prev-1:0;prev=v;done.push(st)});
+ const fill=new Set(done.map(st=>st.k));
+ return{steps:done,keep,end:prev,dups:slots.filter(x=>x.dup&&!used.has(x.k)&&!fill.has(x.k))}}
 function optCores(b,tier,n,dup){const ok=CORES.filter(c=>c[7]&&coreVal(c,tier)!=null&&!(c[7]==='far'&&(b.dist||'mid')!=='far')&&!(c[7]==='close'&&(b.dist||'mid')!=='near'));if(!ok.length)return[];
  const res=[],cnt=new Array(ok.length).fill(0),N=dup?n:Math.min(n,ok.length);
  const ev=()=>{const fx={burn:0,combo:0,far:0,close:0,ammo:0};ok.forEach((c,i)=>{fx[c[7]]+=cnt[i]*coreVal(c,tier)/100});res.push({boss:dps(b,{fx}).boss,set:ok.map((c,i)=>[c,cnt[i]]).filter(x=>x[1]).sort((x,y)=>y[1]-x[1])})};
@@ -1673,7 +1697,7 @@ async function initAdmin(db){const u=await window.claude?.use?.('user').catch(()
 /* ---------- Mise à jour 4 : onglet Réglages ---------- */
 var CHANGES_V=21;
 const CHANGES=[
- [21,'Correctif : optimiseur de cores',['L\'optimiseur utilise chaque core une seule fois, comme dans le jeu.']],
+ [21,'Correctif : optimiseur de cores',['L\'optimiseur utilise chaque core une seule fois, comme dans le jeu.','L\'optimiseur te dit quels cores changer, accessoire par accessoire, avec le gain de chaque changement.','Tu peux choisir lequel de tes builds enregistrés analyser.','Un core en double ne compte qu\'une fois dans le calcul.']],
  [20,'Mise à jour 20 : communauté et appli',['Mon build : un optimiseur trouve la meilleure combinaison de cores pour ton DPS boss.','Code de build : copie ton build en un code à envoyer, et importe celui d\'un ami.','Raid : recherche de groupe pour trouver des coéquipiers (annonces de 2 heures).','Sondages sur l\'Accueil, et l\'auteur d\'un build peut répondre aux commentaires.','Profil : bio, couleur du pseudo, avatar au choix et 6 nouveaux badges.','Appli sur téléphone à installer, et le site marche hors ligne pour les calculs.','Admin : mode maintenance, joueurs les plus actifs, mots interdits, avertissements et restauration d\'une sauvegarde.']],
  [19,'Mise à jour 19 : journal d\'activité',['Admin : un journal de tout ce qui se passe sur le site (builds, commentaires, signalements, avis, comptes, abonnements, votes et actions des admins).','Une permission par catégorie du journal, à cocher pour chaque admin.','Le propriétaire peut effacer tout le journal ou une seule catégorie.']],
  [18,'Mise à jour 18 : salons Discord',['Admin : un salon Discord différent pour chaque type de message (nouveaux builds, annonces, codes, signalements, avis).','Nouveau : les nouveaux codes peuvent être annoncés sur Discord.']],

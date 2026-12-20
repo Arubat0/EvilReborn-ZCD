@@ -815,10 +815,24 @@
     "Aucune": "None", "ou": "or", "ex. Raid 8\nRaid 9": "e.g. Raid 8\nRaid 9",
     "La meilleure combinaison de cores pour ton DPS boss, avec les cores du tier choisi. Chaque core ne peut être mis qu'une seule fois dans un build.": "The best core combination for your boss DPS, using cores of the chosen tier. Each core can only be used once in a build.",
     "Correctif : optimiseur de cores": "Fix: core optimizer", "L'optimiseur utilise chaque core une seule fois, comme dans le jeu.": "The optimizer uses each core only once, like in the game.",
+    "Build analysé": "Analyzed build", "Build ouvert": "Open build", "Meilleure combinaison": "Best combination", "Cores à changer": "Cores to change",
+    "Tes cores sont déjà les meilleurs pour le DPS boss à ce tier.": "Your cores are already the best for boss DPS at this tier.",
+    "Ce core ne change pas le DPS contre un boss.": "This core doesn't change your DPS against a boss.", "Ce core est en double dans ton build.": "This core is duplicated in your build.",
+    "Monte": "Upgrade", "Remplace": "Replace", "Mets": "Put", "par": "with",
+    "Après ces changements :": "After these changes:", "de DPS boss au lieu de": "boss DPS instead of", "À garder :": "Keep:",
+    "Correctif : optimiseur de cores": "Fix: core optimizer",
+    "L'optimiseur te dit quels cores changer, accessoire par accessoire, avec le gain de chaque changement.": "The optimizer tells you which cores to change, attachment by attachment, with the gain of each change.",
+    "Tu peux choisir lequel de tes builds enregistrés analyser.": "You can choose which of your saved builds to analyze.",
+    "Un core en double ne compte qu'une fois dans le calcul.": "A duplicated core only counts once in the calculation.",
   };
 
   // Phrases avec des nombres ou des noms
   const PAT = [
+    [/^(.+) est en double et ne compte qu'une fois\. Mets un autre core à la place, par exemple Vitalité ou Chance de largage\.$/, (m) => `${trx(m[1])} is duplicated and only counts once. Put another core there instead, for example Vitality or Drop chance.`],
+    [/^du T(\d) au T(\d)$/, (m) => `from T${m[1]} to T${m[2]}`],
+    [/^T(\d+) par$/, (m) => `T${m[1]} with`],
+    [/^de DPS boss au lieu de (.+)\.$/, (m) => `boss DPS instead of ${m[1]}.`],
+    [/^À garder : (.+)\.$/, (m) => `Keep: ${m[1].split(", ").map((x) => { const k = x.match(/^(.+) \((.+)\)$/); return k ? `${trx(k[1])} (${trx(k[2])})` : x; }).join(", ")}.`],
     // Mise à jour 20
     [/^Raid (\d) · (.+)$/, (m) => `Raid ${m[1]} · ${trx(m[2])}`],
     [/^(\d) places? libres?$/, (m) => `${m[1]} open spot${m[1] > 1 ? "s" : ""}`],
