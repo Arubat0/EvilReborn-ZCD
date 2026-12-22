@@ -940,10 +940,30 @@
     "14 thèmes : Classique, Dark Skull, Château royal, Donjon, Antre du dragon, Vampire, Cimetière zombie, Royaume de glace, Enfer, Forêt elfique, Taverne, Pixel, Néon et Halloween.": "14 themes: Classic, Dark Skull, Royal castle, Dungeon, Dragon's lair, Vampire, Zombie graveyard, Ice kingdom, Inferno, Elven forest, Tavern, Pixel, Neon and Halloween.",
     "Chaque thème a sa police de titres, ses cadres, ses boutons, ses champs, son fond et ses séparateurs.": "Each theme has its own title font, frames, buttons, fields, background and dividers.",
     "12 nouvelles couleurs pour le thème Classique : Argent, Bronze, Cuivre, Rubis, Saphir, Améthyste, Topaze, Jade, Citron, Cerise, Corail et Minuit.": "12 new colours for the Classic theme: Silver, Bronze, Copper, Ruby, Sapphire, Amethyst, Topaz, Jade, Lemon, Cherry, Coral and Midnight.",
+    "Compte": "Account", "Apparence": "Appearance", "Appli": "App", "Données": "Data", "Parties des réglages": "Settings sections",
+    "Coche les gamepasses que tu as dans le jeu : le site en tient compte dans ses calculs.": "Tick the gamepasses you own in the game: the site takes them into account in its calculations.",
+    "Enregistrer le profil": "Save profile", "160 caractères max": "160 characters max", "Aucune couleur": "No colour", "Aucun avatar": "No avatar",
+    "Réglages mieux rangés": "Tidier settings",
+    "Les réglages sont rangés en onglets : Compte, Apparence, Gamepasses, Appli, Aide et Données.": "Settings are organised in tabs: Account, Appearance, Gamepasses, App, Help and Data.",
+    "Plus de trous ni de décalages entre les cartes : chaque partie prend toute la largeur.": "No more gaps or misaligned cards: each section uses the full width.",
+    "Mon compte : ton résumé à gauche, ton profil à modifier à droite, avec des champs bien alignés.": "My account: your summary on the left, your profile to edit on the right, with neatly aligned fields.",
+    "· 160 caractères max": "· 160 characters max",
+    "· importe ta propre image avec le bouton +": "· upload your own image with the + button", "Importer une image": "Upload an image", "Ton image": "Your image",
+    "Ajuste ton avatar": "Adjust your avatar", "Fais glisser l'image pour la placer dans le rond, et règle le zoom.": "Drag the image to place it in the circle, and set the zoom.",
+    "Image à ajuster : glisse pour déplacer, flèches du clavier aussi": "Image to adjust: drag to move, arrow keys work too", "Zoom": "Zoom", "Tourner": "Rotate", "Recentrer": "Re-centre", "Aperçu": "Preview",
+    "Utiliser cette image": "Use this image", "Envoi de l'image…": "Uploading the image…", "Avatar importé et enregistré.": "Avatar uploaded and saved.",
+    "Choisis une image (JPG, PNG, WEBP ou GIF).": "Choose an image (JPG, PNG, WEBP or GIF).", "Image trop lourde : 15 Mo au maximum.": "Image too large: 15 MB max.",
+    "Cette image ne peut pas être lue. Essaie en JPG ou PNG.": "This image can't be read. Try a JPG or PNG.", "Ce format n'est pas accepté.": "This format isn't accepted.", "Image trop lourde.": "Image too large.",
+    "Envoi refusé (compte banni ou réglages Supabase à faire).": "Upload refused (banned account or Supabase setup missing).", "Envoi impossible. Vérifie ta connexion et réessaie.": "Couldn't upload. Check your connection and try again.",
+    "Connecte-toi d'abord.": "Log in first.", "Avatar importé": "Uploaded avatar", "Ce joueur a importé sa propre image.": "This player uploaded their own image.", "Retirer l'image": "Remove the image", "Image retirée.": "Image removed.",
+    "Dans Réglages > Compte, le bouton + permet d'importer ta propre image comme avatar.": "In Settings > Account, the + button lets you upload your own image as an avatar.",
+    "Ajuste l'image avant de l'utiliser : glisse-la dans le rond, zoome et tourne-la, avec un aperçu en direct.": "Adjust the image before using it: drag it into the circle, zoom and rotate it, with a live preview.",
+    "Admin : retirer l'image d'un joueur depuis sa fiche si elle n'est pas correcte.": "Admin: remove a player's image from their player file if it isn't appropriate.",
   };
 
   // Phrases avec des nombres ou des noms
   const PAT = [
+    [/^a retiré l'avatar importé de (.+)$/, (m) => `removed the uploaded avatar of ${m[1]}`],
     // Mise à jour 23
     [/^il y a (\d+) min$/, (m) => `${m[1]} min ago`],
     [/^il y a (\d+) h$/, (m) => `${m[1]} h ago`],

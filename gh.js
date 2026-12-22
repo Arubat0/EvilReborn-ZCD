@@ -55,7 +55,7 @@
         let r = await sb.from("profiles").select("nick,roblox,bio,color,avatar_key").eq("id", u.id).maybeSingle();
         if (r.error) r = await sb.from("profiles").select("nick,roblox").eq("id", u.id).maybeSingle();
         const p = r.data;
-        if (p) { me.discordName = me.name; me.nick = p.nick || ""; me.roblox = p.roblox || ""; me.bio = p.bio || ""; me.color = p.color || ""; me.avatarKey = p.avatar_key || ""; if (p.nick) me.name = p.nick; }
+        if (p) { me.discordName = me.name; me.nick = p.nick || ""; me.roblox = p.roblox || ""; me.bio = p.bio || ""; me.color = p.color || ""; me.avatarKey = p.avatar_key || ""; me.uid = me.id; if (p.nick) me.name = p.nick; }
       } catch (e) {}
     }
     applyPerms();
@@ -320,7 +320,7 @@
       if (!ids.length) return out;
       let r = await sb.from("profiles").select("id,name,avatar,nick,roblox,created_at,bio,color,avatar_key").in("id", ids);
       if (r.error) r = await sb.from("profiles").select("id,name,avatar,nick,roblox,created_at").in("id", ids);
-      (r.data || []).forEach((p) => (out[p.id] = { name: p.nick || p.name || "", roblox: p.roblox || "", since: p.created_at || "", avatar: /^https:\/\//.test(p.avatar || "") ? p.avatar : "", bio: p.bio || "", color: /^#[0-9a-fA-F]{6}$/.test(p.color || "") ? p.color : "", avatarKey: p.avatar_key || "" }));
+      (r.data || []).forEach((p) => (out[p.id] = { name: p.nick || p.name || "", roblox: p.roblox || "", since: p.created_at || "", avatar: /^https:\/\//.test(p.avatar || "") ? p.avatar : "", bio: p.bio || "", color: /^#[0-9a-fA-F]{6}$/.test(p.color || "") ? p.color : "", avatarKey: p.avatar_key || "", uid: p.id }));
       return out;
     },
   };
@@ -451,6 +451,18 @@
       me.nick = nick; me.roblox = roblox; me.name = nick || me.discordName || me.name;
       if (extra) { me.bio = row.bio || ""; me.color = row.color || ""; me.avatarKey = row.avatar_key || ""; }
       renderAuth();
+    },
+    /* avatar importé */
+    avatarUrl(uid, key) { return `${CFG.url}/storage/v1/object/public/avatars/${uid}.webp?v=${String(key || "").slice(3)}`; },
+    async uploadAvatar(blob) {
+      await ready; need();
+      const { error } = await sb.storage.from("avatars").upload(`${me.id}.webp`, blob, { upsert: true, contentType: blob.type || "image/webp", cacheControl: "3600" });
+      if (error) throw error;
+      return "up:" + Date.now();
+    },
+    async clearAvatar(uid, name) {
+      ok(await sb.rpc("clear_avatar", { uid }));
+      try { await sb.storage.from("avatars").remove([`${uid}.webp`]); } catch (e) {}
     },
     /* recherche de groupe */
     async lfg() { const { data, error } = await sb.from("lfg").select("id,user_id,raid,msg,roblox,players,t,expires").gt("expires", new Date().toISOString()).order("t", { ascending: false }).limit(60); if (error) throw error; return data || []; },

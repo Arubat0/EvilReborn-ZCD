@@ -20,6 +20,7 @@ Il est fait pour être hébergé gratuitement sur **GitHub Pages**, avec **Supab
 | `mise-a-jour-6.sql` | Panel admin : bans temporaires, modifier un build, notes de l'équipe, alertes Discord privées : **à lancer aussi**, après `mise-a-jour-5.sql` |
 | `mise-a-jour-7.sql` | Un salon Discord par type de message : **à lancer aussi**, après `mise-a-jour-6.sql` |
 | `mise-a-jour-8.sql` | Journal d'activité de tout le site : **à lancer aussi**, après `mise-a-jour-7.sql` |
+| `mise-a-jour-11.sql` | Avatar importé en image (dossier « avatars » de Supabase Storage) : **à lancer aussi**, après `mise-a-jour-10.sql` |
 | `mise-a-jour-10.sql` | Corbeille des builds, joueurs muets, build épinglé, notifications, messages de l'équipe, et correctif du journal des admins : **à lancer aussi**, après `mise-a-jour-9.sql` |
 | `mise-a-jour-9.sql` | Recherche de groupe, sondages, réponses de l'auteur, profils, mots interdits, avertissements : **à lancer aussi**, après `mise-a-jour-8.sql` |
 | `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png`, `icon-mask.png` | L'appli sur téléphone et le mode hors ligne |
@@ -200,3 +201,8 @@ Ce SQL corrige aussi le journal des actions des admins, qui n'enregistrait plus 
 ## Thèmes du site (mise à jour 25)
 Envoie sur GitHub `index.html`, `i18n.js` et le dossier `fonts/` en entier (avec tous ses fichiers), puis recharge le site avec **Ctrl + Maj + R**. Pas de SQL.
 Le dossier `fonts/` contient les polices des thèmes (licence libre SIL OFL, voir `fonts/OFL-LICENCE.txt`). Elles ne se téléchargent que si un joueur choisit le thème qui les utilise.
+
+## Avatar importé (mise à jour 27)
+1. Dans Supabase, **SQL Editor** > **New query** : colle tout `mise-a-jour-11.sql`, puis **Run**. Il crée le dossier public « avatars » (256 Ko par image au maximum).
+2. Envoie `index.html`, `gh.js`, `i18n.js` et `README.md` sur GitHub, puis recharge le site avec **Ctrl + Maj + R**.
+Les images sont recadrées en rond et réduites à 256 × 256 dans le navigateur avant l'envoi. Un admin avec la permission « Bannir » peut retirer l'image d'un joueur depuis sa fiche.

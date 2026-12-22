@@ -527,18 +527,26 @@ nav button.nw{position:relative}nav button.nw::after{content:"";position:absolut
 </style>
 <section data-v="reglages">
   <h2>Réglages</h2>
+  <div class="stabs" id="sTabs" role="tablist" aria-label="Parties des réglages">
+    <button type="button" role="tab" data-st="compte"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.4-7 8-7s7 2.5 8 7"/></svg>Compte</button>
+    <button type="button" role="tab" data-st="apparence"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4-4-7.4-9-7.4z"/><circle cx="7.5" cy="11.5" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15.5" cy="7.5" r="1.2"/></svg>Apparence</button>
+    <button type="button" role="tab" data-st="jeu"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Gamepasses</button>
+    <button type="button" role="tab" data-st="appli"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>Appli</button>
+    <button type="button" role="tab" data-st="aide"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.5v.1"/></svg>Aide</button>
+    <button type="button" role="tab" data-st="donnees"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>Données</button>
+  </div>
   <div class="sgrid">
-  <div class="card" id="inCard">
+  <div class="card" id="inCard" data-sp="appli">
     <h3 class="sgh"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>Appli sur téléphone</h3>
     <div id="inHelp"></div>
     <div class="srow"><button class="btn gold" id="inBtn" type="button" hidden>Installer l'appli</button></div>
     <p class="note" style="margin:10px 0 0">Hors ligne, après une première visite : Mon build, l'optimiseur, le calculateur de raid et le Codex marchent toujours. Les builds publiés et la communauté reviennent avec Internet.</p>
   </div>
-  <div class="card" id="acCard">
+  <div class="card" id="acCard" data-sp="compte">
     <h3 class="sgh"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.4-7 8-7s7 2.5 8 7"/></svg>Mon compte</h3>
     <div id="acBox"><p class="note">Chargement…</p></div>
   </div>
-  <div class="card">
+  <div class="card" data-sp="apparence">
     <h3 class="sgh"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Affichage</h3>
     <div class="set" style="display:block"><div>Thème du site <span class="note" id="uiName">Classique</span></div><div id="uiSet" class="uig"></div></div>
     <div class="set" style="display:block" id="thBlock"><div>Couleur du site <span class="note" id="thName">Sang toxique</span></div><p class="note" id="thLock" style="margin:6px 0 0" hidden>Les couleurs viennent du thème choisi. Reprends le thème Classique pour choisir une couleur.</p><div id="thSet" class="thg"></div></div>
@@ -547,16 +555,17 @@ nav button.nw{position:relative}nav button.nw::after{content:"";position:absolut
     <div class="set"><div>Moins d'animations<div class="note">Plus fluide sur les téléphones lents</div></div><button class="tgl" id="calmSet" role="switch" aria-checked="false" aria-label="Moins d'animations"></button></div>
     <div class="set"><div>Onglet à l'ouverture du site</div><select id="homeSet" aria-label="Onglet à l'ouverture du site"></select></div>
   </div>
-  <div class="card">
+  <div class="card" data-sp="jeu">
     <h3 class="sgh"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Gamepasses</h3>
+    <p class="note" style="margin:0 0 12px">Coche les gamepasses que tu as dans le jeu : le site en tient compte dans ses calculs.</p>
     <div class="gp" id="gpSet"></div>
   </div>
-  <div class="card faq">
+  <div class="card faq" data-sp="aide">
     <h3 class="sgh"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.5v.1"/></svg>Aide</h3>
     <div class="srow" style="margin:0 0 10px"><button class="btn" id="hlpGuide" type="button">Guide du débutant</button><button class="btn" id="hlpTour" type="button">Revoir la visite guidée</button></div>
     <div id="faqBox"></div>
   </div>
-  <div class="card">
+  <div class="card" data-sp="donnees">
     <h3 class="sgh"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>Mes données</h3>
     <div class="set"><div>Revoir l'écran de bienvenue</div><button class="btn" id="reWelcome">Ouvrir</button></div>
     <div class="set"><div>Effacer l'historique</div><button class="btn" id="clrHist">Effacer</button></div>
@@ -1103,6 +1112,49 @@ html[data-ui=dragon] .btn.gold{font-family:'Uncial Antiqua',Georgia,serif;font-w
 html[data-ui=dragon] .chip{border-radius:12px 2px 12px 2px;border-color:rgba(63,154,76,.45);background:#121c14}
 html[data-ui=dragon] .seg{border-radius:12px 2px 12px 2px;border-color:rgba(63,154,76,.45)}html[data-ui=dragon] .seg button.on{background:#1e3a24;color:#ff8c3a}
 html[data-ui=dragon] :is(input[type=number],input[type=text],input[type=search],input[type=url],input[type=email],input[type=password],select,textarea){border-radius:10px 2px 10px 2px;border-color:rgba(63,154,76,.35);background:#08100a}html[data-ui=dragon] :is(input[type=number],input[type=text],input[type=search],input[type=url],input[type=email],input[type=password],select,textarea):focus{outline:none;border-color:#ff8c3a;box-shadow:0 0 0 2px rgba(255,140,58,.25)}
+.avup{width:44px;height:44px;border-radius:50%;border:2px dashed var(--gold2);background:var(--bg);color:var(--gold2);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.avup svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.avup:hover{background:rgba(var(--g2),.1)}
+.avmod{max-width:380px}.avwrap{position:relative;width:min(280px,100%);aspect-ratio:1;margin:0 auto;border-radius:12px;overflow:hidden;background:repeating-conic-gradient(#222 0 25%,#2c2c2c 0 50%) 0 0/20px 20px;touch-action:none}
+.avwrap canvas{display:block;width:100%;height:100%;cursor:grab}.avwrap canvas:active{cursor:grabbing}.avwrap canvas:focus-visible{outline:2px solid var(--gold2);outline-offset:-2px}
+.avmask{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle closest-side,transparent calc(100% - 1px),rgba(0,0,0,.62) 100%)}
+.avmask::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2px var(--gold2)}
+.avctl{display:flex;align-items:center;gap:10px;margin:14px 0 6px}.avctl svg{width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;flex:none}.avctl input{flex:1;accent-color:var(--gold2)}
+.avrow{display:flex;align-items:center;gap:8px}.avpv{margin-left:auto;display:flex;align-items:center;gap:8px}.avpv canvas{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold2);background:var(--bg)}
+.pfb .pfav,.pfb img.pfav{width:44px;height:44px;border-radius:50%;object-fit:cover}
+/* Réglages rangés */
+section[data-v=reglages]{max-width:900px;margin-left:auto;margin-right:auto}
+.stabs{display:flex;gap:6px;margin:12px 0 14px;padding:5px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--card) 92%,transparent);overflow-x:auto;scrollbar-width:none}
+.stabs::-webkit-scrollbar{display:none}
+.stabs button{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:6px 14px;border:0;border-radius:10px;background:none;color:var(--mute);font:inherit;font-weight:600;font-size:14.5px;cursor:pointer;white-space:nowrap}
+.stabs button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stabs button[aria-selected="true"]{background:var(--card2);color:var(--ink);box-shadow:inset 0 -2px 0 var(--gold2)}
+.stabs button:hover{color:var(--ink)}
+section[data-v=reglages] .sgrid{display:block;margin-top:0}
+section[data-v=reglages] .sgrid>.card{margin:0 0 14px}
+section[data-v=reglages] .sgrid>.card:not(.st-on){display:none}
+section[data-v=reglages] .sgrid>.card>.sgh{margin-bottom:14px}
+section[data-v=reglages] .set{padding:14px 0;align-items:center}
+section[data-v=reglages] .set:last-child{border-bottom:0}
+section[data-v=reglages] .set>div:first-child{flex:1;min-width:180px;font-weight:600}
+section[data-v=reglages] .set>div:first-child .note{font-weight:400;margin-top:2px}
+section[data-v=reglages] .set>select{width:auto;min-width:220px}
+section[data-v=reglages] .thg{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.acl{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;align-items:start}
+.acside{display:flex;flex-direction:column;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.acside .me{margin:0}.acside .mst{grid-template-columns:1fr 1fr;margin:0}
+.acbt{display:grid;gap:8px}.acbt .btn{width:100%}
+.acform{display:flex;flex-direction:column;gap:14px}
+.acform .pff{margin:0}
+.fld{display:flex;flex-direction:column;gap:6px;margin:0;font-weight:600;font-size:14px}
+.fld small{font-weight:400;display:inline}.fldt{font-weight:600;font-size:14px}
+.fld textarea{min-height:84px}
+.acform .pcg,.acform .avg{margin:0}
+.pcg .pc0{width:30px;height:30px;padding:0;border-radius:50%;background:linear-gradient(135deg,transparent 45%,var(--mark) 45% 55%,transparent 55%),var(--bg)}
+.avg .avd{width:44px;height:44px;padding:2px;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.avg .avd img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.avg .avd svg{width:22px;height:22px;fill:none;stroke:var(--mute);stroke-width:1.8}
+.acsv{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:720px){.acl{grid-template-columns:1fr}.acbt{grid-template-columns:1fr}.stabs button{flex:0 0 auto;padding:6px 12px;font-size:13.5px}section[data-v=reglages] .set>select{min-width:0;width:100%}}
 /* fluidité */
 section[data-v]>.card,section[data-v]>.grid>.card,.grl>.grc,#pList>.pl,.cxl>*{content-visibility:auto;contain-intrinsic-size:auto 320px}
 #pList>.pl{contain-intrinsic-size:auto 90px}
@@ -1136,6 +1188,13 @@ html.calm section[data-v].on{animation:none}
 <div class="ov" id="tmM" role="dialog" aria-modal="true" aria-labelledby="tmT"><div class="modal" style="max-width:460px"><h2 id="tmT" style="margin:0 0 10px">Message de l'équipe</h2><div id="tmList"></div><div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="btn gold" id="tmOk" type="button">J'ai lu</button></div></div></div>
 <div class="ov" id="gdM" role="dialog" aria-modal="true" aria-labelledby="gdT"><div class="modal" style="max-width:560px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 id="gdT" style="margin:0">Guide du débutant</h2><button class="xbtn" id="gdClose" type="button" aria-label="Fermer">×</button></div><p class="note" style="margin:6px 0 12px">Les étapes pour bien progresser avec le site.</p><ol class="gdl" id="gdList"></ol></div></div>
 <div id="tour" hidden><div class="tourbg"></div><div id="tourHl" hidden></div><div id="tourBox" role="dialog" aria-modal="true" aria-labelledby="tourT"><span class="note" id="tourN"></span><h3 id="tourT"></h3><p id="tourP"></p><div class="tourb"><button class="lnk" id="tourSkip" type="button">Passer</button><span></span><button class="btn" id="tourPrev" type="button">Retour</button><button class="btn gold" id="tourNext" type="button">Suivant</button></div></div></div>
+<input type="file" id="avFile" accept="image/*" hidden>
+<div class="ov" id="avM" role="dialog" aria-modal="true" aria-labelledby="avT"><div class="modal avmod"><h2 id="avT" style="margin:0 0 4px">Ajuste ton avatar</h2><p class="note" style="margin:0 0 12px">Fais glisser l'image pour la placer dans le rond, et règle le zoom.</p>
+ <div class="avwrap"><canvas id="avCv" width="280" height="280" tabindex="0" aria-label="Image à ajuster : glisse pour déplacer, flèches du clavier aussi"></canvas><div class="avmask" aria-hidden="true"></div></div>
+ <div class="avctl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4M8.5 11h5"/></svg><input type="range" id="avZ" min="1" max="4" step="0.01" value="1" aria-label="Zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4M8.5 11h5M11 8.5v5"/></svg></div>
+ <div class="avrow"><button class="btn" id="avRot" type="button">Tourner</button><button class="btn" id="avReset" type="button">Recentrer</button><span class="avpv"><canvas id="avPv" width="64" height="64" aria-label="Aperçu"></canvas><span class="note">Aperçu</span></span></div>
+ <p class="note" id="avMsg" role="status" style="margin:8px 0 0;min-height:1.2em"></p>
+ <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px"><button class="btn" id="avCancel" type="button">Annuler</button><button class="btn gold" id="avOk" type="button">Utiliser cette image</button></div></div></div>
 <div class="ov" id="cdM" role="dialog" aria-modal="true" aria-labelledby="cdT"><div class="modal cdm"><h2 id="cdT" style="margin:0 0 6px">Importer un code de build</h2><p class="note" style="margin:0 0 10px">Colle le code qu'on t'a envoyé. Il commence par EVR. Le build ouvert sera remplacé par celui du code.</p><textarea id="cdText" aria-label="Code de build" placeholder="EVR1.…" spellcheck="false"></textarea><p class="note" id="cdMsg" role="status" style="color:var(--mark);min-height:1.2em;margin:6px 0"></p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" type="button" id="cdCancel">Annuler</button><button class="btn gold" type="button" id="cdOk">Importer</button></div></div></div>
 <div class="ov" id="pfile" role="dialog" aria-modal="true" aria-labelledby="pfiT"><div class="modal det" style="max-width:720px"><div class="dhd"><h2 id="pfiT">Fiche du joueur</h2><button class="dcl" id="pfiClose" aria-label="Fermer">×</button></div><div class="dbd" id="pfBox"></div></div></div>
 <div class="ov" id="bedit" role="dialog" aria-modal="true" aria-labelledby="beT"><div class="modal det" style="max-width:640px"><div class="dhd"><h2 id="beT">Modifier le build</h2><button class="dcl" id="beClose" aria-label="Fermer">×</button></div><div class="dbd" id="beBox"></div></div></div>
@@ -1750,7 +1809,7 @@ let VOTES={counts:{},mine:new Set()};const NAMES={};let namesBusy=false;
 const toast=m=>{let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.append(t)}t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,3500)};
 async function needNames(ids){const miss=[...new Set(ids.filter(i=>i&&!(i in NAMES)))];if(!miss.length||namesBusy||!API())return;namesBusy=true;
  try{const r=await API().names(miss);miss.forEach(i=>NAMES[i]=r[i]||{name:'',avatar:''})}catch(e){miss.forEach(i=>NAMES[i]={name:'',avatar:''})}namesBusy=false;renderPlayers();renderAdmin2()}
-const avImg=(n,c='')=>{const k=n?.avatarKey&&avSrc(n.avatarKey),st=n?.color?` style="box-shadow:0 0 0 2px ${n.color}"`:'';return k?`<img loading="lazy" decoding="async" src="${k}" alt="" class="k${n.avatarKey[0]==='b'?' kb':''} ${c}"${st}>`:n?.avatar?`<img loading="lazy" decoding="async" src="${esc(n.avatar)}" alt="" class="${c}"${st}>`:`<span class="av ${c}"${st}></span>`};
+const avImg=(n,c='')=>{const up=n?.avatarKey&&avUp(n.avatarKey,n),k=up||n?.avatarKey&&avSrc(n.avatarKey),st=n?.color?` style="box-shadow:0 0 0 2px ${n.color}"`:'';return k?`<img loading="lazy" decoding="async" src="${k}" alt="" class="k${n.avatarKey[0]==='b'||up?' kb':''} ${c}"${st}>`:n?.avatar?`<img loading="lazy" decoding="async" src="${esc(n.avatar)}" alt="" class="${c}"${st}>`:`<span class="av ${c}"${st}></span>`};
 const authorChip=b=>{if(!b.by)return '';const n=NAMES[b.by];return `<button class="au" data-prof="${esc(b.by)}" title="Voir son profil">${avImg(n)}<b>${esc(n?.name||'Joueur')}</b></button> · `};
 const THUMB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2.3l-1.4 6A2 2 0 0 1 17.6 20H7"/></svg>';
 const voteBtn=id=>API()?`<button class="vote${VOTES.mine.has(id)?' on':''}" data-vote="${esc(id)}" aria-pressed="${VOTES.mine.has(id)}" aria-label="J'aime ce build">${THUMB}<span>${VOTES.counts[id]||0}</span></button>`:'';
@@ -2010,8 +2069,10 @@ async function initAdmin(db){const u=await window.claude?.use?.('user').catch(()
  try{db.collection('adminlog').orderBy('t','desc').limit(60).onSnapshot(sn=>{logs=sn.docs.map(d=>{const x=d.data();return{by:String(x.by||''),what:String(x.what||''),t:Number(x.t)||0}});renderAdmin()},()=>{})}catch(e){}
  renderAdmin();if(S.tab==='admin')loadAdmin2();else (window.requestIdleCallback||setTimeout)(loadAdmin2,{timeout:4000})}
 /* ---------- Mise à jour 4 : onglet Réglages ---------- */
-var CHANGES_V=25;
+var CHANGES_V=27;
 const CHANGES=[
+ [27,'Avatar importé',['Dans Réglages > Compte, le bouton + permet d\'importer ta propre image comme avatar.','Ajuste l\'image avant de l\'utiliser : glisse-la dans le rond, zoome et tourne-la, avec un aperçu en direct.','Admin : retirer l\'image d\'un joueur depuis sa fiche si elle n\'est pas correcte.']],
+ [26,'Réglages mieux rangés',['Les réglages sont rangés en onglets : Compte, Apparence, Gamepasses, Appli, Aide et Données.','Plus de trous ni de décalages entre les cartes : chaque partie prend toute la largeur.','Mon compte : ton résumé à gauche, ton profil à modifier à droite, avec des champs bien alignés.']],
  [25,'Thèmes complets du site',['Nouveau choix « Thème du site » dans Réglages : tout le site change de look, pas seulement les couleurs.','14 thèmes : Classique, Dark Skull, Château royal, Donjon, Antre du dragon, Vampire, Cimetière zombie, Royaume de glace, Enfer, Forêt elfique, Taverne, Pixel, Néon et Halloween.','Chaque thème a sa police de titres, ses cadres, ses boutons, ses champs, son fond et ses séparateurs.','12 nouvelles couleurs pour le thème Classique : Argent, Bronze, Cuivre, Rubis, Saphir, Améthyste, Topaze, Jade, Citron, Cerise, Corail et Minuit.']],
  [24,'Site plus rapide et plus fluide',['Le défilement est plus fluide, surtout sur téléphone : les effets de flou coûteux derrière les cartes sont retirés, sans changer le rendu.','Taper dans Mon build est deux fois plus fluide sur téléphone, et les onglets s\'ouvrent plus vite avec un petit fondu (coupé si tu as choisi « Moins d\'animations »).','Au démarrage, le site s\'affiche d\'abord puis prépare le reste petit à petit, sans bloquer l\'écran.','Les mises à jour en direct (j\'aime, commentaires, sondages…) sont regroupées pour éviter les ralentissements.','Le site s\'affiche plus vite : la police ne bloque plus l\'affichage, et le Codex, l\'éditeur de publication et les données du panel se préparent en arrière-plan.','Les longues listes (joueurs, Codex, commentaires, journal) ne dessinent que ce qui est à l\'écran.','Les nombres, les dates et la traduction anglaise sont calculés plus vite, et la sauvegarde locale est regroupée.']],
  [23,'Mise à jour 23 : notifications et outils',['Notifications : une cloche en haut te prévient des commentaires, réponses, j\'aime, abonnés et nouveaux builds des joueurs que tu suis.','Image du build : télécharge une carte image de ton build à poster sur Discord.','Raid : la carte « Meilleur raid pour toi » montre le raid qui rapporte le plus de Marques et de cores par heure avec ton build.','Mon build : ta progression de DPS boss en courbe, à chaque enregistrement.','Guide du débutant sur l\'Accueil, et une visite guidée du site au premier passage.','Admin : corbeille des builds (30 jours), joueurs muets, build épinglé et messages de l\'équipe aux joueurs.','Correctif : le journal des actions des admins enregistre de nouveau toutes les actions.']],
@@ -2074,18 +2135,18 @@ function renderPrefs(){const t=TH[PREF.theme]?PREF.theme:'',u=UI.some(x=>x[0]&&x
 async function renderAccount(){const box=$('acBox'),a=API();if(!a){box.innerHTML='<p class="note">La connexion n\'est pas disponible.</p>';return}await a.ready;
  if(!a.me){box.innerHTML='<p style="margin:4px 0 12px">Connecte-toi pour publier, voter, commenter et retrouver tes builds sur tous tes appareils. Tout le reste du site marche sans compte.</p><button class="btn gold" id="acLogin" type="button">Se connecter</button>';$('acLogin').onclick=()=>a.login();return}
  const me=a.me,mine=pubs.filter(x=>x.b.by===me.id),likes=mine.reduce((t,x)=>t+(VOTES.counts[x.id]||0),0);
- box.innerHTML=`<div class="me">${avImg(me)}<div><b>${esc(me.name||'Joueur')}</b><span class="note">${me.roblox?'Roblox : '+esc(me.roblox):'Pseudo Roblox non renseigné'}</span></div></div>
+ box.innerHTML=`<div class="acl"><div class="acside"><div class="me">${avImg(me)}<div><b>${esc(me.name||'Joueur')}</b><span class="note">${me.roblox?'Roblox : '+esc(me.roblox):'Pseudo Roblox non renseigné'}</span></div></div>
  <div class="mst"><div><b>${mine.length}</b><span>Builds publiés</span></div><div><b>${likes}</b><span>J'aime reçus</span></div><div><b id="acCm">…</b><span>Commentaires</span></div><div><b>${S.myBuilds.length}</b><span>Mes builds</span></div></div>
- ${a.banned?'<p class="note" style="color:var(--mark)">Ton compte est banni : tu ne peux plus changer ton profil.</p>':''}
+ <div class="acbt"><button class="btn" id="acProf" type="button">Voir mon profil</button><button class="btn ghost" id="acOut" type="button">Se déconnecter</button></div></div>
+ <div class="acform">${a.banned?'<p class="note" style="color:var(--mark);margin:0 0 10px">Ton compte est banni : tu ne peux plus changer ton profil.</p>':''}
  <div class="pff"><label>Pseudo affiché<input type="text" id="acNick" maxlength="24" value="${esc(me.nick||'')}" placeholder="${esc(me.discordName||me.name||'')}"${a.banned?' disabled':''}></label><label>Pseudo Roblox<input type="text" id="acRbx" maxlength="20" value="${esc(me.roblox||'')}" placeholder="Ex. : EvilReborn_123"${a.banned?' disabled':''}></label></div>
- <label style="margin-top:10px">Bio <small class="note">(160 caractères max)</small><textarea id="acBio" rows="2" maxlength="160" placeholder="ex. Joueur Deagle, je fais le raid 5 tous les jours"${a.banned?' disabled':''}>${esc(me.bio||'')}</textarea></label>
- <div style="margin-top:10px"><span class="note">Couleur du pseudo</span><div class="pcg" id="acCol"><button type="button" class="pc0" data-pc="" aria-pressed="${!me.color}">Aucune</button>${PCOL.map(c=>`<button type="button" style="--c:${c}" data-pc="${c}" aria-pressed="${me.color===c}" aria-label="Couleur ${c}"></button>`).join('')}</div></div>
- <div style="margin-top:10px"><span class="note">Avatar</span><div class="avg" id="acAv"><button type="button" class="avd" data-ak="" aria-pressed="${!me.avatarKey}">${me.avatar?'Avatar Discord':'Aucun'}</button>${AVK.map(k=>`<button type="button" data-ak="${k[0]}" aria-pressed="${me.avatarKey===k[0]}" aria-label="Avatar ${k[0]}"><img loading="lazy" decoding="async" src="${k[1]}" alt="" loading="lazy" decoding="async"${k[0][0]==='b'?' class="kb"':''}></button>`).join('')}</div></div>
- <p class="note" id="acMsg" role="status" style="margin:8px 0 0"></p>
- <div class="srow"><button class="btn gold" id="acSave" type="button"${a.banned?' disabled':''}>Enregistrer</button><button class="btn" id="acProf" type="button">Voir mon profil</button><button class="btn ghost" id="acOut" type="button">Se déconnecter</button></div>`;
+ <label class="fld"><span class="fldt">Bio <small class="note">· 160 caractères max</small></span><textarea id="acBio" rows="3" maxlength="160" placeholder="ex. Joueur Deagle, je fais le raid 5 tous les jours"${a.banned?' disabled':''}>${esc(me.bio||'')}</textarea></label>
+ <div class="fld"><span class="fldt">Couleur du pseudo</span><div class="pcg" id="acCol"><button type="button" class="pc0" data-pc="" aria-pressed="${!me.color}" aria-label="Aucune couleur" title="Aucune couleur"></button>${PCOL.map(c=>`<button type="button" style="--c:${c}" data-pc="${c}" aria-pressed="${me.color===c}" aria-label="Couleur ${c}"></button>`).join('')}</div></div>
+ <div class="fld"><span class="fldt">Avatar <small class="note">· importe ta propre image avec le bouton +</small></span><div class="avg" id="acAv"><button type="button" class="avup" id="acUp" aria-label="Importer une image" title="Importer une image"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>${(me.avatarKey||'').startsWith('up:')?`<button type="button" data-ak="${esc(me.avatarKey)}" aria-pressed="true" aria-label="Ton image" title="Ton image"><img src="${avUp(me.avatarKey,me)}" alt="" class="kb"></button>`:''}<button type="button" class="avd" data-ak="" aria-pressed="${!me.avatarKey}" aria-label="${me.avatar?'Avatar Discord':'Aucun avatar'}" title="${me.avatar?'Avatar Discord':'Aucun avatar'}">${me.avatar?`<img src="${esc(me.avatar)}" alt="">`:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.4-7 8-7s7 2.5 8 7"/></svg>'}</button>${AVK.map(k=>`<button type="button" data-ak="${k[0]}" aria-pressed="${me.avatarKey===k[0]}" aria-label="Avatar ${k[0]}"><img loading="lazy" decoding="async" src="${k[1]}" alt="" loading="lazy" decoding="async"${k[0][0]==='b'?' class="kb"':''}></button>`).join('')}</div></div>
+ <div class="acsv"><button class="btn gold" id="acSave" type="button"${a.banned?' disabled':''}>Enregistrer le profil</button><p class="note" id="acMsg" role="status" style="margin:0"></p></div></div></div>`;
  a.myCommentCount().then(n=>{const e=$('acCm');if(e)e.textContent=n}).catch(()=>{const e=$('acCm');if(e)e.textContent='–'});
  $('acProf').onclick=()=>openProfile(me.id);
- ['acCol','acAv'].forEach(id=>$(id).addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===t))}));
+ ['acCol','acAv'].forEach(id=>$(id).addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.id==='acUp')return;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===t))}));
  $('acOut').onclick=async e=>{e.currentTarget.disabled=true;await window.EVR_logout?.()};
  $('acSave').onclick=async e=>{const n=$('acNick').value.trim(),r=$('acRbx').value.trim(),m=$('acMsg');
   if(n&&(n.length<2||/[<>]/.test(n))){m.textContent='Ton pseudo doit faire entre 2 et 24 caractères, sans < ni >.';return}
@@ -2322,11 +2383,13 @@ async function openPfile(uid){const a=API();if(!a||!ADMIN)return;loadCmc([uid]);
   ${ban?`<div class="pfb"><h4>Bannissement</h4><p style="margin:0">${esc(ban.reason||'Sans raison')} · par ${esc(NAMES[ban.by]?.name||'un admin')} le ${esc(fdt(ban.t,{day:'numeric',month:'long'}))} · ${esc(banEnd(ban))}</p></div>`:''}
   ${!isAdm&&a.perm('ban')?`<div class="pfb"><h4>${active?'Modifier le bannissement':'Bannir ce joueur'}</h4><div class="srow" style="margin:0"><input type="text" id="pfR" placeholder="Raison (facultatif)" maxlength="120" style="flex:1;min-width:160px" value="${esc(ban?.reason||'')}"><select id="pfD" aria-label="Durée" style="width:auto">${BAN_D.map(d=>`<option value="${d[0]}">${d[1]}</option>`).join('')}</select><button class="btn" id="pfBan" style="color:var(--mark)" type="button">${active?'Changer':'Bannir'}</button>${active?'<button class="btn" id="pfUnban" type="button">Débannir</button>':''}</div></div>`:''}
   ${!isAdm&&a.perm('ban')?`<div class="pfb"><h4>Rendre muet</h4>${mu?`<p style="margin:0 0 8px"><b style="color:var(--mark)">Muet</b> jusqu'au ${esc(fdt(mu.until,{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}))}${mu.reason?' · '+esc(mu.reason):''} <button class="lnk" data-unmu="${esc(uid)}" type="button">Rendre la parole</button></p>`:''}<div class="srow" style="margin:0"><select id="pfMuD" aria-label="Durée" style="width:auto"><option value="1">1 heure</option><option value="24" selected>24 heures</option><option value="72">3 jours</option><option value="168">7 jours</option><option value="720">30 jours</option></select><input type="text" id="pfMuR" placeholder="Raison (facultatif)" maxlength="200" style="flex:1;min-width:140px"><button class="btn" id="pfMute" type="button">${mu?'Changer':'Rendre muet'}</button></div></div>`:''}
+  ${!isAdm&&a.perm('ban')&&(n.avatarKey||'').startsWith('up:')?`<div class="pfb"><h4>Avatar importé</h4><div class="srow" style="margin:0">${avImg(n,'pfav')}<span class="note" style="flex:1">Ce joueur a importé sa propre image.</span><button class="btn" id="pfAvClr" type="button">Retirer l'image</button></div></div>`:''}
   ${!isAdm?`<div class="pfb"><h4>Envoyer un message</h4><textarea id="pfMsg" rows="2" maxlength="500" placeholder="Le joueur le verra dans ses notifications et dans une fenêtre à sa prochaine visite." style="width:100%"></textarea><div class="srow" style="margin:6px 0 0"><button class="btn" id="pfMsgGo" type="button">Envoyer</button></div></div>`:''}
   ${wns&&a.perm('ban')?`<div class="pfb wnl"><h4>Avertissements (${wns.length})</h4>${wns.map(w=>`<div class="ar"><div><span class="note">${esc(fdt(w.t,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))} · par ${esc(NAMES[w.author]?.name||'un admin')}${w.seen?' · lu':' · pas encore lu'}</span><p>${esc(w.reason)}</p></div><button class="lnk d" data-wdel="${w.id}" type="button">Retirer</button></div>`).join('')}${isAdm?'':`<div class="srow" style="margin:${wns.length?'8px':'0'} 0 0"><input type="text" id="pfW" placeholder="Raison de l'avertissement" maxlength="200" style="flex:1;min-width:160px"><button class="btn" id="pfWarn" type="button">Avertir</button></div><p class="note" style="margin:6px 0 0">Le joueur voit l'avertissement à sa prochaine visite.</p>`}</div>`:''}
   <div class="pfb"><h4>Builds publiés (${l.length})</h4>${l.length?l.map(x=>`<div class="ar"><div><b>${esc(bName(x.b))}</b> <span class="note">· ${big(dps(x.b).boss)} · ${VOTES.counts[x.id]||0} j'aime${x.reports?` · <span style="color:var(--mark)">${x.reports} signalement${x.reports>1?'s':''}</span>`:''}</span></div><div class="acts"><button class="lnk" data-open-b="${esc(x.id)}" type="button">Voir</button>${a.perm('builds_edit')?`<button class="lnk" data-bedit="${esc(x.id)}" type="button">Modifier</button>`:''}</div></div>`).join(''):'<p class="note" style="margin:0">Aucun build.</p>'}</div>
   <div class="pfb"><h4>Derniers commentaires (${cms.length})</h4>${cms.length?cms.slice(0,30).map(c=>{const p=pubs.find(x=>x.id===c.build_id);return `<div class="ar"><div><span class="note">${esc(fdt(c.t,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}${p?' · sur '+esc(bName(p.b)):''}</span><p>${esc(c.text)}</p></div>${a.perm('reports')||a.perm('builds_delete')?`<button class="lnk d" data-pfcd="${c.id}" type="button">Supprimer</button>`:''}</div>`}).join(''):'<p class="note" style="margin:0">Aucun commentaire.</p>'}</div>`;
  const bb=$('pfBan');if(bb)bb.onclick=()=>twoStep(bb,async()=>{const d=+$('pfD').value;try{await a.ban(uid,$('pfR').value.trim(),n.name||'Joueur',d?new Date(Date.now()+d*864e5).toISOString():null,BAN_D.find(x=>x[0]===d)?.[2]);toast('Joueur banni '+BAN_D.find(x=>x[0]===d)[2]+'.');loadAdmin2?.();openPfile(uid)}catch(e){toast('Bannissement impossible.')}});
+ const avb=$('pfAvClr');if(avb)avb.onclick=()=>twoStep(avb,async()=>{try{await a.clearAvatar(uid,n.name);if(NAMES[uid])NAMES[uid].avatarKey='';toast('Image retirée.');openPfile(uid);renderPlayers()}catch(e){toast('Action impossible.')}});
  const mb=$('pfMute');if(mb)mb.onclick=async()=>{mb.disabled=true;try{await a.mute(uid,+$('pfMuD').value,$('pfMuR').value.trim(),n.name||'Joueur');toast('Joueur rendu muet.');loadMutes();openPfile(uid)}catch(e){toast('Action impossible.');mb.disabled=false}};
  const sb2=$('pfMsgGo');if(sb2)sb2.onclick=async()=>{const t=$('pfMsg').value.trim();if(t.length<2){toast('Écris ton message.');return}sb2.disabled=true;try{await a.teamMsg(uid,t);$('pfMsg').value='';toast('Message envoyé.')}catch(e){toast('Envoi impossible.')}sb2.disabled=false};
  const wb=$('pfWarn');if(wb)wb.onclick=async()=>{const r=$('pfW').value.trim();if(r.length<2){toast('Écris la raison de l\'avertissement.');return}wb.disabled=true;try{await a.warn(uid,r,n.name||'Joueur');toast('Avertissement envoyé.');openPfile(uid)}catch(e){toast('Avertissement impossible.');wb.disabled=false}};
@@ -2552,6 +2615,48 @@ function initPwa(){$('inBtn').onclick=async()=>{if(!instEv)return;instEv.prompt(
  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}
 function initV9(){initLfg();initPolls();initMaint();initWords();initRestore();initPwa();checkWarn();$('taD').onchange=loadTop;$('wnOk').onclick=async()=>{$('wnM').classList.remove('on');try{await API()?.seeWarnings()}catch(e){}};
  const a=API();if(a){a.on('warnings',()=>{if(pfileUid)openPfile(pfileUid);checkWarn()});a.ready.then(()=>setTimeout(()=>{if(ADMIN){loadTop();loadWords();renderPollAdm()}renderMaint()},1500))}}
+
+/* onglets des réglages */
+let ST='compte';try{ST=localStorage.getItem('evr.stab')||'compte'}catch(e){}
+function showSt(k){if(!document.querySelector(`[data-sp="${k}"]`))k='compte';ST=k;try{localStorage.setItem('evr.stab',k)}catch(e){}
+ document.querySelectorAll('#sTabs [data-st]').forEach(b=>{const on=b.dataset.st===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+ document.querySelectorAll('section[data-v=reglages] [data-sp]').forEach(c=>c.classList.toggle('st-on',c.dataset.sp===k))}
+$('sTabs').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b){showSt(b.dataset.st);b.scrollIntoView({block:'nearest',inline:'nearest'})}});
+$('sTabs').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const L=[...$('sTabs').querySelectorAll('[data-st]')],i=L.findIndex(b=>b.dataset.st===ST),n=L[(i+(e.key==='ArrowRight'?1:L.length-1))%L.length];showSt(n.dataset.st);n.focus()});
+showSt(ST);
+/* ---------- Avatar importé ---------- */
+const LOCAV={};
+const avUp=(k,n)=>{if(!k||!k.startsWith('up:')||!n?.uid)return '';return LOCAV[n.uid+k]||API()?.avatarUrl?.(n.uid,k)||''};
+const AVC={img:null,w:0,h:0,z:1,x:0,y:0,r:0},AVS=280;
+function avBase(){const sw=AVC.r%2?AVC.h:AVC.w,sh=AVC.r%2?AVC.w:AVC.h;return Math.max(AVS/sw,AVS/sh)}
+function avClamp(){const b=avBase()*AVC.z,sw=(AVC.r%2?AVC.h:AVC.w)*b,sh=(AVC.r%2?AVC.w:AVC.h)*b,mx=Math.max(0,(sw-AVS)/2),my=Math.max(0,(sh-AVS)/2);AVC.x=Math.max(-mx,Math.min(mx,AVC.x));AVC.y=Math.max(-my,Math.min(my,AVC.y))}
+function avDraw(ctx,S){const k=S/AVS,b=avBase()*AVC.z*k;ctx.clearRect(0,0,S,S);ctx.save();ctx.translate(S/2+AVC.x*k,S/2+AVC.y*k);ctx.rotate(AVC.r*Math.PI/2);ctx.drawImage(AVC.img,-AVC.w*b/2,-AVC.h*b/2,AVC.w*b,AVC.h*b);ctx.restore()}
+function avRender(){const c=$('avCv');if(!AVC.img)return;avClamp();avDraw(c.getContext('2d'),c.width/ (window.devicePixelRatio>1?1:1));const pv=$('avPv').getContext('2d');avDraw(pv,64)}
+async function avOpen(file){const m=$('avMsg');m.textContent='';if(!file)return;
+ if(!/^image\//.test(file.type)){toast('Choisis une image (JPG, PNG, WEBP ou GIF).');return}if(file.size>15e6){toast('Image trop lourde : 15 Mo au maximum.');return}
+ const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{AVC.img=im;AVC.w=im.naturalWidth;AVC.h=im.naturalHeight;AVC.z=1;AVC.x=0;AVC.y=0;AVC.r=0;$('avZ').value=1;$('avM').classList.add('on');requestAnimationFrame(avRender)};
+ im.onerror=()=>toast('Cette image ne peut pas être lue. Essaie en JPG ou PNG.');im.src=u}
+function initAvatarUp(){
+ const c=$('avCv');let drag=null;
+ c.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,ox:AVC.x,oy:AVC.y};c.setPointerCapture(e.pointerId)});
+ c.addEventListener('pointermove',e=>{if(!drag)return;const k=AVS/c.getBoundingClientRect().width;AVC.x=drag.ox+(e.clientX-drag.x)*k;AVC.y=drag.oy+(e.clientY-drag.y)*k;avRender()});
+ ['pointerup','pointercancel'].forEach(ev=>c.addEventListener(ev,()=>drag=null));
+ c.addEventListener('wheel',e=>{e.preventDefault();AVC.z=Math.max(1,Math.min(4,AVC.z*(e.deltaY<0?1.08:1/1.08)));$('avZ').value=AVC.z;avRender()},{passive:false});
+ c.addEventListener('keydown',e=>{const d={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key];if(d){e.preventDefault();AVC.x+=d[0];AVC.y+=d[1];avRender()}});
+ $('avZ').oninput=e=>{AVC.z=+e.target.value;avRender()};
+ $('avRot').onclick=()=>{AVC.r=(AVC.r+1)%4;AVC.x=0;AVC.y=0;avRender()};
+ $('avReset').onclick=()=>{AVC.z=1;AVC.x=0;AVC.y=0;AVC.r=0;$('avZ').value=1;avRender()};
+ $('avM').addEventListener('click',e=>{if(e.target.id==='avM'||e.target.id==='avCancel')$('avM').classList.remove('on')});
+ $('avFile').onchange=e=>{avOpen(e.target.files[0]);e.target.value=''};
+ $('avOk').onclick=async e=>{const b=e.currentTarget,a=API(),m=$('avMsg');if(!a?.me){toast('Connecte-toi d\'abord.');return}b.disabled=true;m.textContent='Envoi de l\'image…';
+  try{const out=document.createElement('canvas');out.width=out.height=256;avDraw(out.getContext('2d'),256);
+   let bl=await new Promise(r=>out.toBlob(r,'image/webp',.86));if(!bl||bl.type!=='image/webp')bl=await new Promise(r=>out.toBlob(r,'image/jpeg',.88));
+   const key=await a.uploadAvatar(bl);LOCAV[a.me.id+key]=URL.createObjectURL(bl);
+   await a.saveProfile($('acNick').value,$('acRbx').value,{bio:$('acBio').value,color:$('acCol').querySelector('[aria-pressed="true"]')?.dataset.pc||'',avatarKey:key});
+   NAMES[a.me.id]=Object.assign(NAMES[a.me.id]||{},{avatarKey:key,uid:a.me.id});$('avM').classList.remove('on');toast('Avatar importé et enregistré.');renderAccount();renderPlayers()}
+  catch(err){m.textContent=/mime|type/i.test(err?.message||'')?'Ce format n\'est pas accepté.':/size|large/i.test(err?.message||'')?'Image trop lourde.':/policy|security|banned/i.test(err?.message||'')?'Envoi refusé (compte banni ou réglages Supabase à faire).':'Envoi impossible. Vérifie ta connexion et réessaie.'}
+  b.disabled=false};
+ document.addEventListener('click',e=>{const t=e.target.closest('#acUp');if(t)$('avFile').click()})}
 /* ---------- Mise à jour 10 ---------- */
 const T10=x=>window.EVR_LANG==='en'&&window.EVR_tr?EVR_tr(x):x;
 const ago=t=>{const s=(Date.now()-Date.parse(t))/1000;return s<60?'à l\'instant':s<3600?`il y a ${Math.floor(s/60)} min`:s<86400?`il y a ${Math.floor(s/3600)} h`:`il y a ${Math.floor(s/86400)} j`};
@@ -2668,7 +2773,7 @@ function tourShow(){const st=TOUR[tourI],el=st[0]&&document.querySelector(st[0])
  $('tourNext').focus()}
 function tourStart(){tourI=0;$('tour').hidden=false;tourShow();requestAnimationFrame(tourShow)}
 function tourEnd(){$('tour').hidden=true;try{localStorage.setItem('evr.tour','1')}catch(e){}}
-function initV10(){initNts();initAdm10();
+function initV10(){initNts();initAdm10();initAvatarUp();
  $('gdOpen').onclick=openGuide;$('gdHide').onclick=()=>{$('gdCard').hidden=true;try{localStorage.setItem('evr.gdHide','1')}catch(e){}};try{if(localStorage.getItem('evr.gdHide'))$('gdCard').hidden=true}catch(e){}
  $('gdM').addEventListener('click',e=>{if(e.target.id==='gdM'||e.target.id==='gdClose')$('gdM').classList.remove('on');const g=e.target.closest('[data-gdgo]');if(g){$('gdM').classList.remove('on');go(g.dataset.gdgo);scrollTo({top:0,behavior:'smooth'})}});
  $('hlpGuide').onclick=openGuide;$('hlpTour').onclick=()=>{go('accueil');setTimeout(tourStart,250)};
