@@ -111,6 +111,7 @@ h2{font-size:28px;margin-bottom:6px}h3{font-size:18px;margin-bottom:12px}
   <div class="hero">
     <div class="card">
       <h3 class="sgh"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Communauté</h3>
+      <div class="hon"><span class="ondot"></span><span id="hOnline">… personnes sur le site en ce moment</span><button class="lnk" type="button" id="hChat">Ouvrir le chat</button></div>
       <div id="dcBox"><p class="note">Chargement…</p></div>
       <h3 style="margin:18px 0 0">Nouveautés du site</h3>
       <div id="chgBox"></div>
@@ -1121,6 +1122,56 @@ html[data-ui=dragon] :is(input[type=number],input[type=text],input[type=search],
 .avctl{display:flex;align-items:center;gap:10px;margin:14px 0 6px}.avctl svg{width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;flex:none}.avctl input{flex:1;accent-color:var(--gold2)}
 .avrow{display:flex;align-items:center;gap:8px}.avpv{margin-left:auto;display:flex;align-items:center;gap:8px}.avpv canvas{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold2);background:var(--bg)}
 .pfb .pfav,.pfb img.pfav{width:44px;height:44px;border-radius:50%;object-fit:cover}
+/* Chat du site */
+#prof.on{z-index:90}
+.chbtn{position:fixed;z-index:65;right:16px;bottom:calc(88px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;border:1px solid rgba(var(--g2),.5);background:linear-gradient(var(--gold),var(--gold3));color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 16px rgba(var(--g1),.35)}
+.chbtn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+.chon{position:absolute;left:-6px;bottom:-4px;display:flex;align-items:center;gap:3px;padding:1px 6px 1px 4px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font-size:11px;font-weight:800}
+.chn{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--mark);color:#fff;font-size:11.5px;font-weight:800;line-height:20px;text-align:center}
+.ondot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ddc6a;box-shadow:0 0 6px #3ddc6a;flex:none}
+.chp{position:fixed;z-index:66;right:16px;bottom:calc(152px + env(safe-area-inset-bottom));width:min(390px,calc(100vw - 32px));height:min(560px,calc(100vh - 240px));display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line2,var(--line));border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.6);overflow:hidden}
+.chp[hidden]{display:none}
+.chhd{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 14px;border-bottom:1px solid var(--line)}.chhd>b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.chtabs{display:flex;gap:2px;margin-left:auto;padding:3px;border-radius:10px;background:var(--bg)}.chtabs button{white-space:nowrap;border:0;background:none;color:var(--mute);font:inherit;font-size:13px;font-weight:600;padding:5px 8px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:5px}
+.chtabs button[aria-selected="true"]{background:var(--card2);color:var(--ink)}.chtabs .badge{font-size:11px}
+.chl,.onl{flex:1;overflow-y:auto;padding:10px 12px;overscroll-behavior:contain}
+.chemp{text-align:center;margin:30px 10px}
+.chday{display:flex;align-items:center;gap:8px;margin:8px 0;color:var(--mute);font-size:11.5px}.chday::before,.chday::after{content:"";flex:1;height:1px;background:var(--line)}
+.chm{position:relative;display:flex;gap:9px;padding:5px 26px 5px 0;margin-top:6px}.chm.g{margin-top:0;padding-top:1px}
+.chav{flex:none;width:32px;padding:0;border:0;background:none;cursor:pointer}.chav img,.chav .av{width:32px;height:32px;border-radius:50%;object-fit:cover;display:block;background:var(--card2)}
+.chb{min-width:0;flex:1}.chh{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.chh b{font-size:13.5px}.chh time{font-size:11px;color:var(--mute)}
+.chb p{margin:1px 0 0;font-size:14.5px;line-height:1.4;overflow-wrap:anywhere;white-space:pre-wrap}
+.chm.me .chb p{color:var(--ink)}
+.chteam{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:99px;background:rgba(var(--g2),.15);color:var(--gold2)}
+.chdel{position:absolute;right:0;top:4px;width:22px;height:22px;border:0;border-radius:50%;background:none;color:var(--mute);font-size:16px;line-height:1;cursor:pointer;opacity:0}.chm:hover .chdel,.chdel:focus,.chdel[data-c]{opacity:1}
+@media(hover:none){.chdel{opacity:.6}}
+.chf{display:flex;gap:8px;align-items:center;padding:10px 12px;border-top:1px solid var(--line)}.chf input{flex:1;min-height:42px}.chf .btn{min-height:42px;padding:0 14px}.chf svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.chrules{margin:0;padding:0 12px 10px;font-size:11.5px}
+.onu{display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid var(--line)}
+.onp{display:flex;align-items:center;gap:10px;flex:1;min-width:0;padding:2px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.onp:hover b{text-decoration:underline}
+.onu img,.onu .av{width:32px;height:32px;border-radius:50%;object-fit:cover;background:var(--card2);flex:none}.onp b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn.sm{min-height:32px;padding:0 12px;font-size:13px}
+.chpm{margin-left:auto;border:0;background:none;color:var(--gold2);font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;padding:0;opacity:0}.chm:hover .chpm,.chpm:focus{opacity:1}
+@media(hover:none){.chpm{opacity:.85}}
+.chtabs .chn{position:static;min-width:18px;height:18px;line-height:18px;font-size:10.5px;padding:0 5px}
+.dmbox{flex:1;display:flex;flex-direction:column;min-height:0}.dmbox[hidden]{display:none}
+.dmc{display:flex;align-items:center;gap:10px;width:100%;padding:9px 6px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.dmc:hover{background:var(--card2)}
+.dmc img,.dmc .av,.dmhp img,.dmhp .av{width:38px;height:38px;border-radius:50%;object-fit:cover;background:var(--card2);flex:none}
+.dmci{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.dmct{display:flex;align-items:baseline;gap:6px}.dmct b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.dmct time{font-size:11px;color:var(--mute)}
+.dmcp{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dmc.un .dmcp{color:var(--ink);font-weight:600}
+.dmc .dmcn{position:static;flex:none}
+.dmhint{margin:14px 4px 4px;font-size:12px;text-align:center}
+.dmh{display:flex;align-items:center;gap:6px;padding:8px 12px 8px 6px;border-bottom:1px solid var(--line)}.dmh .xbtn{font-size:22px}
+.dmhp{display:flex;align-items:center;gap:9px;flex:1;min-width:0;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;padding:0;text-align:left}.dmhp img,.dmhp .av{width:32px;height:32px}.dmhp b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dmh .lnk{padding:0;min-height:0;font-size:13px}.dmh .lnk.d{color:var(--mute)}
+.dmblk{margin:8px 12px 0;padding:6px 10px;border-radius:8px;background:rgba(var(--g2),.08);font-size:12.5px}
+.dmm{position:relative;display:flex;align-items:center;gap:4px;margin:4px 0}.dmm.me{flex-direction:row-reverse}
+.dmbb{max-width:78%;padding:7px 11px 5px;border-radius:14px 14px 14px 4px;background:var(--card2);border:1px solid var(--line)}
+.dmm.me .dmbb{border-radius:14px 14px 4px 14px;background:rgba(var(--g2),.16);border-color:rgba(var(--g2),.35)}
+.dmbb p{margin:0;font-size:14.5px;line-height:1.4;overflow-wrap:anywhere;white-space:pre-wrap}.dmt{display:block;margin-top:2px;font-size:10.5px;color:var(--mute);text-align:right}
+.dmm .chdel{position:static;flex:none}.dmm:hover .chdel{opacity:1}
+.hon{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 10px;font-size:14px}.hon .lnk{padding:0;min-height:0;margin-left:auto}
+@media(max-width:620px){.chhd>b{display:none}.chtabs{margin-left:0}#chatX{margin-left:auto}.chp{inset:0;width:auto;height:auto;bottom:0;right:0;border-radius:0;z-index:80}.chbtn{right:12px;width:52px;height:52px}}
 /* Réglages rangés */
 section[data-v=reglages]{max-width:900px;margin-left:auto;margin-right:auto}
 .stabs{display:flex;gap:6px;margin:12px 0 14px;padding:5px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--card) 92%,transparent);overflow-x:auto;scrollbar-width:none}
@@ -1195,6 +1246,16 @@ html.calm section[data-v].on{animation:none}
  <div class="avrow"><button class="btn" id="avRot" type="button">Tourner</button><button class="btn" id="avReset" type="button">Recentrer</button><span class="avpv"><canvas id="avPv" width="64" height="64" aria-label="Aperçu"></canvas><span class="note">Aperçu</span></span></div>
  <p class="note" id="avMsg" role="status" style="margin:8px 0 0;min-height:1.2em"></p>
  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px"><button class="btn" id="avCancel" type="button">Annuler</button><button class="btn gold" id="avOk" type="button">Utiliser cette image</button></div></div></div>
+<button class="chbtn" id="chatBtn" type="button" aria-label="Chat du site" aria-expanded="false" aria-controls="chatP"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="chon"><i class="ondot"></i><span id="chatOn">0</span></span><span class="chn" id="chatN" hidden>0</span></button>
+<div class="chp" id="chatP" hidden role="dialog" aria-label="Chat du site">
+ <div class="chhd"><b>Chat</b><div class="chtabs" role="tablist"><button type="button" role="tab" data-ct="msg" aria-selected="true">Messages</button><button type="button" role="tab" data-ct="dm" aria-selected="false">Privé <span class="chn dmn" id="dmN" hidden>0</span></button><button type="button" role="tab" data-ct="on" aria-selected="false">En ligne <span class="badge" id="chatOnT">0</span></button></div><button class="xbtn" id="chatX" type="button" aria-label="Fermer le chat">×</button></div>
+ <div class="chl" id="chatList" aria-live="polite"><p class="note chemp">Chargement…</p></div>
+ <div class="dmbox" id="dmBox" hidden></div>
+ <div class="onl" id="onList" hidden></div>
+ <p class="note" id="chatMsg" role="status" style="margin:0 12px;color:var(--mark);min-height:0"></p>
+ <div class="chf" id="chatF"></div>
+ <p class="note chrules" id="chatRules">Reste poli : les insultes sont bloquées et l'équipe peut supprimer les messages.</p>
+</div>
 <div class="ov" id="cdM" role="dialog" aria-modal="true" aria-labelledby="cdT"><div class="modal cdm"><h2 id="cdT" style="margin:0 0 6px">Importer un code de build</h2><p class="note" style="margin:0 0 10px">Colle le code qu'on t'a envoyé. Il commence par EVR. Le build ouvert sera remplacé par celui du code.</p><textarea id="cdText" aria-label="Code de build" placeholder="EVR1.…" spellcheck="false"></textarea><p class="note" id="cdMsg" role="status" style="color:var(--mark);min-height:1.2em;margin:6px 0"></p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" type="button" id="cdCancel">Annuler</button><button class="btn gold" type="button" id="cdOk">Importer</button></div></div></div>
 <div class="ov" id="pfile" role="dialog" aria-modal="true" aria-labelledby="pfiT"><div class="modal det" style="max-width:720px"><div class="dhd"><h2 id="pfiT">Fiche du joueur</h2><button class="dcl" id="pfiClose" aria-label="Fermer">×</button></div><div class="dbd" id="pfBox"></div></div></div>
 <div class="ov" id="bedit" role="dialog" aria-modal="true" aria-labelledby="beT"><div class="modal det" style="max-width:640px"><div class="dhd"><h2 id="beT">Modifier le build</h2><button class="dcl" id="beClose" aria-label="Fermer">×</button></div><div class="dbd" id="beBox"></div></div></div>
@@ -1834,7 +1895,7 @@ function renderRank(){const box=$('jRank');if(!box||box.hidden)return;
 let profOpen=null;
 async function openProfile(uid){profOpen=uid;await Promise.all([needNames([uid]),loadCmc([uid])]);const n=NAMES[uid]||{},a=API(),mine=a?.me?.id===uid;
  const l=pubs.filter(x=>x.b.by===uid).sort((x,y)=>dps(y.b).boss-dps(x.b).boss),best=l[0]?dps(l[0].b).boss:0,likes=l.reduce((t,x)=>t+(VOTES.counts[x.id]||0),0);
- $('profBox').innerHTML=`<div class="dhd"><div class="ph">${avImg(n)}<div><h2 id="pfT"${n.color?` style="color:${n.color}"`:''}>${esc(n.name||'Joueur')}</h2><div class="meta">${mine?'C\'est ton profil':'Joueur'}${n.roblox?' · Roblox : '+esc(n.roblox):''}</div></div></div>${badgesHtml(uid)}${mine||!a?'':`<div class="fol"><button class="btn ${following().has(uid)?'':'gold'}" data-follow="${esc(uid)}" type="button">${following().has(uid)?'Abonné ✓':'Suivre'}</button><span class="note">${followers(uid)} abonné${followers(uid)>1?'s':''}</span></div>`}${mine?`<div class="fol"><span class="note">${followers(uid)} abonné${followers(uid)>1?'s':''} · tu suis ${following().size} joueur${following().size>1?'s':''}</span></div>`:''}<button class="dcl" id="pfClose" aria-label="Fermer">×</button></div>
+ $('profBox').innerHTML=`<div class="dhd"><div class="ph">${avImg(n)}<div><h2 id="pfT"${n.color?` style="color:${n.color}"`:''}>${esc(n.name||'Joueur')}</h2><div class="meta">${mine?'C\'est ton profil':'Joueur'}${n.roblox?' · Roblox : '+esc(n.roblox):''}</div></div></div>${badgesHtml(uid)}${mine||!a?'':`<div class="fol"><button class="btn ${following().has(uid)?'':'gold'}" data-follow="${esc(uid)}" type="button">${following().has(uid)?'Abonné ✓':'Suivre'}</button>${a.me?`<button class="btn" data-dm="${esc(uid)}" type="button">Message privé</button>`:''}<span class="note">${followers(uid)} abonné${followers(uid)>1?'s':''}</span></div>`}${mine?`<div class="fol"><span class="note">${followers(uid)} abonné${followers(uid)>1?'s':''} · tu suis ${following().size} joueur${following().size>1?'s':''}</span></div>`:''}<button class="dcl" id="pfClose" aria-label="Fermer">×</button></div>
  <div class="dbd">${n.bio?`<p class="pbio">${esc(n.bio)}</p>`:''}<div class="res" style="margin:0 0 6px"><div class="stat"><b>${l.length}</b><span>Builds publiés</span></div><div class="stat c"><b>${big(best)}</b><span>Meilleur DPS boss</span></div><div class="stat m"><b>${likes}</b><span>J'aime reçus</span></div></div>
   <h3>Ses builds</h3>${l.length?l.map(x=>`<div class="arow"><div style="cursor:pointer" data-open-b="${esc(x.id)}" tabindex="0" role="button"><b>${esc(bName(x.b))}</b> <span class="note">${esc(x.b.rarity)}</span><div class="meta">${big(dps(x.b).boss)} · ${VOTES.counts[x.id]||0} j'aime${x.b.t?' · '+esc(new Date(x.b.t).toLocaleDateString(LOC(),{day:'numeric',month:'short'})):''}</div></div>
    <div class="acts">${mine?`<button class="lnk d" data-mydel="${esc(x.id)}">Supprimer</button>`:''}</div></div>`).join(''):'<p class="note" style="margin:0">Aucun build publié.</p>'}
@@ -2069,8 +2130,9 @@ async function initAdmin(db){const u=await window.claude?.use?.('user').catch(()
  try{db.collection('adminlog').orderBy('t','desc').limit(60).onSnapshot(sn=>{logs=sn.docs.map(d=>{const x=d.data();return{by:String(x.by||''),what:String(x.what||''),t:Number(x.t)||0}});renderAdmin()},()=>{})}catch(e){}
  renderAdmin();if(S.tab==='admin')loadAdmin2();else (window.requestIdleCallback||setTimeout)(loadAdmin2,{timeout:4000})}
 /* ---------- Mise à jour 4 : onglet Réglages ---------- */
-var CHANGES_V=27;
+var CHANGES_V=28;
 const CHANGES=[
+ [28,'Chat du site et messages privés',['Nouveau chat en direct : le bouton rond en bas à droite ouvre la discussion avec les autres joueurs.','Messages privés : écris à un joueur depuis l\'onglet « En ligne », le chat ou son profil. Seules vous deux pouvez lire la conversation.','Tu peux bloquer un joueur pour qu\'il ne puisse plus t\'écrire en privé.','Onglet « En ligne » : tu vois qui a le site ouvert en ce moment, et combien de visiteurs sans compte.','Sur l\'Accueil, le nombre de personnes sur le site s\'affiche en direct.','Les insultes sont bloquées, l\'anti-spam limite les messages et l\'équipe peut supprimer un message.']],
  [27,'Avatar importé',['Dans Réglages > Compte, le bouton + permet d\'importer ta propre image comme avatar.','Ajuste l\'image avant de l\'utiliser : glisse-la dans le rond, zoome et tourne-la, avec un aperçu en direct.','Admin : retirer l\'image d\'un joueur depuis sa fiche si elle n\'est pas correcte.']],
  [26,'Réglages mieux rangés',['Les réglages sont rangés en onglets : Compte, Apparence, Gamepasses, Appli, Aide et Données.','Plus de trous ni de décalages entre les cartes : chaque partie prend toute la largeur.','Mon compte : ton résumé à gauche, ton profil à modifier à droite, avec des champs bien alignés.']],
  [25,'Thèmes complets du site',['Nouveau choix « Thème du site » dans Réglages : tout le site change de look, pas seulement les couleurs.','14 thèmes : Classique, Dark Skull, Château royal, Donjon, Antre du dragon, Vampire, Cimetière zombie, Royaume de glace, Enfer, Forêt elfique, Taverne, Pixel, Néon et Halloween.','Chaque thème a sa police de titres, ses cadres, ses boutons, ses champs, son fond et ses séparateurs.','12 nouvelles couleurs pour le thème Classique : Argent, Bronze, Cuivre, Rubis, Saphir, Améthyste, Topaze, Jade, Citron, Cerise, Corail et Minuit.']],
@@ -2517,7 +2579,7 @@ $('actMore').onclick=()=>loadAct(true);
 $('actClr').onclick=e=>{const c=$('actClrC').value,lbl=$('actClrC').selectedOptions[0].textContent;twoStep(e.currentTarget,async()=>{try{await API().clearActivity(c||null);$('actMsg').textContent=(c?'Partie effacée : ':'Effacé : ')+lbl+'.';ACT=[];loadAct()}catch(err){$('actMsg').textContent='Effacement impossible.'}})};
 
 /* ---------- Mise à jour 9 : communauté, profils, modération, appli ---------- */
-const errTxt=(e,dflt)=>/muted/.test(String(e?.message||''))?(muteTxt()||'Tu ne peux pas écrire pour le moment : un admin t\'a rendu muet.'):/banned_word/.test(String(e?.message||''))?'Ce texte contient un mot interdit. Change-le puis réessaie.':spamMsg(e)||dflt;
+const errTxt=(e,dflt)=>/rate_limit/.test(String(e?.message||''))?'Doucement : attends un peu avant de réessayer.':/muted/.test(String(e?.message||''))?(muteTxt()||'Tu ne peux pas écrire pour le moment : un admin t\'a rendu muet.'):/banned_word/.test(String(e?.message||''))?'Ce texte contient un mot interdit. Change-le puis réessaie.':spamMsg(e)||dflt;
 const AVK=[...WPN.map(w=>['w:'+w[3],'codex/'+w[3]+'.webp']),...CORES.filter(c=>c[7]).map(c=>['c:'+c[0],'cores/'+c[0]+'.png']),...[1,2,3,4,5,6,7,8,9].map(i=>['b:'+i,'raids/boss'+i+'.webp'])];
 const avSrc=k=>AVK.find(x=>x[0]===k)?.[1]||'';
 const PCOL=['#ff5a4a','#ffb347','#ffd35a','#8fe04a','#5ef2d6','#4fa9ff','#b57bff','#ff7ab6'];
@@ -2657,6 +2719,78 @@ function initAvatarUp(){
   catch(err){m.textContent=/mime|type/i.test(err?.message||'')?'Ce format n\'est pas accepté.':/size|large/i.test(err?.message||'')?'Image trop lourde.':/policy|security|banned/i.test(err?.message||'')?'Envoi refusé (compte banni ou réglages Supabase à faire).':'Envoi impossible. Vérifie ta connexion et réessaie.'}
   b.disabled=false};
  document.addEventListener('click',e=>{const t=e.target.closest('#acUp');if(t)$('avFile').click()})}
+/* ---------- Chat du site, messages privés et joueurs en ligne ---------- */
+let CHAT=[],chatOpen=false,chatTab='msg',chatLast=0,DMS=[],DMBLK=new Set(),dmWith=null;try{chatLast=+localStorage.getItem('evr.chatSeen')||0}catch(e){}
+const hm=t=>new Date(t).toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'});
+const hmd=t=>new Date(t).toDateString()===new Date().toDateString()?hm(t):fdt(t,{day:'numeric',month:'short'});
+async function loadChat(){const a=API();if(!a?.chat)return;try{CHAT=await a.chat(80)}catch(e){CHAT=null}
+ if(CHAT)await needNames(CHAT.map(m=>m.user_id));renderChat();chatBadge()}
+async function loadDm(){const a=API();if(!a?.dms)return;if(!a.me){DMS=[];DMBLK=new Set();renderDm();chatBadge();return}
+ try{DMS=await a.dms();DMBLK=new Set(await a.blocks())}catch(e){DMS=null}
+ if(DMS)await needNames(DMS.flatMap(m=>[m.from_id,m.to_id]).concat(dmWith||[]));renderDm();chatBadge()}
+const dmUnread=()=>{const me=API()?.me?.id;return DMS&&me?DMS.filter(m=>m.to_id===me&&!m.seen):[]};
+function chatBadge(){const a=API(),me=a?.me?.id,last=CHAT&&CHAT.length?CHAT[CHAT.length-1].id:0;if(chatOpen&&chatTab==='msg'&&last){chatLast=last;try{localStorage.setItem('evr.chatSeen',last)}catch(e){}}
+ const un=CHAT?CHAT.filter(m=>m.id>chatLast&&m.user_id!==me).length:0,dn=dmUnread().length,t=un+dn;
+ $('chatN').hidden=!t;$('chatN').textContent=t>9?'9+':t;$('dmN').hidden=!dn;$('dmN').textContent=dn>9?'9+':dn;
+ $('chatBtn').setAttribute('aria-label',dn?`Chat du site, ${dn} message${dn>1?'s':''} privé${dn>1?'s':''} non lu${dn>1?'s':''}`:'Chat du site')}
+function renderChat(){const box=$('chatList');if(!box)return;const a=API(),me=a?.me?.id,mod=a?.perm?.('reports')||a?.perm?.('ban');
+ if(CHAT===null){box.innerHTML='<p class="note chemp">Le chat sera disponible après la mise à jour 12 de la base.</p>';return}
+ if(!CHAT.length){box.innerHTML='<p class="note chemp">Aucun message pour l\'instant. Dis bonjour !</p>';return}
+ const atEnd=box.scrollHeight-box.scrollTop-box.clientHeight<60;let prev=null,day='';
+ box.innerHTML=CHAT.map(m=>{const n=NAMES[m.user_id]||{},d=new Date(m.t).toDateString(),grp=prev&&prev.user_id===m.user_id&&Date.parse(m.t)-Date.parse(prev.t)<180000&&d===day;
+  const sep=d!==day?`<div class="chday"><span>${esc(fdt(m.t,{weekday:'long',day:'numeric',month:'long'}))}</span></div>`:'';day=d;prev=m;
+  return sep+`<div class="chm${grp?' g':''}${m.user_id===me?' me':''}">${grp?'<span class="chav"></span>':`<button class="chav au" data-prof="${esc(m.user_id)}" type="button" aria-label="Profil de ${esc(n.name||'Joueur')}">${avImg(n)}</button>`}<div class="chb">${grp?'':`<div class="chh"><b${n.color?` style="color:${n.color}"`:''}>${esc(n.name||'Joueur')}</b>${n.admin?'<span class="chteam">Équipe</span>':''}<time>${hm(m.t)}</time>${me&&m.user_id!==me?`<button class="chpm" type="button" data-dmto="${esc(m.user_id)}">Écrire en privé</button>`:''}</div>`}<p>${esc(m.text)}</p></div>${m.user_id===me||mod?`<button class="chdel" data-chdel="${m.id}" type="button" aria-label="Supprimer le message" title="Supprimer">×</button>`:''}</div>`}).join('');
+ if(atEnd||!box.dataset.init){box.scrollTop=box.scrollHeight;box.dataset.init=1}}
+function dmConvs(){const me=API()?.me?.id,c=new Map();(DMS||[]).forEach(m=>{const o=m.from_id===me?m.to_id:m.from_id,x=c.get(o)||{o,last:null,un:0};x.last=m;if(m.to_id===me&&!m.seen)x.un++;c.set(o,x)});return [...c.values()].sort((x,y)=>y.last.id-x.last.id)}
+function renderDm(){const box=$('dmBox');if(!box)return;const a=API(),me=a?.me?.id;
+ if(!me){box.innerHTML='<p class="note chemp">Connecte-toi pour écrire en privé aux autres joueurs.</p>';chatMode();return}
+ if(DMS===null){box.innerHTML='<p class="note chemp">Les messages privés seront disponibles après la mise à jour 12 de la base.</p>';chatMode();return}
+ if(!dmWith){const cs=dmConvs();
+  box.innerHTML=`<div class="chl">${cs.length?cs.map(c=>{const n=NAMES[c.o]||{},mine=c.last.from_id===me;return `<button class="dmc${c.un?' un':''}" type="button" data-dmo="${esc(c.o)}">${avImg(n)}<span class="dmci"><span class="dmct"><b${n.color?` style="color:${n.color}"`:''}>${esc(n.name||'Joueur')}</b><time>${esc(hmd(c.last.t))}</time></span><span class="dmcp">${mine?'<span>Toi :</span> ':''}${esc(c.last.text)}</span></span>${c.un?`<span class="chn dmcn">${c.un}</span>`:''}</button>`}).join(''):'<p class="note chemp">Aucune conversation privée pour l\'instant.</p>'}<p class="note dmhint">Pour écrire à quelqu'un : onglet « En ligne », bouton « Écrire en privé » dans le chat, ou bouton « Message privé » sur son profil.</p></div>`;chatMode();return}
+ const n=NAMES[dmWith]||{},th=(DMS||[]).filter(m=>m.from_id===dmWith||m.to_id===dmWith),blk=DMBLK.has(dmWith),old=$('dmMsgs'),atEnd=!old||old.dataset.w!==dmWith||old.scrollHeight-old.scrollTop-old.clientHeight<60,lastMine=[...th].reverse().find(m=>m.from_id===me);let day='';
+ box.innerHTML=`<div class="dmh"><button class="xbtn" type="button" data-dmback aria-label="Retour aux conversations">‹</button><button class="dmhp" type="button" data-prof="${esc(dmWith)}">${avImg(n)}<b${n.color?` style="color:${n.color}"`:''}>${esc(n.name||'Joueur')}</b></button><button class="lnk${blk?'':' d'}" type="button" data-dmblk>${blk?'Débloquer':'Bloquer'}</button></div>
+  ${blk?'<p class="note dmblk">Tu as bloqué ce joueur : il ne peut plus t\'écrire.</p>':''}
+  <div class="chl dml" id="dmMsgs" data-w="${esc(dmWith)}">${th.length?th.map(m=>{const d=new Date(m.t).toDateString(),sep=d!==day?`<div class="chday"><span>${esc(fdt(m.t,{weekday:'long',day:'numeric',month:'long'}))}</span></div>`:'';day=d;const mine=m.from_id===me;
+   return sep+`<div class="dmm${mine?' me':''}"><div class="dmbb"><p>${esc(m.text)}</p><span class="dmt">${hm(m.t)}${mine&&m===lastMine&&m.seen?' · Vu':''}</span></div>${mine?`<button class="chdel" data-dmdel="${m.id}" type="button" aria-label="Supprimer le message" title="Supprimer">×</button>`:''}</div>`}).join(''):`<p class="note chemp">Écris ton premier message à ${esc(n.name||'ce joueur')}. Vous seuls pourrez lire cette conversation.</p>`}</div>`;
+ const l=$('dmMsgs');if(atEnd)l.scrollTop=l.scrollHeight;else if(old)l.scrollTop=old.scrollTop;
+ chatMode();if(chatOpen&&chatTab==='dm'&&th.some(m=>m.to_id===me&&!m.seen))a.dmRead(dmWith)}
+function renderOnline(){const a=API(),o=a?.online?.()||{users:[],guests:0},n=o.users.length+o.guests,me=a?.me?.id;
+ $('chatOn').textContent=n;$('chatOnT').textContent=n;$('hOnline').textContent=n===1?'1 personne sur le site en ce moment':`${n} personnes sur le site en ce moment`;
+ o.users.forEach(u=>{NAMES[u.uid]=Object.assign(NAMES[u.uid]||{},{name:NAMES[u.uid]?.name||u.name,avatar:NAMES[u.uid]?.avatar||u.avatar,avatarKey:NAMES[u.uid]?.avatarKey||u.avatarKey,color:NAMES[u.uid]?.color||u.color,uid:u.uid,admin:u.admin})});
+ $('onList').innerHTML=(o.users.length?o.users.map(u=>{const n=NAMES[u.uid]||u;return `<div class="onu"><button class="onp" type="button" data-prof="${esc(u.uid)}">${avImg(n)}<b${n.color?` style="color:${n.color}"`:''}>${esc(n.name||'Joueur')}</b>${u.uid===me?'<span class="note">(toi)</span>':''}${u.admin?'<span class="chteam">Équipe</span>':''}</button>${me&&u.uid!==me?`<button class="btn sm" type="button" data-dmto="${esc(u.uid)}">Écrire</button>`:''}<i class="ondot"></i></div>`}).join(''):'<p class="note" style="margin:4px 0">Aucun joueur connecté pour l\'instant.</p>')+(o.guests?`<p class="note" style="margin:10px 0 0">+ ${o.guests} visiteur${o.guests>1?'s':''} sans compte</p>`:'')}
+function chatShow(on){chatOpen=on;$('chatP').hidden=!on;$('chatBtn').setAttribute('aria-expanded',on);if(on){chatForm();chatTabSet(chatTab);loadChat();loadDm();setTimeout(()=>{const i=$('chatIn');if(!$('chatF').hidden&&i&&!i.disabled&&matchMedia('(pointer:fine)').matches)i.focus()},60)}}
+function chatMode(){const dm=chatTab==='dm',i=$('chatIn'),n=NAMES[dmWith]||{};
+ $('chatF').hidden=!(chatTab==='msg'||dm&&dmWith&&API()?.me);
+ if(i){i.maxLength=dm?500:300;i.placeholder=dm?`Message privé à ${n.name||'ce joueur'}…`:'Écris un message…'}
+ $('chatRules').textContent=dm?'Messages privés : seules les 2 personnes de la conversation peuvent les lire.':'Reste poli : les insultes sont bloquées et l\'équipe peut supprimer les messages.'}
+function chatTabSet(t){chatTab=t;document.querySelectorAll('#chatP [data-ct]').forEach(b=>b.setAttribute('aria-selected',b.dataset.ct===t));$('chatList').hidden=t!=='msg';$('dmBox').hidden=t!=='dm';$('onList').hidden=t!=='on';$('chatMsg').textContent='';
+ if(t==='dm')renderDm();chatMode();if(t==='msg')chatBadge()}
+function openDm(uid){const a=API();if(!a?.me){toast('Connecte-toi pour écrire en privé.');return}if(uid===a.me.id)return;dmWith=uid;chatTab='dm';if(!chatOpen)chatShow(true);else{chatTabSet('dm');loadDm()}
+ setTimeout(()=>{const i=$('chatIn');if(i&&matchMedia('(pointer:fine)').matches)i.focus()},80)}
+window.EVR_openDm=openDm;
+function chatForm(){const a=API(),f=$('chatF');if(!a?.me){f.innerHTML='<p class="note" style="margin:0;flex:1">Connecte-toi pour écrire dans le chat.</p><button class="btn gold" type="button" id="chatLog">Se connecter</button>';$('chatLog').onclick=()=>a?.login();return}
+ if(a.banned){f.innerHTML='<p class="note" style="margin:0;color:var(--mark)">Ton compte est banni : tu ne peux pas écrire.</p>';return}
+ if(f.querySelector('#chatIn'))return;
+ f.innerHTML='<input type="text" id="chatIn" maxlength="300" placeholder="Écris un message…" aria-label="Ton message" autocomplete="off"><button class="btn gold" type="button" id="chatGo" aria-label="Envoyer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-6 16-3-7z"/></svg></button>';
+ const send=async()=>{const i=$('chatIn'),v=i.value.trim();if(!v)return;const b=$('chatGo'),dm=chatTab==='dm'&&dmWith;b.disabled=true;
+  try{if(dm){await a.sendDm(dmWith,v);i.value='';$('chatMsg').textContent='';await loadDm();const l=$('dmMsgs');if(l)l.scrollTop=l.scrollHeight}
+   else{await a.sendChat(v);i.value='';$('chatMsg').textContent='';await loadChat();$('chatList').scrollTop=$('chatList').scrollHeight}}
+  catch(err){const m=String(err?.message||'');$('chatMsg').textContent=/rate_limit/.test(m)?'Doucement : attends un peu avant le prochain message.':/blocked|row-level/.test(m)&&dm?'Ce joueur ne reçoit pas tes messages privés.':errTxt(err,'Envoi impossible, réessaie.')}b.disabled=false;i.focus()};
+ $('chatGo').onclick=send;$('chatIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});chatMode()}
+function initChat(){const a=API();if(!a)return;
+ $('chatBtn').onclick=()=>chatShow(!chatOpen);$('chatX').onclick=()=>chatShow(false);$('hChat').onclick=()=>chatShow(true);
+ $('chatP').addEventListener('click',e=>{const t=e.target.closest('[data-ct]');if(t){if(t.dataset.ct==='dm'&&chatTab==='dm')dmWith=null;chatTabSet(t.dataset.ct)}
+  const d=e.target.closest('[data-chdel]');if(d)twoStep(d,async()=>{try{await a.delChat(+d.dataset.chdel);loadChat()}catch(err){toast('Suppression impossible.')}});
+  const dd=e.target.closest('[data-dmdel]');if(dd)twoStep(dd,async()=>{try{await a.delDm(+dd.dataset.dmdel);loadDm()}catch(err){toast('Suppression impossible.')}});
+  const o=e.target.closest('[data-dmo]');if(o){dmWith=o.dataset.dmo;renderDm();const i=$('chatIn');if(i&&matchMedia('(pointer:fine)').matches)i.focus()}
+  const to=e.target.closest('[data-dmto]');if(to)openDm(to.dataset.dmto);
+  if(e.target.closest('[data-dmback]')){dmWith=null;renderDm()}
+  const bk=e.target.closest('[data-dmblk]');if(bk){const u=dmWith,on=DMBLK.has(u);if(on)a.unblock(u).then(()=>{toast('Joueur débloqué.');loadDm()}).catch(()=>toast('Action impossible.'));else twoStep(bk,()=>a.block(u).then(()=>{toast('Joueur bloqué : il ne peut plus t\'écrire.');loadDm()}).catch(()=>toast('Action impossible.')),'Bloquer ?')}
+  const p=e.target.closest('[data-prof]');if(p){if(matchMedia('(max-width:620px)').matches)chatShow(false);openProfile(p.dataset.prof)}});
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-dm]');if(b){closeProf();openDm(b.dataset.dm)}});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&chatOpen&&!document.querySelector('.ov.on'))chatShow(false)});
+ a.on('chat',loadChat);a.on('dm',loadDm);a.on('online',renderOnline);a.on('auth',()=>{a.retrack?.();$('chatF').innerHTML='';chatForm();loadDm()});
+ a.ready.then(()=>{setTimeout(()=>{loadChat();loadDm()},1200);chatForm();renderOnline()})}
 /* ---------- Mise à jour 10 ---------- */
 const T10=x=>window.EVR_LANG==='en'&&window.EVR_tr?EVR_tr(x):x;
 const ago=t=>{const s=(Date.now()-Date.parse(t))/1000;return s<60?'à l\'instant':s<3600?`il y a ${Math.floor(s/60)} min`:s<86400?`il y a ${Math.floor(s/3600)} h`:`il y a ${Math.floor(s/86400)} j`};
@@ -2773,7 +2907,7 @@ function tourShow(){const st=TOUR[tourI],el=st[0]&&document.querySelector(st[0])
  $('tourNext').focus()}
 function tourStart(){tourI=0;$('tour').hidden=false;tourShow();requestAnimationFrame(tourShow)}
 function tourEnd(){$('tour').hidden=true;try{localStorage.setItem('evr.tour','1')}catch(e){}}
-function initV10(){initNts();initAdm10();initAvatarUp();
+function initV10(){initNts();initAdm10();initAvatarUp();initChat();
  $('gdOpen').onclick=openGuide;$('gdHide').onclick=()=>{$('gdCard').hidden=true;try{localStorage.setItem('evr.gdHide','1')}catch(e){}};try{if(localStorage.getItem('evr.gdHide'))$('gdCard').hidden=true}catch(e){}
  $('gdM').addEventListener('click',e=>{if(e.target.id==='gdM'||e.target.id==='gdClose')$('gdM').classList.remove('on');const g=e.target.closest('[data-gdgo]');if(g){$('gdM').classList.remove('on');go(g.dataset.gdgo);scrollTo({top:0,behavior:'smooth'})}});
  $('hlpGuide').onclick=openGuide;$('hlpTour').onclick=()=>{go('accueil');setTimeout(tourStart,250)};

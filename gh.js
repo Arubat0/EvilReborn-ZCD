@@ -256,7 +256,28 @@
     .on("postgres_changes", { event: "*", schema: "public", table: "warnings" }, () => fire("warnings"))
     .on("postgres_changes", { event: "*", schema: "public", table: "notifications" }, () => fire("notifs"))
     .on("postgres_changes", { event: "*", schema: "public", table: "mutes" }, () => fire("mutes"))
+    .on("postgres_changes", { event: "*", schema: "public", table: "chat_messages" }, () => fire("chat"))
+    .on("postgres_changes", { event: "*", schema: "public", table: "dm_messages" }, () => fire("dm"))
     .subscribe();
+
+  /* ---------- Qui est en ligne (présence en temps réel, sans table) ---------- */
+  let guestKey = "";
+  try { guestKey = sessionStorage.getItem("evr.gk") || ("g" + Math.random().toString(36).slice(2, 10)); sessionStorage.setItem("evr.gk", guestKey); } catch (e) { guestKey = "g" + Math.random().toString(36).slice(2, 10); }
+  let online = [], presOk = false;
+  const pres = sb.channel("evr-online", { config: { presence: { key: guestKey } } });
+  const presTrack = () => {
+    if (!presOk) return;
+    const pay = me ? { uid: me.id, name: me.name || "Joueur", avatar: me.avatar || "", avatarKey: me.avatarKey || "", color: me.color || "", admin: !!isAdmin, t: Date.now() } : { uid: null, t: Date.now() };
+    try { pres.track(pay); } catch (e) {}
+  };
+  pres.on("presence", { event: "sync" }, () => {
+    const st = pres.presenceState ? pres.presenceState() : {};
+    const seen = new Map(); let guests = 0;
+    Object.values(st).forEach((arr) => (arr || []).forEach((x) => { if (x.uid) { if (!seen.has(x.uid) || (x.t || 0) > (seen.get(x.uid).t || 0)) seen.set(x.uid, x); } else guests++; }));
+    online = { users: [...seen.values()].sort((a, b) => String(a.name).localeCompare(String(b.name))), guests };
+    fire("online");
+  }).subscribe((status) => { if (status === "SUBSCRIBED") { presOk = true; ready.then(presTrack); } });
+
 
   const authErr = () => Object.assign(new Error("auth"), { code: "auth" });
   const fail = (error) => { if (error) throw error; };
@@ -464,6 +485,27 @@
       ok(await sb.rpc("clear_avatar", { uid }));
       try { await sb.storage.from("avatars").remove([`${uid}.webp`]); } catch (e) {}
     },
+    /* chat du site */
+    async chat(limit) {
+      const { data, error } = await sb.from("chat_messages").select("id,user_id,text,t").order("id", { ascending: false }).limit(limit || 80);
+      if (error) throw error; return (data || []).reverse();
+    },
+    async sendChat(text) { await ready; need(); ok(await sb.from("chat_messages").insert({ text: String(text || "").trim().slice(0, 300) })); fire("chat"); },
+    async delChat(id) { ok(await sb.from("chat_messages").delete().eq("id", id)); fire("chat"); },
+    /* messages privés (seules les 2 personnes les voient) */
+    async dms() {
+      if (!me) return [];
+      const { data, error } = await sb.from("dm_messages").select("id,from_id,to_id,text,t,seen").order("id", { ascending: false }).limit(400);
+      if (error) throw error; return (data || []).slice().sort((x, y) => x.id - y.id);
+    },
+    async sendDm(to, text) { await ready; need(); ok(await sb.from("dm_messages").insert({ to_id: to, text: String(text || "").trim().slice(0, 500) })); fire("dm"); },
+    async delDm(id) { ok(await sb.from("dm_messages").delete().eq("id", id)); fire("dm"); },
+    async dmRead(other) { if (!me) return; const { error } = await sb.rpc("dm_read", { other }); if (!error) fire("dm"); },
+    async blocks() { if (!me) return []; const { data, error } = await sb.from("dm_blocks").select("blocked"); if (error) throw error; return (data || []).map((r) => r.blocked); },
+    async block(uid) { await ready; need(); ok(await sb.from("dm_blocks").insert({ blocked: uid })); fire("dm"); },
+    async unblock(uid) { ok(await sb.from("dm_blocks").delete().eq("blocked", uid)); fire("dm"); },
+    online() { return online && online.users ? online : { users: [], guests: 0 }; },
+    retrack() { presTrack(); },
     /* recherche de groupe */
     async lfg() { const { data, error } = await sb.from("lfg").select("id,user_id,raid,msg,roblox,players,t,expires").gt("expires", new Date().toISOString()).order("t", { ascending: false }).limit(60); if (error) throw error; return data || []; },
     async addLfg(raid, msg, roblox, players) { await ready; need(); ok(await sb.from("lfg").insert({ raid, msg: String(msg || "").trim().slice(0, 160) || null, roblox: String(roblox || "").trim() || null, players })); fire("lfg"); },

@@ -1,7 +1,7 @@
 /* EvilReborn ZCD : appli hors ligne.
    Les pages et les scripts du site sont pris sur Internet en premier (pour avoir toujours la dernière version),
    puis gardés en copie pour marcher sans connexion. Les images sont gardées en copie dès la première visite. */
-const V = "evr-v24";
+const V = "evr-v25";
 const SHELL = ["./", "index.html", "config.js", "gh.js", "i18n.js", "ocr.js", "logo.jpg", "fav.png", "bg.jpg", "manifest.json", "icon-192.png",
   "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"];
 

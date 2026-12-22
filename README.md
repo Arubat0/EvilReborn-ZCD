@@ -21,6 +21,7 @@ Il est fait pour être hébergé gratuitement sur **GitHub Pages**, avec **Supab
 | `mise-a-jour-7.sql` | Un salon Discord par type de message : **à lancer aussi**, après `mise-a-jour-6.sql` |
 | `mise-a-jour-8.sql` | Journal d'activité de tout le site : **à lancer aussi**, après `mise-a-jour-7.sql` |
 | `mise-a-jour-11.sql` | Avatar importé en image (dossier « avatars » de Supabase Storage) : **à lancer aussi**, après `mise-a-jour-10.sql` |
+| `mise-a-jour-12.sql` | Chat du site, messages privés et blocage (anti-spam, mots interdits) : **à lancer aussi**, après `mise-a-jour-11.sql` |
 | `mise-a-jour-10.sql` | Corbeille des builds, joueurs muets, build épinglé, notifications, messages de l'équipe, et correctif du journal des admins : **à lancer aussi**, après `mise-a-jour-9.sql` |
 | `mise-a-jour-9.sql` | Recherche de groupe, sondages, réponses de l'auteur, profils, mots interdits, avertissements : **à lancer aussi**, après `mise-a-jour-8.sql` |
 | `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png`, `icon-mask.png` | L'appli sur téléphone et le mode hors ligne |
@@ -206,3 +207,11 @@ Le dossier `fonts/` contient les polices des thèmes (licence libre SIL OFL, voi
 1. Dans Supabase, **SQL Editor** > **New query** : colle tout `mise-a-jour-11.sql`, puis **Run**. Il crée le dossier public « avatars » (256 Ko par image au maximum).
 2. Envoie `index.html`, `gh.js`, `i18n.js` et `README.md` sur GitHub, puis recharge le site avec **Ctrl + Maj + R**.
 Les images sont recadrées en rond et réduites à 256 × 256 dans le navigateur avant l'envoi. Un admin avec la permission « Bannir » peut retirer l'image d'un joueur depuis sa fiche.
+
+## Chat du site, messages privés et joueurs en ligne (mise à jour 12)
+
+1. Dans Supabase, **SQL Editor** > **New query** : colle tout `mise-a-jour-12.sql`, puis **Run**.
+2. Le bouton rond en bas à droite ouvre le chat. L'onglet « En ligne » montre qui a le site ouvert (Supabase Realtime, rien à régler en plus).
+3. Seuls les comptes connectés et non bannis peuvent écrire. Un joueur muet ne peut pas écrire. Limite : 1 message par seconde et 6 messages en 20 secondes. Le site garde les 500 derniers messages.
+4. Chacun peut supprimer ses messages ; l'équipe (droit « signalements » ou « bannir ») peut supprimer n'importe quel message.
+5. Onglet « Privé » : messages privés entre 2 joueurs. Seules ces 2 personnes peuvent les lire (l'équipe ne les voit pas). Chacun peut bloquer un joueur pour qu'il ne puisse plus lui écrire. Anti-spam : 1 message par seconde et 10 en 20 secondes ; le site garde les 300 derniers messages de chaque conversation.
