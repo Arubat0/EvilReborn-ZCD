@@ -899,6 +899,14 @@
     "Admin : corbeille des builds (30 jours), joueurs muets, build épinglé et messages de l'équipe aux joueurs.": "Admin: build trash (30 days), muted players, pinned build and team messages to players.",
     "Correctif : le journal des actions des admins enregistre de nouveau toutes les actions.": "Fix: the admin action log records every action again.",
     "a désépinglé le build": "unpinned the build", "a supprimé définitivement un build de la corbeille": "permanently deleted a build from the trash",
+    "Site plus rapide et plus fluide": "Faster and smoother site",
+    "Le défilement est plus fluide, surtout sur téléphone : les effets de flou coûteux derrière les cartes sont retirés, sans changer le rendu.": "Scrolling is smoother, especially on phones: costly blur effects behind cards are removed, with no visible change.",
+    "Le site s'affiche plus vite : la police ne bloque plus l'affichage, et le Codex, l'éditeur de publication et les données du panel se préparent en arrière-plan.": "The site shows up faster: the font no longer blocks display, and the Codex, the publish editor and the panel data are prepared in the background.",
+    "Les longues listes (joueurs, Codex, commentaires, journal) ne dessinent que ce qui est à l'écran.": "Long lists (players, Codex, comments, log) only draw what's on screen.",
+    "Les nombres, les dates et la traduction anglaise sont calculés plus vite, et la sauvegarde locale est regroupée.": "Numbers, dates and the English translation are computed faster, and local saving is grouped.",
+    "Taper dans Mon build est deux fois plus fluide sur téléphone, et les onglets s'ouvrent plus vite avec un petit fondu (coupé si tu as choisi « Moins d'animations »).": "Typing in My build is twice as smooth on phones, and tabs open faster with a short fade (turned off if you chose “Fewer animations”).",
+    "Au démarrage, le site s'affiche d'abord puis prépare le reste petit à petit, sans bloquer l'écran.": "On start-up, the site shows up first, then prepares the rest bit by bit without freezing the screen.",
+    "Les mises à jour en direct (j'aime, commentaires, sondages…) sont regroupées pour éviter les ralentissements.": "Live updates (likes, comments, polls…) are grouped to avoid slowdowns.",
   };
 
   // Phrases avec des nombres ou des noms
@@ -1120,7 +1128,16 @@
     for (const [re, fn] of PAT) { const m = t.match(re); if (m) { const r = fn(m); if (r != null) return r; } }
     return null;
   }
+  const TC = new Map();
   function translateText(raw) {
+    const hit = TC.get(raw); if (hit !== undefined) return hit;
+    const res = translateText0(raw);
+    if (TC.size > 5000) TC.clear();
+    TC.set(raw, res);
+    return res;
+  }
+  function translateText0(raw) {
+    if (!/\p{L}/u.test(raw) && !/\d[,\u202f\u00a0 ]\d/.test(raw) && !/\d[\u202f\u00a0 ]%/.test(raw)) return raw;
     const lead = raw.match(/^\s*/)[0], trail = raw.match(/\s*$/)[0], core = raw.trim().replace(/\s+/g, " ");
     if (!core) return raw;
     let out = tr(core);

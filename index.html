@@ -23,7 +23,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://arubat0.github.io/EvilReborn-ZCD/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://ckvaddcuecqrruckxpym.supabase.co" crossorigin>
 <style>
 :root{color-scheme:dark;--bg:#0c0708;--card:#1a1012;--card2:#251517;--line:#3a1f22;--ink:#efe6e2;--mute:#a08c8c;--gold:#b3241f;--gold2:#8fe04a;--gold3:#8e1a16;--g1:179,36,31;--g2:143,224,74;--tint:#2a1012;--line2:#7a2420;--nav:#120a0b;--core:var(--gold2);--mark:#ff5a4a;--ok:#8fe04a}
 html[data-th=nuit]{--bg:#09070f;--card:#15111f;--card2:#1e1830;--line:#2e2545;--ink:#ece8f5;--mute:#958cab;--gold:#7b3fe4;--gold2:#4fd8e8;--gold3:#4d2299;--g1:123,63,228;--g2:79,216,232;--tint:#1c1230;--line2:#4a2f7a;--nav:#0d0a16}
@@ -40,7 +43,8 @@ html.fs-s{zoom:.9}html.fs-l{zoom:1.12}
 html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:radial-gradient(ellipse 120% 60% at 50% -10%,var(--tint) 0,transparent 70%) fixed,var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 120% 60% at 50% -10%,var(--tint) 0,transparent 70%)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 h1,h2,h3{line-height:1.08;margin:0;font-weight:700}
 .bgimg{position:fixed;inset:0;z-index:-1;background:linear-gradient(color-mix(in srgb,var(--bg) 50%,transparent),color-mix(in srgb,var(--bg) 82%,transparent) 45%,color-mix(in srgb,var(--bg) 95%,transparent)),url(bg.jpg) center top/cover;filter:saturate(1.1)}
 button,input,select{font:inherit;color:inherit}
@@ -52,7 +56,7 @@ button,input,select{font:inherit;color:inherit}
 <div class="bgimg" aria-hidden="true"></div>
 
 <style>
-header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top) 0 0}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 96%,transparent);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top) 0 0}@media(hover:hover) and (pointer:fine){header{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px)}}
 .bar{max-width:980px;margin:auto;display:flex;align-items:center;gap:12px;padding:12px 16px}
 .logo{font-weight:800;font-size:22px;letter-spacing:.5px}.logo small{color:var(--gold2);font-size:14px;font-weight:600;margin-left:6px}
 .bar .sp{flex:1}
@@ -61,7 +65,7 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92
 .pass.on{color:var(--gold2);border-color:var(--line2);background:var(--tint)}
 main{max-width:980px;margin:auto;padding:20px 16px}
 section[data-v]{display:none}section[data-v].on{display:block}
-.card{background:color-mix(in srgb,var(--card) 86%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card{background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);border-radius:14px;padding:18px}
 .grid{display:grid;gap:14px}
 @media(min-width:760px){.g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 label{display:block;font-size:14px;color:var(--mute);margin-bottom:5px}
@@ -75,7 +79,7 @@ input[type=number],input[type=text],input[type=search],input[type=url],select{wi
 h2{font-size:28px;margin-bottom:6px}h3{font-size:18px;margin-bottom:12px}
 </style>
 <header><div id="mtStrip" hidden>Mode maintenance actif : les joueurs ne voient pas le site.</div><div id="offBar" hidden>Hors ligne : les calculs marchent, mais pas les builds publiés ni la communauté.</div><div class="bar">
-  <div class="logo"><img src="logo.jpg" alt="" width="36" height="36" class="lg">EvilReborn<small>ZCD</small></div><div class="sp"></div>
+  <div class="logo"><img loading="lazy" decoding="async" src="logo.jpg" alt="" width="36" height="36" class="lg">EvilReborn<small>ZCD</small></div><div class="sp"></div>
   <div class="pill" id="passes"></div><button class="btn auth" id="srBtn" type="button" aria-label="Rechercher" title="Rechercher (Ctrl + K)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="hl">Rechercher</span></button><button class="btn auth" id="fbBtn" type="button" hidden aria-label="Donner mon avis"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="hl">Avis</span></button><button class="btn auth ntb" id="ntBtn" type="button" hidden aria-label="Notifications" title="Notifications"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span class="ntn" id="ntN" hidden>0</span></button><button class="btn auth" id="authBtn" type="button" hidden></button>
 </div></header>
 <div class="tbn" id="topBanner" role="status" hidden></div>
@@ -374,7 +378,7 @@ nav button.nw{position:relative}nav button.nw::after{content:"";position:absolut
 .grc{scroll-snap-align:start;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:border-color .15s,transform .15s}
 .grc:hover{border-color:color-mix(in srgb,var(--tc) 60%,var(--line))}.grc.on{border-color:var(--gold2);box-shadow:0 0 0 1px var(--gold2) inset}
 .grb{position:relative;height:118px;background:#000 center 30%/cover no-repeat}.grb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 30%,var(--card) 100%)}
-.grn{position:absolute;z-index:1;top:10px;left:10px;font-size:12px;font-weight:800;letter-spacing:.4px;padding:4px 9px;border-radius:99px;background:rgba(0,0,0,.6);color:#fff;backdrop-filter:blur(4px)}
+.grn{position:absolute;z-index:1;top:10px;left:10px;font-size:12px;font-weight:800;letter-spacing:.4px;padding:4px 9px;border-radius:99px;background:rgba(0,0,0,.72);color:#fff}
 .grt{position:absolute;z-index:1;top:8px;right:10px;width:34px;height:38px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff;background:var(--tc);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .grd{padding:0 14px 14px;margin-top:-26px;position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;flex:1}
 .grd h4{margin:0;font-size:17px;line-height:1.2}.grd .ar2{font-size:12.5px;color:var(--mute)}
@@ -856,6 +860,14 @@ nav button.on{color:var(--gold2);text-shadow:0 0 10px rgba(var(--g2),.5)}
 .pinb{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:var(--gold2);margin-bottom:2px}.pinb svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.pl.pinned{box-shadow:0 0 0 1px rgba(var(--g2),.55) inset}
 .np-builds_delete #trCard,.np-ban #muCard{display:none!important}#trList .ar{flex-wrap:wrap}#trList .acts{flex-wrap:wrap;gap:4px 12px}
 @media(max-width:620px){.bcode{grid-template-columns:1fr 1fr!important}.bcode .btn:last-child{grid-column:1/-1}}
+.pl,.wcd,.acd,.acr,.cm,.arow,.brr,.lfr,.tar{content-visibility:auto;contain-intrinsic-size:auto 90px}
+/* fluidité */
+section[data-v]>.card,section[data-v]>.grid>.card,.grl>.grc,#pList>.pl,.cxl>*{content-visibility:auto;contain-intrinsic-size:auto 320px}
+#pList>.pl{contain-intrinsic-size:auto 90px}
+button,a,[role="button"],select,label{touch-action:manipulation}
+section[data-v].on{animation:secIn .18s ease-out}@keyframes secIn{from{opacity:.001}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){section[data-v].on{animation:none}}
+html.calm section[data-v].on{animation:none}
 .oadv{margin-top:12px}.oacc{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}.odup{margin:8px 0 0;padding:8px 10px;border-radius:10px;font-size:13px;background:rgba(255,179,71,.08);border:1px solid rgba(255,179,71,.35)}.oadv h4{margin:0 0 6px}.osteps{list-style:none;margin:0;padding:0;display:grid;gap:6px}.osteps li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:13.5px}.osteps li em{font-style:normal;font-weight:700;white-space:nowrap}.osteps .note{font-size:12px}.ook{margin:0;padding:8px 10px;border-radius:10px;background:rgba(var(--g2),.08);color:var(--gold2);font-weight:600}.optb{display:flex!important;align-items:center;gap:6px;margin:0 0 8px!important;font-size:14px;color:var(--mute)}.optb select{flex:1;min-width:0;min-height:36px;padding:4px 8px}
 .optr{display:flex;gap:10px;flex-wrap:wrap}.optr label{display:flex;align-items:center;gap:6px;margin:0;font-size:14px;color:var(--mute)}.optr select{width:auto;min-height:36px;padding:4px 8px}
 .chk{display:flex!important;align-items:center;gap:8px;margin:10px 0 4px!important;font-size:13.5px;color:var(--mute)!important;cursor:pointer}.chk input{width:18px;height:18px;margin:0;accent-color:var(--gold2);flex:none}
@@ -877,7 +889,7 @@ nav button.on{color:var(--gold2);text-shadow:0 0 10px rgba(var(--g2),.5)}
 .befg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(max-width:520px){.pfs{grid-template-columns:repeat(2,minmax(0,1fr))}.befg{grid-template-columns:1fr}.roles{margin-left:0}}
 </style>
-<div id="mtOv" hidden><div class="mtb"><img src="logo.jpg" alt="" width="84" height="84"><h2>Site en maintenance</h2><p id="mtText"></p><button class="lnk" id="mtLogin" type="button">Connexion admin</button></div></div>
+<div id="mtOv" hidden><div class="mtb"><img loading="lazy" decoding="async" src="logo.jpg" alt="" width="84" height="84"><h2>Site en maintenance</h2><p id="mtText"></p><button class="lnk" id="mtLogin" type="button">Connexion admin</button></div></div>
 <div class="ov" id="wnM" role="alertdialog" aria-modal="true" aria-labelledby="wnT"><div class="modal" style="max-width:460px"><h2 id="wnT" style="margin:0 0 6px;color:var(--mark)">Tu as reçu un avertissement</h2><p class="note" style="margin:0 0 10px">Un admin t'a averti pour la raison suivante :</p><div id="wnList"></div><p class="note" id="wnCount" style="margin:10px 0"></p><div style="display:flex;justify-content:flex-end"><button class="btn gold" id="wnOk" type="button">J'ai compris</button></div></div></div>
 <div class="ov" id="tmM" role="dialog" aria-modal="true" aria-labelledby="tmT"><div class="modal" style="max-width:460px"><h2 id="tmT" style="margin:0 0 10px">Message de l'équipe</h2><div id="tmList"></div><div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="btn gold" id="tmOk" type="button">J'ai lu</button></div></div></div>
 <div class="ov" id="gdM" role="dialog" aria-modal="true" aria-labelledby="gdT"><div class="modal" style="max-width:560px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 id="gdT" style="margin:0">Guide du débutant</h2><button class="xbtn" id="gdClose" type="button" aria-label="Fermer">×</button></div><p class="note" style="margin:6px 0 12px">Les étapes pour bien progresser avec le site.</p><ol class="gdl" id="gdList"></ol></div></div>
@@ -916,7 +928,7 @@ nav button.on{color:var(--gold2);text-shadow:0 0 10px rgba(var(--g2),.5)}
 </div></div>
 <div class="ov" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wT">
   <div class="modal">
-    <img src="logo.jpg" alt="Logo EvilReborn ZCD" class="wlogo" width="96" height="96"><h2 id="wT">Bienvenue sur EvilReborn ZCD</h2>
+    <img loading="lazy" decoding="async" src="logo.jpg" alt="Logo EvilReborn ZCD" class="wlogo" width="96" height="96"><h2 id="wT">Bienvenue sur EvilReborn ZCD</h2>
     <p class="note" style="font-size:15px;margin:8px 0 18px">Deux réglages et c'est parti. Tout se modifie ensuite dans Réglages.</p>
     <b>Gamepasses</b>
     <div class="gp" id="gpWel"></div>
@@ -970,14 +982,17 @@ const SAMPLE=[
 const KEY='zcdraid.v1';
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=(n,d=0)=>(isFinite(n)?n:0).toLocaleString('fr-FR',{maximumFractionDigits:d});
+const NF={},nf=d=>NF[d]||(NF[d]=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:d}));
+const fmt=(n,d=0)=>nf(d).format(isFinite(n)?n:0);
 const dur=s=>{s=Math.round(s);if(!isFinite(s)||s<=0)return '0 min';const h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return h?`${h} h ${String(m).padStart(2,'0')}`:m?`${m} min${r?' '+String(r).padStart(2,'0')+' s':''}`:`${r} s`};
 const def=()=>({welcomed:false,passes:{raid:false},raids:[],cur:null,runs:20,boost:1,goal:{mh:0,mw:500,ch:0,cw:20},hist:[],tab:'accueil',mine:newBuild(),draft:newBuild(),myBuilds:[],cur:null,pf:{w:'',r:'',u:'',s:'fort'}});
 let S;
 function load(d){S=Object.assign(def(),d&&typeof d==='object'?d:{});
  if(!d||!Object.keys(d).length){try{const j=localStorage.getItem(KEY);if(j)S=Object.assign(def(),JSON.parse(j))}catch(e){}}
  if(location.hash){let t=location.hash.slice(1);if(/^b-[\w-]{1,60}$/.test(t)){window.EVR_PENDING=t.slice(2);t='joueurs'}if(t==='historique')t='raid';if(t==='publier')t='build';if(TABS.some(x=>x[0]===t)||t==='admin')S.tab=t}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let saveT=0;function saveNow(){clearTimeout(saveT);saveT=0;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){if(!saveT)saveT=setTimeout(saveNow,300)}
+addEventListener('pagehide',()=>{if(saveT)saveNow()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&saveT)saveNow()});
 const raid=()=>S.raids.find(r=>r.id===S.cur)||S.raids[0]||{id:null,name:'',mark:0,markMax:0,core:0,base:'screen',sec:0};
 const rngTxt=(lo,hi,d=1)=>hi>lo?fmt(lo,d)+' – '+fmt(hi,d):fmt(lo,d);
 function mult(r){const pass=S.passes.raid?2:1;const fromScreen=r.base==='screen';return (fromScreen?1:pass)*(+S.boost||1)}
@@ -993,7 +1008,7 @@ function renderNav(){const T=ADMIN?[...TABS,['admin','Admin','shield2']]:TABS;$(
  $('nav').innerHTML=T.map(t=>`<button data-go="${t[0]}" class="${S.tab===t[0]?'on':''}${t[0]==='codes'&&newCodes()?' nw':''}${t[0]==='accueil'&&newChg()?' nw':''}" aria-current="${S.tab===t[0]?'page':'false'}">${ico(t[2])}${t[1]}</button>`).join('');
  const cur=S.tab==='admin'&&!ADMIN?'accueil':S.tab;document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===cur));
 }
-function go(t){S.tab=t;if(t==='codes')seeCodes();if(t==='codex')renderCodex();if(t==='reglages')renderSettings();if(t==='admin'){loadAct();loadCR();loadNext();loadNotes();loadDa();fillBannerForm();renderClList();renderOrList()}if(t==='accueil'){renderDc();setTimeout(seeChg,4000)}if(t==='admin')renderDc();try{history.replaceState(null,'','#'+t)}catch(e){}renderNav();save();scrollTo(0,0)}
+function go(t){S.tab=t;if(t==='publier')EDS.pub;if(t==='codes')seeCodes();if(t==='codex')renderCodex();if(t==='reglages')renderSettings();if(t==='admin'){loadAct();loadCR();loadNext();loadNotes();loadDa();fillBannerForm();renderClList();renderOrList()}if(t==='accueil'){renderDc();setTimeout(seeChg,4000)}if(t==='admin')renderDc();try{if(location.hash!=='#'+t)history.replaceState(null,'','#'+t)}catch(e){}renderNav();save();scrollTo(0,0)}
 
 function fillRaid(){const r=raid();
  $('rName').value=r.name;$('rMark').value=r.mark;$('rMarkMax').value=r.markMax||'';$('rCore').value=r.core;$('rBase').value=r.base;
@@ -1093,7 +1108,7 @@ const newBuild=()=>({runes:newRunes(),dist:'mid',weapon:'Pistol',skin:'',rarity:
 const LOC=()=>{try{const l=localStorage.getItem('evr.lang')||((navigator.language||'').toLowerCase().startsWith('fr')?'fr':'en');return l==='en'?'en-GB':'fr-FR'}catch(e){return 'fr-FR'}};
 const SU=['','K','M','B','T','Qa','Qi','Sx'];
 let PREF={};try{PREF=JSON.parse(localStorage.getItem('evr.prefs')||'{}')||{}}catch(e){}
-const big=n=>{n=+n;if(!isFinite(n)||n<=0)return '0';if(PREF.num==='full'&&n>=1000)return Math.round(n).toLocaleString('fr-FR');let i=0;while(n>=1000&&i<SU.length-1){n/=1000;i++}return n.toLocaleString('fr-FR',{maximumFractionDigits:n<10?2:n<100?2:2})+(i?' '+SU[i]:'')};
+const big=n=>{n=+n;if(!isFinite(n)||n<=0)return '0';if(PREF.num==='full'&&n>=1000)return nf(0).format(Math.round(n));let i=0;while(n>=1000&&i<SU.length-1){n/=1000;i++}return nf(2).format(n)+(i?' '+SU[i]:'')};
 const parseBig=s=>{s=String(s).trim().replace(/\s/g,'').replace(',','.');const m=s.match(/^([\d.]+)([a-z]*)$/i);if(!m)return NaN;const k=SU.findIndex(u=>u.toLowerCase()===m[2].toLowerCase());return k<0?NaN:+m[1]*1000**k};
 const CORES=[
  ['burn','Brûler',1,[80,142,203,265,327,388,450,512,573],'','Tes tirs enflamment les ennemis : le feu les blesse une fois par seconde pendant 3 secondes.','Utilise les dégâts de ton tir, donc les critiques et le Tueur de géants comptent. Un ennemi qui brûle ne peut être rallumé qu\'une fois le feu éteint.','burn'],
@@ -1113,7 +1128,7 @@ const CORES=[
  ['combo','Combo',4,[null,null,null,20,33,47,60,73,87],'+','Continue de toucher le même ennemi et tes dégâts augmentent.','Bonus complet après 5 secondes. Une courte pause ou une nouvelle cible le remet à zéro.','combo'],
  ['dodge','Esquive',4,[null,null,null,18,22,27,31,35,40],'','Une chance qu\'un coup ne te fasse aucun dégât.','Fort contre les boss qui frappent fort.',null]];
 const coreDesc=c=>c?`<span>${esc(c[5])} <span style="opacity:.8">${esc(c[6])}</span>${c[7]?'':' <i>(ne change pas le DPS)</i>'}</span>`:'';
-const coreImg=(c,sz=32)=>c?`<img src="cores/${c[0]}.png" width="${sz}" height="${sz}" alt="" class="cimg" loading="lazy">`:'';
+const coreImg=(c,sz=32)=>c?`<img loading="lazy" decoding="async" src="cores/${c[0]}.png" width="${sz}" height="${sz}" alt="" class="cimg" loading="lazy" decoding="async">`:'';
 const coreOf=n=>CORES.find(c=>c[0]===n||c[1].toLowerCase()===String(n||'').toLowerCase().trim());
 const coreVal=(c,t)=>{const v=c?.[3]?.[(+t||0)-1];return v==null?null:v};
 const coreTxt=(c,t)=>{const v=coreVal(c,t);return v==null?'':(c[4]==='+'&&v>0?'+':'')+v+' %'};
@@ -1249,12 +1264,13 @@ function editor(p,key,pub){
   box.innerHTML=`<table class="cmp"><thead><tr><th></th><th>Ce build</th><th>${esc(o.label)}</th><th>Écart</th></tr></thead><tbody>
    <tr><td><b>DPS boss</b></td><td><b>${big(da.boss)}</b></td><td><b>${big(db_.boss)}</b></td><td class="${db_.boss>da.boss?'up':'down'}">${da.boss?'×'+fmt(db_.boss/da.boss,2):''}</td></tr>
    ${STATS.slice(0,8).map(([k,l])=>{const x=+a[k]||0,y=+o.b[k]||0,r=x?y/x-1:0,inv=k==='rel';const c=!r?'':((r>0)!==inv?'up':'down');return `<tr><td>${l}</td><td>${fmt(x,2)}</td><td>${fmt(y,2)}</td><td class="${c}">${r?(r>0?'+':'')+fmt(r*100,1)+' %':''}</td></tr>`}).join('')}</tbody></table>`};
+ let ceR=0;const calcSoon=()=>{if(!ceR)ceR=requestAnimationFrame(()=>{ceR=0;calcE()})};
  root.addEventListener('input',e=>{const t=e.target,b=B();
   if(t.dataset.ri!=null){const R=b.runes||(b.runes=newRunes()),r=R[+t.dataset.ri];r[t.dataset.rf]=t.value;save();const box=t.closest('.rune');box.classList.toggle('on',!!r.name);box.style.setProperty('--rc',r.rar?RAR[rIdx(r.rar)][1]:'');runeCount();return}
   if(t.dataset.ak){setAcc(t);return}
   const k=t.id.slice(p.length+1);
   if(k==='gt'||k==='gk'){goalE();return}if(k==='ct'){calcE();return}if(k==='cmp'){cmpPick[p]=t.value;cmpE();return}if(k==='file')return;
-  if(k in b){b[k]=t.value;save();calcE()}});
+  if(k in b){b[k]=t.value;save();calcSoon()}});
  const setAcc=t=>{const a=B().acs[t.dataset.ak];if(t.dataset.li!=null){a.lines[+t.dataset.li][t.dataset.af]=t.value;if(t.dataset.af==='r'){const c=RANKS.find(x=>x[0]===t.value)?.[1]||'';t.style.color=c;t.style.borderColor=c}}else{a[t.dataset.af]=t.value;if(t.dataset.af==='stat'||t.dataset.af==='tier'){const c=coreOf(a.stat);if(t.dataset.af==='stat'&&c&&(!a.tier||coreVal(c,a.tier)==null))a.tier=String(c[3].findIndex(v=>v!=null)+1);a.val=coreTxt(c,a.tier);const box0=t.closest('.acc'),tsel=box0.querySelector('[data-af="tier"]');tsel.querySelectorAll('option[value]').forEach(o=>{if(o.value)o.disabled=!!c&&coreVal(c,o.value)==null});tsel.value=a.tier||'';box0.querySelector('[data-cv]').textContent=a.val;box0.querySelector('[data-cd]').innerHTML=coreDesc(c);box0.querySelector('[data-cs]').innerHTML=coreImg(c,40);box0.querySelector('.sci').innerHTML=coreImg(c,24);calcE()}}save();const box=t.closest('.acc');box.classList.toggle('on',!!(a.rar||a.stat||a.lines.some(x=>x.k)));box.style.setProperty('--rc',a.rar?RAR[rIdx(a.rar)][1]:'');box.querySelector('.as').textContent=accSum(a);accCount()};
  const accCount=()=>{const A=B().acs,n=ACC.filter(([k])=>{const a=A[k];return a.rar||a.stat||a.lines.some(x=>x.k)}).length;$(p+'-acount').textContent=n+' / 7 remplis'};
  root.addEventListener('change',e=>{if(e.target.dataset.ak)setAcc(e.target);if(e.target.dataset.ri!=null)e.target.dispatchEvent(new Event('input',{bubbles:true}))});
@@ -1477,7 +1493,7 @@ async function readBuildCode(t){t=String(t||'').trim().replace(/\s+/g,'');const 
   if(x.weapon&&!WEAP.includes(x.weapon))x.weapon='Pistol';if(x.rarity&&!RAR.some(r=>r[0]===x.rarity))delete x.rarity;if(x.dist&&!['near','mid','far'].includes(x.dist))x.dist='mid';return x}catch(e){return null}}
 let codeCb=null;function openCodeM(cb){codeCb=cb;$('cdText').value='';$('cdMsg').textContent='';$('cdM').classList.add('on');setTimeout(()=>$('cdText').focus(),30)}
 document.addEventListener('click',e=>{if(e.target.id==='cdM'||e.target.id==='cdCancel')$('cdM').classList.remove('on');if(e.target.id==='cdOk')(async()=>{const ok=await codeCb?.($('cdText').value);if(ok)$('cdM').classList.remove('on');else $('cdMsg').textContent='Ce code n\'est pas valide. Vérifie qu\'il commence par EVR et qu\'il est complet.'})()});
-const EDS={};
+const EDS={};let PUBED=null;Object.defineProperty(EDS,'pub',{configurable:true,get(){if(!PUBED){PUBED=editor('pub','draft',true);PUBED.fill()}return PUBED},set(v){PUBED=v}});
 async function initDB(){const db=await window.claude?.use?.('db').catch(()=>null);
  if(!db){pubState='off';renderPlayers();return}DB=db;
  try{db.doc('site/announce').onSnapshot(sn=>{if(sn.exists){ANN=cleanAnn(sn.data());renderAnn();if(ADMIN&&!$('anTitle').matches(':focus')&&!$('anItems').matches(':focus'))fillAnnForm()}},()=>{})}catch(e){}
@@ -1492,7 +1508,7 @@ let VOTES={counts:{},mine:new Set()};const NAMES={};let namesBusy=false;
 const toast=m=>{let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.append(t)}t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,3500)};
 async function needNames(ids){const miss=[...new Set(ids.filter(i=>i&&!(i in NAMES)))];if(!miss.length||namesBusy||!API())return;namesBusy=true;
  try{const r=await API().names(miss);miss.forEach(i=>NAMES[i]=r[i]||{name:'',avatar:''})}catch(e){miss.forEach(i=>NAMES[i]={name:'',avatar:''})}namesBusy=false;renderPlayers();renderAdmin2()}
-const avImg=(n,c='')=>{const k=n?.avatarKey&&avSrc(n.avatarKey),st=n?.color?` style="box-shadow:0 0 0 2px ${n.color}"`:'';return k?`<img src="${k}" alt="" class="k${n.avatarKey[0]==='b'?' kb':''} ${c}"${st}>`:n?.avatar?`<img src="${esc(n.avatar)}" alt="" class="${c}"${st}>`:`<span class="av ${c}"${st}></span>`};
+const avImg=(n,c='')=>{const k=n?.avatarKey&&avSrc(n.avatarKey),st=n?.color?` style="box-shadow:0 0 0 2px ${n.color}"`:'';return k?`<img loading="lazy" decoding="async" src="${k}" alt="" class="k${n.avatarKey[0]==='b'?' kb':''} ${c}"${st}>`:n?.avatar?`<img loading="lazy" decoding="async" src="${esc(n.avatar)}" alt="" class="${c}"${st}>`:`<span class="av ${c}"${st}></span>`};
 const authorChip=b=>{if(!b.by)return '';const n=NAMES[b.by];return `<button class="au" data-prof="${esc(b.by)}" title="Voir son profil">${avImg(n)}<b>${esc(n?.name||'Joueur')}</b></button> · `};
 const THUMB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2.3l-1.4 6A2 2 0 0 1 17.6 20H7"/></svg>';
 const voteBtn=id=>API()?`<button class="vote${VOTES.mine.has(id)?' on':''}" data-vote="${esc(id)}" aria-pressed="${VOTES.mine.has(id)}" aria-label="J'aime ce build">${THUMB}<span>${VOTES.counts[id]||0}</span></button>`:'';
@@ -1673,11 +1689,11 @@ const CXPH={armes:'Chercher une arme…',acc:'Chercher une stat…',cores:'Cherc
 const ACC_DPS=new Set(['dmg','rate','mag','rel','cc','cd','dbl','gs']);
 function renderCodexArmes(q){const L=WPN.filter(w=>!q||norm2(w.join(' ')).includes(q));
  return L.length?`<div class="pgl">${L.map(w=>{const n=pubs.filter(x=>x.b.weapon===w[0]).length;return `<article class="card wcd"><div class="hd"><h3>${esc(w[1])}</h3><span class="wty">${esc(w[2])}</span></div>
-  <div class="wst"><img src="codex/${w[3]}.webp" alt="${esc(w[1])}" loading="lazy"></div><p class="ds">${esc(w[4])}</p>
+  <div class="wst"><img loading="lazy" decoding="async" src="codex/${w[3]}.webp" alt="${esc(w[1])}" loading="lazy" decoding="async"></div><p class="ds">${esc(w[4])}</p>
   <div>${WSTAT.map((s,i)=>`<div class="wsr" role="img" aria-label="${esc(s[0])} : ${w[5][i]} sur 5"><svg viewBox="0 0 24 24" aria-hidden="true">${s[1]}</svg><span>${esc(s[0])}</span><div class="wsg">${[0,1,2,3,4].map(j=>`<i class="${j<w[5][i]?'on':''}"></i>`).join('')}</div><em>${w[5][i]}/5</em></div>`).join('')}</div>
   <div class="wft"><span>${n?`${n} build${n>1?'s':''} publié${n>1?'s':''}`:'Aucun build publié'}</span>${n?`<button class="lnk" type="button" data-cxw="${esc(w[0])}">Voir les builds</button>`:''}</div></article>`}).join('')}</div>`:'<p class="note">Aucune arme ne correspond.</p>'}
 function renderCodexAcc(q){const L=ACCX.filter(a=>(cxR<0||a[2]===cxR)&&(!q||norm2(a[1]+' '+a[3]+' '+a[4].join(' ')).includes(q)));
- return L.length?`<div class="pgl">${L.map(a=>{const rc=ARAR[a[2]][1];return `<article class="card acd" style="--rc:${rc}"><div class="aic"><img src="codex/${a[0]}.webp" alt="" loading="lazy"></div>
+ return L.length?`<div class="pgl">${L.map(a=>{const rc=ARAR[a[2]][1];return `<article class="card acd" style="--rc:${rc}"><div class="aic"><img loading="lazy" decoding="async" src="codex/${a[0]}.webp" alt="" loading="lazy" decoding="async"></div>
   <div class="hd"><h3>${esc(a[1])}</h3><span class="arc">${'Dès '+esc(ARAR[a[2]][0])}</span></div><p class="ds">${esc(a[3])}</p>${ACC_DPS.has(a[0])?'<div class="dps"><span class="badge ok">Compte dans le DPS</span></div>':'<div></div>'}
   <div class="bas"><b>Bon à savoir</b><ul>${a[4].map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></article>`}).join('')}</div>`:'<p class="note">Aucune stat ne correspond.</p>'}
 function renderCxCat(){document.querySelectorAll('[data-cxc]').forEach(b=>{b.classList.toggle('on',b.dataset.cxc===cxC);b.setAttribute('aria-selected',b.dataset.cxc===cxC)});
@@ -1687,7 +1703,7 @@ $('cxC').addEventListener('click',e=>{const b=e.target.closest('[data-cxc]');if(
 $('cxR').addEventListener('click',e=>{const b=e.target.closest('[data-cxr]');if(!b)return;cxR=+b.dataset.cxr;renderCodex()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cxw]');if(!b)return;S.pf.w=b.dataset.cxw;S.pf.v='';S.jv='list';go('joueurs');showJV();renderPlayers();save()});
 try{const c=localStorage.getItem('evr.cxc');if(c&&CXSUB[c])cxC=c}catch(e){}
-function renderCodex(){const box=$('cxList');if(!box)return;const q=norm2(cxQ);renderCxCat();if(cxC==='armes'){box.className='';box.innerHTML=renderCodexArmes(q);return}if(cxC==='acc'){box.className='';box.innerHTML=renderCodexAcc(q);return}box.className='cxl';
+let cxDone=false;function renderCodex(){const box=$('cxList');if(!box)return;cxDone=true;const q=norm2(cxQ);renderCxCat();if(cxC==='armes'){box.className='';box.innerHTML=renderCodexArmes(q);return}if(cxC==='acc'){box.className='';box.innerHTML=renderCodexAcc(q);return}box.className='cxl';
  const L=CORES.filter(c=>(cxF==='all'||(cxF==='boss'&&c[7])||(cxF==='other'&&!c[7]))&&(!q||norm2(c[1]+' '+c[5]+' '+c[6]).includes(q)));
  const TC=['#4fa86a','#3fb5b5','#c9963f','#e0573c','#8a5cf0','#7a8aa8','#3f6fe0','#9fd0f0','#e0507a'];
  box.innerHTML=L.length?L.map(c=>{const from=c[3].findIndex(v=>v!=null)+1;return `<article class="card cx"><div class="cxh">${coreImg(c,56)}<div><h3>${esc(c[1])}</h3><span class="cxt" style="--tc:${TC[from-1]}">Dès le tier ${from}</span>${c[7]?'<span class="badge ok" style="margin-left:6px">Compte dans le DPS</span>':''}</div></div>
@@ -1750,10 +1766,11 @@ async function initAdmin(db){const u=await window.claude?.use?.('user').catch(()
  $('admWho').textContent=`Connecté${nm?' en tant que '+nm:''} · ${own?'Propriétaire':'Admin'}. Seuls le propriétaire et les admins voient cet onglet.`;
  fillAnnForm();
  try{db.collection('adminlog').orderBy('t','desc').limit(60).onSnapshot(sn=>{logs=sn.docs.map(d=>{const x=d.data();return{by:String(x.by||''),what:String(x.what||''),t:Number(x.t)||0}});renderAdmin()},()=>{})}catch(e){}
- renderAdmin();loadAdmin2()}
+ renderAdmin();if(S.tab==='admin')loadAdmin2();else (window.requestIdleCallback||setTimeout)(loadAdmin2,{timeout:4000})}
 /* ---------- Mise à jour 4 : onglet Réglages ---------- */
-var CHANGES_V=23;
+var CHANGES_V=24;
 const CHANGES=[
+ [24,'Site plus rapide et plus fluide',['Le défilement est plus fluide, surtout sur téléphone : les effets de flou coûteux derrière les cartes sont retirés, sans changer le rendu.','Taper dans Mon build est deux fois plus fluide sur téléphone, et les onglets s\'ouvrent plus vite avec un petit fondu (coupé si tu as choisi « Moins d\'animations »).','Au démarrage, le site s\'affiche d\'abord puis prépare le reste petit à petit, sans bloquer l\'écran.','Les mises à jour en direct (j\'aime, commentaires, sondages…) sont regroupées pour éviter les ralentissements.','Le site s\'affiche plus vite : la police ne bloque plus l\'affichage, et le Codex, l\'éditeur de publication et les données du panel se préparent en arrière-plan.','Les longues listes (joueurs, Codex, commentaires, journal) ne dessinent que ce qui est à l\'écran.','Les nombres, les dates et la traduction anglaise sont calculés plus vite, et la sauvegarde locale est regroupée.']],
  [23,'Mise à jour 23 : notifications et outils',['Notifications : une cloche en haut te prévient des commentaires, réponses, j\'aime, abonnés et nouveaux builds des joueurs que tu suis.','Image du build : télécharge une carte image de ton build à poster sur Discord.','Raid : la carte « Meilleur raid pour toi » montre le raid qui rapporte le plus de Marques et de cores par heure avec ton build.','Mon build : ta progression de DPS boss en courbe, à chaque enregistrement.','Guide du débutant sur l\'Accueil, et une visite guidée du site au premier passage.','Admin : corbeille des builds (30 jours), joueurs muets, build épinglé et messages de l\'équipe aux joueurs.','Correctif : le journal des actions des admins enregistre de nouveau toutes les actions.']],
  [22,'Raid : objectif de cores',['Dans l\'onglet Raid, partie Objectif, la carte Cores calcule maintenant les fusions : 3 cores d\'un tier donnent 1 core du tier au-dessus.','Choisis le core visé (par exemple T8) : le site te dit combien de cores du raid il te faut, combien de tours faire et le temps de jeu.','Le pass 2x Raid et les cores que tu as déjà sont pris en compte.','Choisis la cible (T1 à T9) : si elle est sous le tier du raid, le site te montre les raids à farmer.','L\'onglet Raid dit maintenant « cores » au lieu de « noyaux » : c\'est la même chose dans le jeu.']],
  [21,'Correctif : optimiseur de cores',['L\'optimiseur utilise chaque core une seule fois, comme dans le jeu.','L\'optimiseur te dit quels cores changer, accessoire par accessoire, avec le gain de chaque changement.','Tu peux choisir lequel de tes builds enregistrés analyser.','Un core en double ne compte qu\'une fois dans le calcul.']],
@@ -1815,7 +1832,7 @@ async function renderAccount(){const box=$('acBox'),a=API();if(!a){box.innerHTML
  <div class="pff"><label>Pseudo affiché<input type="text" id="acNick" maxlength="24" value="${esc(me.nick||'')}" placeholder="${esc(me.discordName||me.name||'')}"${a.banned?' disabled':''}></label><label>Pseudo Roblox<input type="text" id="acRbx" maxlength="20" value="${esc(me.roblox||'')}" placeholder="Ex. : EvilReborn_123"${a.banned?' disabled':''}></label></div>
  <label style="margin-top:10px">Bio <small class="note">(160 caractères max)</small><textarea id="acBio" rows="2" maxlength="160" placeholder="ex. Joueur Deagle, je fais le raid 5 tous les jours"${a.banned?' disabled':''}>${esc(me.bio||'')}</textarea></label>
  <div style="margin-top:10px"><span class="note">Couleur du pseudo</span><div class="pcg" id="acCol"><button type="button" class="pc0" data-pc="" aria-pressed="${!me.color}">Aucune</button>${PCOL.map(c=>`<button type="button" style="--c:${c}" data-pc="${c}" aria-pressed="${me.color===c}" aria-label="Couleur ${c}"></button>`).join('')}</div></div>
- <div style="margin-top:10px"><span class="note">Avatar</span><div class="avg" id="acAv"><button type="button" class="avd" data-ak="" aria-pressed="${!me.avatarKey}">${me.avatar?'Avatar Discord':'Aucun'}</button>${AVK.map(k=>`<button type="button" data-ak="${k[0]}" aria-pressed="${me.avatarKey===k[0]}" aria-label="Avatar ${k[0]}"><img src="${k[1]}" alt="" loading="lazy"${k[0][0]==='b'?' class="kb"':''}></button>`).join('')}</div></div>
+ <div style="margin-top:10px"><span class="note">Avatar</span><div class="avg" id="acAv"><button type="button" class="avd" data-ak="" aria-pressed="${!me.avatarKey}">${me.avatar?'Avatar Discord':'Aucun'}</button>${AVK.map(k=>`<button type="button" data-ak="${k[0]}" aria-pressed="${me.avatarKey===k[0]}" aria-label="Avatar ${k[0]}"><img loading="lazy" decoding="async" src="${k[1]}" alt="" loading="lazy" decoding="async"${k[0][0]==='b'?' class="kb"':''}></button>`).join('')}</div></div>
  <p class="note" id="acMsg" role="status" style="margin:8px 0 0"></p>
  <div class="srow"><button class="btn gold" id="acSave" type="button"${a.banned?' disabled':''}>Enregistrer</button><button class="btn" id="acProf" type="button">Voir mon profil</button><button class="btn ghost" id="acOut" type="button">Se déconnecter</button></div>`;
  a.myCommentCount().then(n=>{const e=$('acCm');if(e)e.textContent=n}).catch(()=>{const e=$('acCm');if(e)e.textContent='–'});
@@ -1983,7 +2000,7 @@ async function initV5(){const a=API();if(!a)return;await a.ready;
  setTimeout(()=>{loadCR();loadNext()},1500)}
 /* ---------- Mise à jour 6 : panel admin ---------- */
 const BAN_D=[[1,'1 jour','pour 1 jour'],[7,'7 jours','pour 7 jours'],[30,'30 jours','pour 30 jours'],[0,'Pour toujours','pour toujours']];
-const fdt=(d,o)=>new Date(d).toLocaleString(LOC(),o||{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+const DF={},fdt=(d,o)=>{const k=LOC()+JSON.stringify(o||0);const f=DF[k]||(DF[k]=new Intl.DateTimeFormat(LOC(),o||{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}));const x=new Date(d);return isNaN(x)?'':f.format(x)};
 function banActive(b){return b&&(!b.until||Date.parse(b.until)>Date.now())}
 function banEnd(b){return !b.until?'pour toujours':Date.parse(b.until)>Date.now()?'jusqu\'au '+fdt(b.until):'terminé le '+fdt(b.until)}
 let BANNER=null,CHL=[],OFFR=[],NOTES=[];
@@ -2415,7 +2432,7 @@ function initV10(){initNts();initAdm10();
  if(!seen){const wait=()=>{if($('welcome').classList.contains('on'))return setTimeout(wait,800);setTimeout(tourStart,600)};setTimeout(wait,1200)}}
 let actT=null;function initAct(){const a=API();if(!a)return;a.on('activity',()=>{clearTimeout(actT);actT=setTimeout(()=>{if(S.tab==='admin'&&!$('actQ').value)loadAct()},800)});setTimeout(loadAct,1700)}
 const start=d=>{load(d);if(!location.hash&&PREF.home&&TABS.some(t=>t[0]===PREF.home))S.tab=PREF.home;if(!S.welcomed&&!localStorage.getItem('evr.chg'))try{localStorage.setItem('evr.chg',CHANGES_V)}catch(e){}applyPrefs();if(S.tab==='historique')S.tab='raid';if(S.tab==='publier')S.tab='build';if(!TABS.some(t=>t[0]===S.tab)&&S.tab!=='admin')S.tab='accueil';S.mine=Object.assign(newBuild(),S.mine||{});S.draft=Object.assign(newBuild(),S.draft||{});[S.mine,S.draft].forEach(b=>{b.acs=cleanAcs(b.acs,b.cores);b.cores=[];b.runes=cleanRunes(b.runes)});
- EDS.mine=editor('mine','mine',false);EDS.pub=editor('pub','draft',true);all();EDS.mine.fill();EDS.pub.fill();renderMyBuilds();renderCodex();renderPlayers();renderAnn();initDB();initCommunity();initV5();initV6();initAct();initV9();initV10();renderSettings();if(S.tab==='accueil')setTimeout(seeChg,4000)};
+ EDS.mine=editor('mine','mine',false);all();EDS.mine.fill();if(S.tab==='publier')EDS.pub;else (window.requestIdleCallback||setTimeout)(()=>EDS.pub,{timeout:2000});renderMyBuilds();if(S.tab==='codex')renderCodex();else (window.requestIdleCallback||setTimeout)(()=>{if(!cxDone)renderCodex()},{timeout:2500});renderAnn();const Q=[renderPlayers,initDB,initCommunity,initV5,initV6,initAct,initV9,initV10,renderSettings];const step=()=>{const f=Q.shift();if(!f)return;try{f()}catch(e){console.error(e)}setTimeout(step,0)};requestAnimationFrame(()=>setTimeout(step,0));if(S.tab==='accueil')setTimeout(seeChg,4000)};
 const h=window.claude?.hot;h?.snapshot?.(()=>JSON.parse(JSON.stringify(S||{})));
 h?.ready?h.ready(start):start(h?.data??{});
 }

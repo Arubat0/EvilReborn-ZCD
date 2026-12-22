@@ -225,6 +225,8 @@
     return data.map((r) => ({ id: r.id, d: { ...(r.data || {}), reports: r.reports, by: r.user_id, t: Number(r.data?.t) || Date.parse(r.created_at) } }));
   }
   async function emitBuilds() { try { const rows = await loadBuilds(); L.builds.forEach((f) => f.ok(snap(rows))); } catch (e) { L.builds.forEach((f) => f.err?.(e)); } }
+  let ebT = null;
+  function emitBuildsSoon() { clearTimeout(ebT); ebT = setTimeout(emitBuilds, 300); }
   async function emitAnnounce() {
     const { data } = await sb.from("site").select("value").eq("key", "announce").maybeSingle();
     L.announce.forEach((f) => f.ok({ exists: !!data, data: () => data?.value || {} }));
@@ -236,7 +238,7 @@
     L.log.forEach((f) => f.ok(snap(rows)));
   }
   sb.channel("evr-live")
-    .on("postgres_changes", { event: "*", schema: "public", table: "builds" }, () => emitBuilds())
+    .on("postgres_changes", { event: "*", schema: "public", table: "builds" }, () => emitBuildsSoon())
     .on("postgres_changes", { event: "*", schema: "public", table: "site" }, () => emitAnnounce())
     .on("postgres_changes", { event: "*", schema: "public", table: "votes" }, () => fire("votes"))
     .on("postgres_changes", { event: "*", schema: "public", table: "codes" }, () => fire("codes"))
@@ -327,7 +329,9 @@
 
   /* ---------- API des nouveautés ---------- */
   const subs = {};
-  function fire(ev) { (subs[ev] || []).forEach((f) => { try { f(); } catch (e) {} }); }
+  // Regroupe les événements très rapprochés (ex. plusieurs j'aime d'un coup) en un seul rafraîchissement
+  const fireT = {};
+  function fire(ev) { clearTimeout(fireT[ev]); fireT[ev] = setTimeout(() => (subs[ev] || []).forEach((f) => { try { f(); } catch (e) {} }), 120); }
   const ok = (r) => { if (r.error) throw r.error; return r.data; };
   const need = () => { if (!session) throw authErr(); };
   window.EVR_API = {
