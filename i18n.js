@@ -996,6 +996,8 @@
     "Chat du site et messages privés": "Site chat and private messages",
     "Messages privés : écris à un joueur depuis l'onglet « En ligne », le chat ou son profil. Seules vous deux pouvez lire la conversation.": "Private messages: message a player from the “Online” tab, the chat or their profile. Only the two of you can read the conversation.",
     "Tu peux bloquer un joueur pour qu'il ne puisse plus t'écrire en privé.": "You can block a player so they can no longer message you privately.",
+    "Correctif du journal d'activité": "Activity log fix",
+    "Le journal d'activité du panel admin s'affiche de nouveau sur une seule colonne, comme avant.": "The admin panel's activity log shows in a single column again, as before.",
   };
 
   // Phrases avec des nombres ou des noms

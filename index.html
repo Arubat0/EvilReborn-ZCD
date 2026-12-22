@@ -1190,7 +1190,7 @@ section[data-v=reglages] .set>div:first-child{flex:1;min-width:180px;font-weight
 section[data-v=reglages] .set>div:first-child .note{font-weight:400;margin-top:2px}
 section[data-v=reglages] .set>select{width:auto;min-width:220px}
 section[data-v=reglages] .thg{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-.acl{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;align-items:start}
+.acly{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;align-items:start}
 .acside{display:flex;flex-direction:column;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .acside .me{margin:0}.acside .mst{grid-template-columns:1fr 1fr;margin:0}
 .acbt{display:grid;gap:8px}.acbt .btn{width:100%}
@@ -1205,7 +1205,7 @@ section[data-v=reglages] .thg{grid-template-columns:repeat(auto-fill,minmax(230p
 .avg .avd img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .avg .avd svg{width:22px;height:22px;fill:none;stroke:var(--mute);stroke-width:1.8}
 .acsv{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line)}
-@media(max-width:720px){.acl{grid-template-columns:1fr}.acbt{grid-template-columns:1fr}.stabs button{flex:0 0 auto;padding:6px 12px;font-size:13.5px}section[data-v=reglages] .set>select{min-width:0;width:100%}}
+@media(max-width:720px){.acly{grid-template-columns:1fr}.acbt{grid-template-columns:1fr}.stabs button{flex:0 0 auto;padding:6px 12px;font-size:13.5px}section[data-v=reglages] .set>select{min-width:0;width:100%}}
 /* fluidité */
 section[data-v]>.card,section[data-v]>.grid>.card,.grl>.grc,#pList>.pl,.cxl>*{content-visibility:auto;contain-intrinsic-size:auto 320px}
 #pList>.pl{contain-intrinsic-size:auto 90px}
@@ -2130,8 +2130,9 @@ async function initAdmin(db){const u=await window.claude?.use?.('user').catch(()
  try{db.collection('adminlog').orderBy('t','desc').limit(60).onSnapshot(sn=>{logs=sn.docs.map(d=>{const x=d.data();return{by:String(x.by||''),what:String(x.what||''),t:Number(x.t)||0}});renderAdmin()},()=>{})}catch(e){}
  renderAdmin();if(S.tab==='admin')loadAdmin2();else (window.requestIdleCallback||setTimeout)(loadAdmin2,{timeout:4000})}
 /* ---------- Mise à jour 4 : onglet Réglages ---------- */
-var CHANGES_V=28;
+var CHANGES_V=29;
 const CHANGES=[
+ [29,'Correctif du journal d\'activité',['Le journal d\'activité du panel admin s\'affiche de nouveau sur une seule colonne, comme avant.']],
  [28,'Chat du site et messages privés',['Nouveau chat en direct : le bouton rond en bas à droite ouvre la discussion avec les autres joueurs.','Messages privés : écris à un joueur depuis l\'onglet « En ligne », le chat ou son profil. Seules vous deux pouvez lire la conversation.','Tu peux bloquer un joueur pour qu\'il ne puisse plus t\'écrire en privé.','Onglet « En ligne » : tu vois qui a le site ouvert en ce moment, et combien de visiteurs sans compte.','Sur l\'Accueil, le nombre de personnes sur le site s\'affiche en direct.','Les insultes sont bloquées, l\'anti-spam limite les messages et l\'équipe peut supprimer un message.']],
  [27,'Avatar importé',['Dans Réglages > Compte, le bouton + permet d\'importer ta propre image comme avatar.','Ajuste l\'image avant de l\'utiliser : glisse-la dans le rond, zoome et tourne-la, avec un aperçu en direct.','Admin : retirer l\'image d\'un joueur depuis sa fiche si elle n\'est pas correcte.']],
  [26,'Réglages mieux rangés',['Les réglages sont rangés en onglets : Compte, Apparence, Gamepasses, Appli, Aide et Données.','Plus de trous ni de décalages entre les cartes : chaque partie prend toute la largeur.','Mon compte : ton résumé à gauche, ton profil à modifier à droite, avec des champs bien alignés.']],
@@ -2197,7 +2198,7 @@ function renderPrefs(){const t=TH[PREF.theme]?PREF.theme:'',u=UI.some(x=>x[0]&&x
 async function renderAccount(){const box=$('acBox'),a=API();if(!a){box.innerHTML='<p class="note">La connexion n\'est pas disponible.</p>';return}await a.ready;
  if(!a.me){box.innerHTML='<p style="margin:4px 0 12px">Connecte-toi pour publier, voter, commenter et retrouver tes builds sur tous tes appareils. Tout le reste du site marche sans compte.</p><button class="btn gold" id="acLogin" type="button">Se connecter</button>';$('acLogin').onclick=()=>a.login();return}
  const me=a.me,mine=pubs.filter(x=>x.b.by===me.id),likes=mine.reduce((t,x)=>t+(VOTES.counts[x.id]||0),0);
- box.innerHTML=`<div class="acl"><div class="acside"><div class="me">${avImg(me)}<div><b>${esc(me.name||'Joueur')}</b><span class="note">${me.roblox?'Roblox : '+esc(me.roblox):'Pseudo Roblox non renseigné'}</span></div></div>
+ box.innerHTML=`<div class="acly"><div class="acside"><div class="me">${avImg(me)}<div><b>${esc(me.name||'Joueur')}</b><span class="note">${me.roblox?'Roblox : '+esc(me.roblox):'Pseudo Roblox non renseigné'}</span></div></div>
  <div class="mst"><div><b>${mine.length}</b><span>Builds publiés</span></div><div><b>${likes}</b><span>J'aime reçus</span></div><div><b id="acCm">…</b><span>Commentaires</span></div><div><b>${S.myBuilds.length}</b><span>Mes builds</span></div></div>
  <div class="acbt"><button class="btn" id="acProf" type="button">Voir mon profil</button><button class="btn ghost" id="acOut" type="button">Se déconnecter</button></div></div>
  <div class="acform">${a.banned?'<p class="note" style="color:var(--mark);margin:0 0 10px">Ton compte est banni : tu ne peux plus changer ton profil.</p>':''}
