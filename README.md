@@ -20,6 +20,7 @@ Il est fait pour être hébergé gratuitement sur **GitHub Pages**, avec **Supab
 | `mise-a-jour-6.sql` | Panel admin : bans temporaires, modifier un build, notes de l'équipe, alertes Discord privées : **à lancer aussi**, après `mise-a-jour-5.sql` |
 | `mise-a-jour-7.sql` | Un salon Discord par type de message : **à lancer aussi**, après `mise-a-jour-6.sql` |
 | `mise-a-jour-8.sql` | Journal d'activité de tout le site : **à lancer aussi**, après `mise-a-jour-7.sql` |
+| `mise-a-jour-10.sql` | Corbeille des builds, joueurs muets, build épinglé, notifications, messages de l'équipe, et correctif du journal des admins : **à lancer aussi**, après `mise-a-jour-9.sql` |
 | `mise-a-jour-9.sql` | Recherche de groupe, sondages, réponses de l'auteur, profils, mots interdits, avertissements : **à lancer aussi**, après `mise-a-jour-8.sql` |
 | `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png`, `icon-mask.png` | L'appli sur téléphone et le mode hors ligne |
 | `og.jpg` | L'image d'aperçu quand on colle le lien sur Discord |
@@ -189,3 +190,9 @@ Le journal note les builds, commentaires, signalements, avis, comptes, abonnemen
 Le SQL ajoute une liste de départ d'insultes, de mots haineux et d'arnaques connues (« free robux »…), en français et en anglais. Tu peux en ajouter ou en retirer dans le panel Admin > **Mots interdits**. Les admins ne sont jamais bloqués par cette liste.
 
 Le mode maintenance se règle dans le panel Admin. Pendant la maintenance, les admins doivent se connecter depuis l'écran de maintenance (lien « Connexion admin ») pour continuer à voir le site.
+
+## Mise à jour 10 (notifications, outils et panel)
+1. Dans Supabase, **SQL Editor** > **New query** : colle tout `mise-a-jour-10.sql`, puis **Run**.
+2. Sur GitHub, envoie `index.html`, `gh.js`, `i18n.js`, `mise-a-jour-8.sql` et `README.md`, puis recharge le site avec **Ctrl + Maj + R**.
+
+Ce SQL corrige aussi le journal des actions des admins, qui n'enregistrait plus rien depuis la mise à jour 8.

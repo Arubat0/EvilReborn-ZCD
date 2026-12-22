@@ -95,6 +95,7 @@
         : `Pour publier un build, <button class="lnk" type="button" id="pubLogin" style="padding:0;min-height:0">connecte-toi</button> avec Discord ou ton e-mail. Tout le reste du site marche sans compte.`;
       const pl = $("pubLogin"); if (pl) pl.onclick = () => openAuth("login");
     }
+    try { fire("auth"); } catch (e) {}
   }
   const HOME = location.origin + location.pathname;
   function loginDiscord() {
@@ -251,6 +252,8 @@
     .on("postgres_changes", { event: "*", schema: "public", table: "polls" }, () => fire("polls"))
     .on("postgres_changes", { event: "*", schema: "public", table: "poll_votes" }, () => fire("polls"))
     .on("postgres_changes", { event: "*", schema: "public", table: "warnings" }, () => fire("warnings"))
+    .on("postgres_changes", { event: "*", schema: "public", table: "notifications" }, () => fire("notifs"))
+    .on("postgres_changes", { event: "*", schema: "public", table: "mutes" }, () => fire("mutes"))
     .subscribe();
 
   const authErr = () => Object.assign(new Error("auth"), { code: "auth" });
@@ -471,6 +474,24 @@
     async warn(uid, reason, name) { ok(await sb.from("warnings").insert({ user_id: uid, reason })); logTeam(`a averti ${name || "un joueur"} (${reason})`); fire("warnings"); },
     async delWarning(id, name) { ok(await sb.from("warnings").delete().eq("id", id)); logTeam(`a retiré un avertissement de ${name || "un joueur"}`); fire("warnings"); },
     async seeWarnings() { await ready; if (!me) return; await sb.from("warnings").update({ seen: true }).eq("user_id", me.id).eq("seen", false); },
+    /* corbeille des builds */
+    async trash() { return ok(await sb.from("builds_trash").select("id,data,user_id,created_at,deleted_at,deleted_by").order("deleted_at", { ascending: false }).limit(100)); },
+    async restoreBuild(id) { ok(await sb.rpc("restore_build", { bid: id })); emitBuilds(); },
+    async purgeTrash(id) { ok(await sb.from("builds_trash").delete().eq("id", id)); logTeam("a supprimé définitivement un build de la corbeille"); },
+    /* mute */
+    async mutes() { const { data, error } = await sb.from("mutes").select("user_id,until,reason,author,t").gt("until", new Date().toISOString()).order("until", { ascending: false }).limit(200); if (error) throw error; return data || []; },
+    async mute(uid, hours, reason, name) { const until = new Date(Date.now() + hours * 3600e3).toISOString(); ok(await sb.from("mutes").upsert({ user_id: uid, until, reason: reason || null, author: me.id, t: new Date().toISOString() })); logTeam(`a rendu muet ${name || "un joueur"} pour ${hours >= 24 ? Math.round(hours / 24) + " jour" + (hours >= 48 ? "s" : "") : hours + " h"}${reason ? " (" + reason + ")" : ""}`); fire("mutes"); },
+    async unmute(uid, name) { ok(await sb.from("mutes").delete().eq("user_id", uid)); logTeam(`a rendu la parole à ${name || "un joueur"}`); fire("mutes"); },
+    async myMute() { await ready; if (!me) return null; const { data } = await sb.from("mutes").select("until,reason").eq("user_id", me.id).gt("until", new Date().toISOString()).maybeSingle(); return data || null; },
+    /* build épinglé */
+    async pinBuild(id) { ok(await sb.rpc("pin_build", { bid: id || "" })); fire("site"); },
+    /* notifications */
+    async notifs() { await ready; if (!me) return []; const { data, error } = await sb.from("notifications").select("id,kind,actor,data,t,read").eq("user_id", me.id).order("t", { ascending: false }).limit(50); if (error) throw error; return data || []; },
+    async readNotifs(ids) { await ready; if (!me) return; let q = sb.from("notifications").update({ read: true }).eq("user_id", me.id).eq("read", false); if (ids) q = q.in("id", ids); await q; },
+    async delNotif(id) { ok(await sb.from("notifications").delete().eq("id", id)); },
+    async clearNotifs() { await ready; if (!me) return; ok(await sb.from("notifications").delete().eq("user_id", me.id)); },
+    /* message de l'équipe */
+    async teamMsg(uid, text) { ok(await sb.rpc("team_msg", { uid, msg: text })); },
     /* joueurs les plus actifs */
     async topActive(days) { return ok(await sb.rpc("top_active", { days })); },
     /* restauration d'une sauvegarde (propriétaire) */
