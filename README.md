@@ -196,3 +196,7 @@ Le mode maintenance se règle dans le panel Admin. Pendant la maintenance, les a
 2. Sur GitHub, envoie `index.html`, `gh.js`, `i18n.js`, `mise-a-jour-8.sql` et `README.md`, puis recharge le site avec **Ctrl + Maj + R**.
 
 Ce SQL corrige aussi le journal des actions des admins, qui n'enregistrait plus rien depuis la mise à jour 8.
+
+## Thèmes du site (mise à jour 25)
+Envoie sur GitHub `index.html`, `i18n.js` et le dossier `fonts/` en entier (avec tous ses fichiers), puis recharge le site avec **Ctrl + Maj + R**. Pas de SQL.
+Le dossier `fonts/` contient les polices des thèmes (licence libre SIL OFL, voir `fonts/OFL-LICENCE.txt`). Elles ne se téléchargent que si un joueur choisit le thème qui les utilise.
